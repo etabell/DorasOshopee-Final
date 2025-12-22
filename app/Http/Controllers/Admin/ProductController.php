@@ -34,7 +34,7 @@ class ProductController extends Controller
             'ProductDescription' => 'nullable|string',
             'CategoryID'         => 'required|exists:categories,CategoryID',
             'SupplierID'         => 'required|exists:suppliers,SupplierID',
-            'ProductStatus'      => 'required|in:Available,Phased Out',
+            'ProductStatus'      => 'required|in:Available,Phase Out',
         ]);
 
         DB::beginTransaction();
@@ -107,7 +107,6 @@ class ProductController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error('Product creation failed: ' . $e->getMessage());
-
             return redirect()->back()
                 ->with('error', 'Failed to create product: ' . $e->getMessage())
                 ->withInput();

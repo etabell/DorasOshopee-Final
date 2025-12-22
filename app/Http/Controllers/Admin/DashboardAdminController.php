@@ -9,7 +9,8 @@ use App\Models\Product;
 use App\Models\Employee;
 use App\Models\Category;
 use App\Models\StockIn;
-use App\Models\PullOut;
+use App\Models\Order;
+use App\Models\OrderDetail;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -46,91 +47,132 @@ class DashboardAdminController extends Controller
             }
         }
 
-        // Get dashboard statistics with try-catch to avoid any errors
+        // ===== GET COMPREHENSIVE DASHBOARD DATA =====
+        
+        // 1. Basic Product Statistics
         $totalProducts = Product::count();
+        $lowStock = Product::where('StockQty', '<', 20)->count();
+        $outOfStock = Product::where('StockQty', '<=', 0)->count();
         
-        // Get stock out today (pullouts for today)
+        // 2. Inventory Status
+        $healthyStock = Product::where('StockQty', '>', 20)->count();
+        $warningStock = Product::whereBetween('StockQty', [11, 20])->count();
+        $criticalStock = Product::whereBetween('StockQty', [1, 10])->count();
+        
+        // 3. Expiry Management
+        $nearExpiry = StockIn::whereNotNull('ExpirationDate')
+            ->whereDate('ExpirationDate', '<=', Carbon::now()->addDays(30))
+            ->whereDate('ExpirationDate', '>', Carbon::now())
+            ->distinct('ProductID')
+            ->count('ProductID');
+        
+        // 4. Today's Sales Performance
+        $todayOrderIds = Order::whereDate('OrderDateTime', $today)
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
+        
         $stockOutToday = 0;
-        try {
-            $stockOutToday = PullOut::whereDate('DatePullOut', $today)
-                ->sum('PullOutQty') ?? 0;
-        } catch (\Exception $e) {
-            // Log error if needed
-            \Log::error('Error getting stock out today: ' . $e->getMessage());
+        $todayRevenue = 0;
+        
+        if (!empty($todayOrderIds)) {
+            $stockOutToday = OrderDetail::whereIn('OrderID', $todayOrderIds)
+                ->sum('OrderQty') ?? 0;
+            
+            // Calculate today's revenue from completed orders
+            $todayRevenue = Order::whereIn('OrderID', $todayOrderIds)
+                ->sum('GrandTotal') ?? 0;
         }
         
-        // Get near expiry products from stock_in table
-        $nearExpiry = 0;
-        try {
-            $nearExpiry = StockIn::whereNotNull('ExpirationDate')
-                ->whereDate('ExpirationDate', '<=', Carbon::now()->addDays(30))
-                ->whereDate('ExpirationDate', '>', Carbon::now())
-                ->count();
-        } catch (\Exception $e) {
-            \Log::error('Error getting near expiry: ' . $e->getMessage());
+        // 5. Monthly Performance
+        $monthStart = Carbon::now()->startOfMonth();
+        $monthEnd = Carbon::now()->endOfMonth();
+        
+        $monthlyOrderIds = Order::whereBetween('OrderDateTime', [$monthStart, $monthEnd])
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
+        
+        $monthlyUnitsSold = 0;
+        $monthlyRevenue = 0;
+        
+        if (!empty($monthlyOrderIds)) {
+            $monthlyUnitsSold = OrderDetail::whereIn('OrderID', $monthlyOrderIds)
+                ->sum('OrderQty') ?? 0;
+            
+            $monthlyRevenue = Order::whereIn('OrderID', $monthlyOrderIds)
+                ->sum('GrandTotal') ?? 0;
         }
         
-        // Calculate low stock items (less than 20)
-        $lowStock = 0;
-        try {
-            $lowStock = Product::where('StockQty', '<', 20)->count();
-        } catch (\Exception $e) {
-            \Log::error('Error getting low stock: ' . $e->getMessage());
-        }
+        // 6. Top Performing Products (Last 30 Days)
+        $thirtyDaysAgo = Carbon::now()->subDays(30);
+        $topProductOrderIds = Order::where('OrderDateTime', '>=', $thirtyDaysAgo)
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
         
-        // Get top products (most stock quantity)
         $topProducts = collect([]);
-        try {
-            $topProducts = Product::with('category')
-                ->orderBy('StockQty', 'desc')
-                ->take(5)
+        
+        if (!empty($topProductOrderIds)) {
+            $topProducts = OrderDetail::select(
+                    'products.ProductID',
+                    'products.ProductName',
+                    'products.SKUNumber',
+                    'products.StockQty',
+                    'categories.CategoryName',
+                    DB::raw('SUM(order_details.OrderQty) as total_sold')
+                )
+                ->join('products', 'order_details.ProductID', '=', 'products.ProductID')
+                ->leftJoin('categories', 'products.CategoryID', '=', 'categories.CategoryID')
+                ->whereIn('order_details.OrderID', $topProductOrderIds)
+                ->groupBy(
+                    'products.ProductID',
+                    'products.ProductName',
+                    'products.SKUNumber',
+                    'products.StockQty',
+                    'categories.CategoryName'
+                )
+                ->orderBy('total_sold', 'DESC')
+                ->limit(5)
                 ->get();
-        } catch (\Exception $e) {
-            \Log::error('Error getting top products: ' . $e->getMessage());
         }
         
-        // Get all categories for filters
+        // 7. Category Performance
         $categories = Category::all();
+        $categoryPerformance = [];
         
-        // Get recent stock ins (last 7 days)
-        $recentStockIns = 0;
-        try {
-            $recentStockIns = StockIn::whereDate('DateRcvd', '>=', Carbon::now()->subDays(7))
-                ->sum('Qty') ?? 0;
-        } catch (\Exception $e) {
-            \Log::error('Error getting recent stock ins: ' . $e->getMessage());
-        }
-        
-        // Get recent pullouts (last 7 days)
-        $recentPullouts = 0;
-        try {
-            $recentPullouts = PullOut::whereDate('DatePullOut', '>=', Carbon::now()->subDays(7))
-                ->sum('PullOutQty') ?? 0;
-        } catch (\Exception $e) {
-            \Log::error('Error getting recent pullouts: ' . $e->getMessage());
-        }
-        
-        // Get inventory status stats
-        $healthyStock = 0;
-        $warningStock = 0;
-        $criticalStock = 0;
-        try {
-            $healthyStock = Product::where('StockQty', '>', 20)->count();
-            $warningStock = Product::whereBetween('StockQty', [11, 20])->count();
-            $criticalStock = Product::where('StockQty', '<=', 10)->count();
-        } catch (\Exception $e) {
-            \Log::error('Error getting inventory status: ' . $e->getMessage());
+        foreach ($categories as $category) {
+            $productIds = Product::where('CategoryID', $category->CategoryID)
+                ->pluck('ProductID')
+                ->toArray();
+            
+            if (!empty($productIds) && !empty($monthlyOrderIds)) {
+                $categorySold = OrderDetail::whereIn('ProductID', $productIds)
+                    ->whereIn('OrderID', $monthlyOrderIds)
+                    ->sum('OrderQty') ?? 0;
+                
+                if ($categorySold > 0) {
+                    $categoryPerformance[] = [
+                        'name' => $category->CategoryName,
+                        'sold' => $categorySold
+                    ];
+                }
+            }
         }
 
-        // Prepare stats array for the view
+        // Prepare comprehensive stats array
         $stats = [
             'totalProducts' => $totalProducts,
-            'stockOutToday' => $stockOutToday,
-            'nearExpiry' => $nearExpiry,
             'lowStock' => $lowStock,
+            'outOfStock' => $outOfStock,
             'healthyStock' => $healthyStock,
             'warningStock' => $warningStock,
             'criticalStock' => $criticalStock,
+            'nearExpiry' => $nearExpiry,
+            'stockOutToday' => $stockOutToday,
+            'todayRevenue' => $todayRevenue,
+            'monthlyUnitsSold' => $monthlyUnitsSold,
+            'monthlyRevenue' => $monthlyRevenue,
         ];
 
         return view('admin.dashboard', [
@@ -138,11 +180,10 @@ class DashboardAdminController extends Controller
             'employeeName' => $employeeName,
             'employeeId' => $employeeId,
             'today' => $today,
-            'stats' => $stats, // Pass stats as array
+            'stats' => $stats,
             'topProducts' => $topProducts,
             'categories' => $categories,
-            'recentStockIns' => $recentStockIns,
-            'recentPullouts' => $recentPullouts
+            'categoryPerformance' => $categoryPerformance,
         ]);
     }
 
@@ -155,119 +196,300 @@ class DashboardAdminController extends Controller
         }
 
         $date = $request->get('date', date('Y-m-d'));
-        $startDate = Carbon::parse($date)->startOfDay();
+        $carbonDate = Carbon::parse($date);
         
-        // Get basic stats
+        // ===== 1. SALES TREND (Last 7 days) =====
+        $salesTrendLabels = [];
+        $salesTrendData = [];
+        $revenueTrendData = [];
+        
+        for ($i = 6; $i >= 0; $i--) {
+            $day = $carbonDate->copy()->subDays($i);
+            $dayDate = $day->format('Y-m-d');
+            $dayLabel = $day->format('D');
+            $salesTrendLabels[] = $dayLabel;
+
+            // Get sales for this day
+            $dayOrderIds = Order::whereDate('OrderDateTime', $dayDate)
+                ->where('OrderStatus', 'Completed')
+                ->pluck('OrderID')
+                ->toArray();
+            
+            $dailyQuantity = 0;
+            $dailyRevenue = 0;
+            
+            if (!empty($dayOrderIds)) {
+                $dailyQuantity = OrderDetail::whereIn('OrderID', $dayOrderIds)
+                    ->sum('OrderQty') ?? 0;
+                
+                $dailyRevenue = Order::whereIn('OrderID', $dayOrderIds)
+                    ->sum('GrandTotal') ?? 0;
+            }
+
+            $salesTrendData[] = (int) $dailyQuantity;
+            $revenueTrendData[] = (float) $dailyRevenue;
+        }
+
+        // ===== 2. TOP PERFORMING PRODUCTS (Last 30 days) =====
+        $thirtyDaysAgo = $carbonDate->copy()->subDays(30)->format('Y-m-d');
+        
+        $recentOrderIds = Order::where('OrderDateTime', '>=', $thirtyDaysAgo)
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
+        
+        $topProducts = [];
+        
+        if (!empty($recentOrderIds)) {
+            $topProducts = OrderDetail::select(
+                    'products.ProductID',
+                    'products.ProductName',
+                    'products.SKUNumber',
+                    'products.StockQty',
+                    'categories.CategoryName',
+                    DB::raw('SUM(order_details.OrderQty) as total_sold')
+                )
+                ->join('products', 'order_details.ProductID', '=', 'products.ProductID')
+                ->leftJoin('categories', 'products.CategoryID', '=', 'categories.CategoryID')
+                ->whereIn('order_details.OrderID', $recentOrderIds)
+                ->groupBy(
+                    'products.ProductID',
+                    'products.ProductName',
+                    'products.SKUNumber',
+                    'products.StockQty',
+                    'categories.CategoryName'
+                )
+                ->orderBy('total_sold', 'DESC')
+                ->limit(10)
+                ->get()
+                ->map(function($item) {
+                    return [
+                        'id' => $item->ProductID,
+                        'name' => $item->ProductName,
+                        'sku' => $item->SKUNumber ?? 'N/A',
+                        'category' => $item->CategoryName ?? 'N/A',
+                        'sold' => (int) $item->total_sold,
+                        'revenue' => 0,
+                        'stock' => $item->StockQty
+                    ];
+                });
+        }
+        
+        // If no sales data, show products with highest stock
+        if (empty($topProducts)) {
+            $topProducts = Product::select('products.*', 'categories.CategoryName')
+                ->leftJoin('categories', 'products.CategoryID', '=', 'categories.CategoryID')
+                ->orderBy('StockQty', 'DESC')
+                ->limit(10)
+                ->get()
+                ->map(function($product) {
+                    return [
+                        'id' => $product->ProductID,
+                        'name' => $product->ProductName,
+                        'sku' => $product->SKUNumber ?? 'N/A',
+                        'category' => $product->CategoryName ?? 'N/A',
+                        'sold' => 0,
+                        'revenue' => 0,
+                        'stock' => $product->StockQty
+                    ];
+                });
+        }
+
+        // ===== 3. CATEGORY PERFORMANCE (This month) =====
+        $categoryPerformanceLabels = [];
+        $categoryPerformanceData = [];
+        
+        $monthStart = $carbonDate->copy()->startOfMonth()->format('Y-m-d');
+        $monthEnd = $carbonDate->copy()->endOfMonth()->format('Y-m-d');
+        
+        $monthOrderIds = Order::whereBetween('OrderDateTime', [$monthStart, $monthEnd])
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
+        
+        if (!empty($monthOrderIds)) {
+            $categorySales = OrderDetail::select(
+                    'categories.CategoryID',
+                    'categories.CategoryName',
+                    DB::raw('SUM(order_details.OrderQty) as total_sold')
+                )
+                ->join('products', 'order_details.ProductID', '=', 'products.ProductID')
+                ->join('categories', 'products.CategoryID', '=', 'categories.CategoryID')
+                ->whereIn('order_details.OrderID', $monthOrderIds)
+                ->groupBy('categories.CategoryID', 'categories.CategoryName')
+                ->orderBy('total_sold', 'DESC')
+                ->get();
+            
+            foreach ($categorySales as $category) {
+                if ($category->total_sold > 0) {
+                    $categoryPerformanceLabels[] = $category->CategoryName;
+                    $categoryPerformanceData[] = (int) $category->total_sold;
+                }
+            }
+        }
+        
+        // If no category sales data
+        if (empty($categoryPerformanceLabels)) {
+            $categoryPerformanceLabels = ['No Sales This Month'];
+            $categoryPerformanceData = [0];
+        }
+
+        // ===== 4. INVENTORY STATUS =====
+        $healthyStock = Product::where('StockQty', '>', 20)->count();
+        $warningStock = Product::whereBetween('StockQty', [11, 20])->count();
+        $criticalStock = Product::whereBetween('StockQty', [1, 10])->count();
+        $outOfStock = Product::where('StockQty', '<=', 0)->count();
+        
+        $inventoryStatusData = [
+            (int) $healthyStock,
+            (int) $warningStock,
+            (int) $criticalStock,
+            (int) $outOfStock
+        ];
+
+        // ===== 5. TODAY'S PERFORMANCE =====
+        $todayOrderIds = Order::whereDate('OrderDateTime', $date)
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
+        
+        $stockOutToday = 0;
+        $todayRevenue = 0;
+        
+        if (!empty($todayOrderIds)) {
+            $stockOutToday = OrderDetail::whereIn('OrderID', $todayOrderIds)
+                ->sum('OrderQty') ?? 0;
+            
+            $todayRevenue = Order::whereIn('OrderID', $todayOrderIds)
+                ->sum('GrandTotal') ?? 0;
+        }
+
+        // ===== 6. MONTHLY PERFORMANCE =====
+        $monthlyUnitsSold = 0;
+        $monthlyRevenue = 0;
+        
+        if (!empty($monthOrderIds)) {
+            $monthlyUnitsSold = OrderDetail::whereIn('OrderID', $monthOrderIds)
+                ->sum('OrderQty') ?? 0;
+            
+            $monthlyRevenue = Order::whereIn('OrderID', $monthOrderIds)
+                ->sum('GrandTotal') ?? 0;
+        }
+
+        // ===== COMPREHENSIVE STATS =====
         $stats = [
             'totalProducts' => Product::count(),
-            'stockOutToday' => PullOut::whereDate('DatePullOut', $date)->sum('PullOutQty') ?? 0,
+            'lowStock' => Product::where('StockQty', '<', 20)->count(),
+            'outOfStock' => Product::where('StockQty', '<=', 0)->count(),
+            'healthyStock' => $healthyStock,
+            'warningStock' => $warningStock,
+            'criticalStock' => $criticalStock,
             'nearExpiry' => StockIn::whereNotNull('ExpirationDate')
                 ->whereDate('ExpirationDate', '<=', Carbon::now()->addDays(30))
                 ->whereDate('ExpirationDate', '>', Carbon::now())
-                ->count(),
-            'lowStock' => Product::where('StockQty', '<', 20)->count(),
-            'healthyStock' => Product::where('StockQty', '>', 20)->count(),
-            'warningStock' => Product::whereBetween('StockQty', [11, 20])->count(),
-            'criticalStock' => Product::where('StockQty', '<=', 10)->count(),
+                ->distinct('ProductID')
+                ->count('ProductID'),
+            'stockOutToday' => $stockOutToday,
+            'todayRevenue' => $todayRevenue,
+            'monthlyUnitsSold' => $monthlyUnitsSold,
+            'monthlyRevenue' => $monthlyRevenue,
         ];
-
-        // Get stock movement data (last 7 days)
-        $stockMovementLabels = [];
-        $stockMovementData = [];
-        
-        for ($i = 6; $i >= 0; $i--) {
-            $day = Carbon::parse($date)->subDays($i);
-            $stockMovementLabels[] = $day->format('D');
-            
-            // Get stock in for this day
-            $stockIn = StockIn::whereDate('DateRcvd', $day)->sum('Qty') ?? 0;
-            // Get pullouts for this day
-            $stockOut = PullOut::whereDate('DatePullOut', $day)->sum('PullOutQty') ?? 0;
-            
-            $stockMovementData[] = $stockIn - $stockOut;
-        }
-
-        // Get sales by category data (this month)
-        $categories = Category::all();
-        $salesByCategoryLabels = [];
-        $salesByCategoryData = [];
-        
-        foreach ($categories as $category) {
-            // Get products in this category
-            $productIds = Product::where('CategoryID', $category->CategoryID)
-                ->pluck('ProductID')
-                ->toArray();
-            
-            // Get total pullouts for these products this month
-            $totalSold = 0;
-            if (!empty($productIds)) {
-                $totalSold = PullOut::whereIn('ProductID', $productIds)
-                    ->whereMonth('DatePullOut', $startDate->month)
-                    ->whereYear('DatePullOut', $startDate->year)
-                    ->sum('PullOutQty') ?? 0;
-            }
-            
-            $salesByCategoryLabels[] = $category->CategoryName;
-            $salesByCategoryData[] = $totalSold;
-        }
-
-        // Get inventory status data
-        $inventoryStatusData = [
-            $stats['healthyStock'],
-            $stats['warningStock'],
-            $stats['criticalStock']
-        ];
-
-        // Get top moving products (this week)
-        $topProducts = Product::select('products.*', 
-                DB::raw('COALESCE(SUM(pullouts.PullOutQty), 0) as total_sold')
-            )
-            ->leftJoin('pullouts', function($join) use ($startDate) {
-                $join->on('products.ProductID', '=', 'pullouts.ProductID')
-                     ->whereBetween('pullouts.DatePullOut', [
-                         $startDate->copy()->startOfWeek(),
-                         $startDate->copy()->endOfWeek()
-                     ]);
-            })
-            ->with('category')
-            ->groupBy('products.ProductID', 'products.ProductName', 'products.Description', 
-                     'products.Price', 'products.StockQty', 'products.CategoryID', 
-                     'products.SupplierID', 'products.Image', 'products.created_at', 
-                     'products.updated_at')
-            ->orderBy('total_sold', 'DESC')
-            ->limit(10)
-            ->get();
-
-        // Format top products for API response
-        $formattedTopProducts = $topProducts->map(function($product) {
-            return [
-                'id' => $product->ProductID,
-                'name' => $product->ProductName,
-                'sku' => $product->SKUNumber ?? 'N/A',
-                'category' => $product->category->CategoryName ?? 'N/A',
-                'sold' => $product->total_sold,
-                'stock' => $product->StockQty
-            ];
-        });
 
         return response()->json([
             'stats' => $stats,
             'charts' => [
-                'stockMovement' => [
-                    'labels' => $stockMovementLabels,
-                    'data' => $stockMovementData
+                'salesTrend' => [
+                    'labels' => $salesTrendLabels,
+                    'units' => $salesTrendData,
+                    'revenue' => $revenueTrendData
                 ],
-                'salesByCategory' => [
-                    'labels' => $salesByCategoryLabels,
-                    'data' => $salesByCategoryData
+                'categoryPerformance' => [
+                    'labels' => $categoryPerformanceLabels,
+                    'data' => $categoryPerformanceData
                 ],
                 'inventoryStatus' => [
-                    'labels' => ['Healthy', 'Low Stock', 'Critical'],
+                    'labels' => ['Healthy (>20)', 'Low (11-20)', 'Critical (1-10)', 'Out of Stock'],
                     'data' => $inventoryStatusData
                 ]
             ],
-            'topProducts' => $formattedTopProducts,
-            'date' => $date
+            'topProducts' => $topProducts,
+            'date' => $date,
+            'timestamp' => now()->toDateTimeString()
+        ]);
+    }
+
+    // Debug endpoint for troubleshooting
+    public function debugData(Request $request)
+    {
+        if (!Auth::check() || Auth::user()->Role !== 'Admin') {
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
+
+        $thirtyDaysAgo = Carbon::now()->subDays(30);
+        
+        // Check database connections
+        $databaseChecks = [
+            'total_products' => Product::count(),
+            'total_orders' => Order::count(),
+            'completed_orders' => Order::where('OrderStatus', 'Completed')->count(),
+            'total_order_details' => OrderDetail::count(),
+            'order_details_with_qty' => OrderDetail::where('OrderQty', '>', 0)->count(),
+        ];
+
+        // Check recent sales data
+        $recentOrderIds = Order::where('OrderDateTime', '>=', $thirtyDaysAgo)
+            ->where('OrderStatus', 'Completed')
+            ->pluck('OrderID')
+            ->toArray();
+        
+        $recentSalesData = [
+            'recent_order_count' => count($recentOrderIds),
+            'total_units_sold' => OrderDetail::whereIn('OrderID', $recentOrderIds)->sum('OrderQty') ?? 0,
+            'sample_order_details' => OrderDetail::whereIn('OrderID', $recentOrderIds)
+                ->with(['order', 'product'])
+                ->limit(5)
+                ->get()
+                ->map(function($detail) {
+                    return [
+                        'order_id' => $detail->OrderID,
+                        'product_id' => $detail->ProductID,
+                        'product_name' => $detail->product->ProductName ?? 'Unknown',
+                        'quantity' => $detail->OrderQty,
+                        'order_status' => $detail->order->OrderStatus ?? 'Unknown'
+                    ];
+                })
+        ];
+
+        // Check sample data structure
+        $sampleOrder = Order::with('orderDetails.product')->where('OrderStatus', 'Completed')->first();
+        $sampleProduct = Product::with('category')->first();
+
+        return response()->json([
+            'database_status' => $databaseChecks,
+            'recent_sales' => $recentSalesData,
+            'sample_data' => [
+                'order' => $sampleOrder ? [
+                    'id' => $sampleOrder->OrderID,
+                    'date' => $sampleOrder->OrderDateTime,
+                    'status' => $sampleOrder->OrderStatus,
+                    'total' => $sampleOrder->GrandTotal,
+                    'details_count' => $sampleOrder->orderDetails->count(),
+                    'details' => $sampleOrder->orderDetails->take(2)->map(function($detail) {
+                        return [
+                            'product_id' => $detail->ProductID,
+                            'product_name' => $detail->product->ProductName ?? 'Unknown',
+                            'quantity' => $detail->OrderQty
+                        ];
+                    })
+                ] : null,
+                'product' => $sampleProduct ? [
+                    'id' => $sampleProduct->ProductID,
+                    'name' => $sampleProduct->ProductName,
+                    'stock' => $sampleProduct->StockQty,
+                    'category' => $sampleProduct->category->CategoryName ?? 'None'
+                ] : null
+            ],
+            'timestamp' => now()->toDateTimeString()
         ]);
     }
 }

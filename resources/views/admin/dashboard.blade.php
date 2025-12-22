@@ -30,8 +30,10 @@
       margin: 0;
       padding: 0;
       height: 100vh;
+      overflow-x: hidden;
     }
     
+    /* ===== SIDEBAR STYLES ===== */
     .sidebar { 
       min-width: 220px; 
       max-width: 220px; 
@@ -67,6 +69,7 @@
     .sidebar.collapsed .nav-link {
       justify-content: center;
       text-align: center;
+      padding: 12px 0;
     }
 
     .sidebar.collapsed .nav-link i {
@@ -99,6 +102,7 @@
       display: flex;
       align-items: center;
       transition: all 0.2s ease;
+      margin-bottom: 5px;
     }
 
     .sidebar .nav-link.active { 
@@ -107,7 +111,7 @@
       font-weight: 600; 
     }
 
-    .sidebar .nav-link:hover { 
+    .sidebar .nav-link:hover:not(.active) { 
       background: #f8f9fa; 
       transform: translateX(2px);
     }
@@ -161,6 +165,7 @@
       border-radius: 6px;
     }
     
+    /* ===== MAIN CONTENT STYLES ===== */
     .content-wrap { 
       margin-left: 240px; 
       transition: all 0.3s ease;
@@ -173,6 +178,7 @@
       margin-left: 0;
     }
 
+    /* ===== TOPBAR STYLES ===== */
     .topbar { 
       background: var(--light-bg);
       display: flex; 
@@ -241,6 +247,7 @@
       height: 44px;
       border-radius: 10px;
       object-fit: cover;
+      border: 2px solid var(--primary-light);
     }
 
     .user-dropdown {
@@ -313,10 +320,9 @@
     }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  cursor: pointer;
-}
-
+      opacity: 0;
+      cursor: pointer;
+    }
 
     /* Date picker styling */
     .date-picker-container {
@@ -332,6 +338,9 @@
     .date-picker-container .form-control {
       width: 170px;
       padding-right: 40px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      font-size: 0.9rem;
     }
 
     .date-picker-container .input-group-text {
@@ -339,12 +348,25 @@
       border-color: var(--primary-color);
       color: white;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
-    /* Stats Cards with Updated Colors */
+    .date-picker-container .input-group-text:hover {
+      background: #2a2462;
+      border-color: #2a2462;
+    }
+
+    /* ===== STATS CARDS ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
     .stat-card { 
       border-radius: 12px; 
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.3s ease;
       border: none;
       box-shadow: var(--card-shadow);
       cursor: pointer;
@@ -353,27 +375,14 @@
       text-decoration: none !important;
       color: inherit !important;
       display: block;
+      background: white;
+      height: 100%;
     }
     
     .stat-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       box-shadow: 0 6px 12px rgba(0,0,0,0.1);
       color: inherit !important;
-    }
-    
-    .stat-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: transparent;
-      transition: background 0.2s ease;
-    }
-    
-    .stat-card:hover::after {
-      background: var(--primary-color);
     }
     
     .stat-icon { 
@@ -384,30 +393,35 @@
       align-items: center; 
       justify-content: center; 
       flex-shrink: 0;
+      font-size: 1.1rem;
     }
     
     .icon-primary,
-.icon-success,
-.icon-warning,
-.icon-danger,
-.icon-info {
-  background: rgba(59, 49, 131, 0.12); /* soft purple */
-  color: var(--primary-color);
-}
+    .icon-success,
+    .icon-warning,
+    .icon-danger,
+    .icon-info {
+      background: rgba(59, 49, 131, 0.12);
+      color: var(--primary-color);
+    }
     
     .card-small { 
       border-radius: 12px; 
       height: 100%;
       border: none;
       box-shadow: var(--card-shadow);
+      background: white;
     }
     
+    /* Chart containers */
     .chart-container {
       position: relative;
-      height: 250px; /* Fixed height to prevent stretching */
+      height: 250px;
       width: 100%;
+      margin: 0 auto;
     }
     
+    /* ===== MOBILE MENU ===== */
     .mobile-menu-toggle {
       display: none;
       position: fixed;
@@ -417,9 +431,16 @@
       background: var(--primary-color);
       color: white;
       border: none;
-      border-radius: 5px;
-      padding: 10px;
+      border-radius: 8px;
+      padding: 10px 12px;
       font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(59, 49, 131, 0.2);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: #2a2462;
+      transform: scale(1.05);
     }
 
     .sidebar-overlay {
@@ -437,6 +458,7 @@
       display: block;
     }
     
+    /* ===== SCROLLBAR STYLING ===== */
     .content-wrap::-webkit-scrollbar {
       width: 8px;
     }
@@ -455,27 +477,49 @@
       background: #a8a8a8;
     }
     
-    /* Badge for stats */
-    .stat-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--primary-color);
-      padding: 2px 8px;
-      border-radius: 10px;
-      font-size: 0.7rem;
+    /* Tables */
+    .data-table {
+      width: 100%;
+      font-size: 0.9rem;
+    }
+    
+    .data-table th {
       font-weight: 600;
-      display: none;
+      color: #5b5f72;
+      padding: 12px 8px;
+      border-bottom: 2px solid #eef2f7;
+      text-align: left;
     }
     
-    .stat-card:hover .stat-badge {
-      display: block;
+    .data-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: middle;
     }
     
+    .data-table tr:hover {
+      background-color: #f8f9fa;
+    }
+    
+    /* Badges */
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+    
+    .badge-success { background: rgba(35, 176, 122, 0.12); color: var(--success-color); }
+    .badge-warning { background: rgba(240, 138, 36, 0.12); color: var(--warning-color); }
+    .badge-danger { background: rgba(224, 82, 82, 0.12); color: var(--danger-color); }
+    .badge-info { background: rgba(23, 162, 184, 0.12); color: var(--info-color); }
+    .badge-primary { background: rgba(59, 49, 131, 0.12); color: var(--primary-color); }
+    
+    /* ===== RESPONSIVE DESIGN ===== */
     @media (max-width: 1200px) {
-      .chart-container {
-        height: 220px;
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       }
     }
     
@@ -495,7 +539,7 @@
       
       .content-wrap {
         margin-left: 0;
-        padding: 70px 0 0 0;
+        padding-top: 80px;
       }
       
       .mobile-menu-toggle {
@@ -542,18 +586,15 @@
     }
     
     @media (max-width: 768px) {
-      .stat-card {
-        margin-bottom: 15px;
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
       }
       
       .chart-container {
-        height: 200px;
+        height: 220px;
       }
       
-      .content-wrap {
-        padding: 70px 0 0 0;
-      }
-
       .topbar {
         margin-bottom: 16px;
         padding: 20px 12px 0 12px;
@@ -561,6 +602,7 @@
 
       .date-filter-section {
         flex-direction: column;
+        gap: 15px;
       }
 
       .date-picker-container {
@@ -577,18 +619,14 @@
         font-size: 1.3rem;
       }
       
-      .content-wrap {
-        padding: 70px 0 0 0;
-      }
-
-      .sidebar {
-        width: 100%;
-        max-width: 100%;
-      }
-
       .user-info {
         flex-direction: column;
         text-align: center;
+        gap: 8px;
+      }
+      
+      .user-details {
+        align-items: center;
       }
 
       .topbar {
@@ -600,8 +638,34 @@
       }
       
       .chart-container {
-        height: 180px;
+        height: 200px;
       }
+      
+      .card-small {
+        padding: 15px;
+      }
+    }
+    
+    /* ===== LOADING STATES ===== */
+    .loading {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: loading 1.5s infinite;
+    }
+    
+    @keyframes loading {
+      0% { left: -100%; }
+      100% { left: 100%; }
     }
   </style>
 </head>
@@ -609,7 +673,7 @@
 @php
     // Get employee data
     $user = Auth::user() ?? null;
-    $employeeName = 'Admin'; // Default
+    $employeeName = 'Admin';
     $employeeId = null;
     
     if ($user) {
@@ -632,12 +696,15 @@
     $today = date('Y-m-d');
 @endphp
 
+<!-- Mobile Menu Toggle -->
 <button class="mobile-menu-toggle" id="mobileMenuToggle">
   <i class="fas fa-bars"></i>
 </button>
 
+<!-- Sidebar Overlay -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
+<!-- Sidebar -->
 <aside class="sidebar" id="sidebar">
   <div class="brand">
       <img src="{{ asset('images/logo_.png') }}" alt="Logo">
@@ -716,18 +783,17 @@
   </div>
 </aside>
 
+<!-- Main Content -->
 <main class="content-wrap" id="contentWrap">
+  <!-- Topbar -->
   <div class="topbar">
-    <!-- Page header with user dropdown on same line -->
     <div class="page-header-container">
       <div class="page-title-section">
         <h4 class="mb-1">Dashboard</h4>
-        <p class="text-muted mb-0">Overview of your inventory and sales</p>
+        <p class="text-muted mb-0">Overview of your Inventory and Sales</p>
       </div>
 
-      <!-- User Section -->
       <div class="user-section">
-        <!-- User Info Section with Dropdown -->
         <div class="user-dropdown">
           <button class="user-dropdown-toggle" id="userDropdownToggle">
             <img src="{{ asset('images/logo_.png') }}" alt="avatar" class="user-avatar">
@@ -752,7 +818,6 @@
           </div>
         </div>
         
-        <!-- Date Filter Container -->
         <div class="date-filter-container">
           <div class="date-filter-section">
             <!-- Date Picker Only -->
@@ -760,9 +825,8 @@
               <div class="input-group">
                 <input type="date" class="form-control" id="dateFilter" value="{{ $today }}">
                 <span class="input-group-text" id="calendarTrigger">
-  <i class="fas fa-calendar-alt"></i>
-</span>
-
+                  <i class="fas fa-calendar-alt"></i>
+                </span>
               </div>
             </div>
           </div>
@@ -771,13 +835,14 @@
     </div>
   </div>
 
+  <!-- Main Content Area -->
   <div class="main-content">
-    <!-- Stats Cards with Quick Links - Updated Colors -->
+    <!-- Stats Cards - Updated to match picture -->
     <div class="row g-3 mb-4">
+      <!-- Total Products -->
       <div class="col-xl-3 col-md-6">
         <a href="{{ route('admin.products') }}" class="stat-card">
-          <div class="card p-3">
-            <span class="stat-badge">View Products</span>
+          <div class="card p-3 card-small">
             <div class="d-flex">
               <div class="stat-icon me-3 icon-primary">
                 <i class="fas fa-box"></i>
@@ -793,10 +858,10 @@
         </a>
       </div>
 
+      <!-- Stock Out Today -->
       <div class="col-xl-3 col-md-6">
         <a href="{{ route('admin.pullout') }}" class="stat-card">
-          <div class="card p-3">
-            <span class="stat-badge">View Pullouts</span>
+          <div class="card p-3 card-small">
             <div class="d-flex">
               <div class="stat-icon me-3 icon-info">
                 <i class="fas fa-arrow-up"></i>
@@ -812,10 +877,10 @@
         </a>
       </div>
 
+      <!-- Products Near Expiry -->
       <div class="col-xl-3 col-md-6">
         <a href="{{ route('admin.products') }}?filter=near_expiry" class="stat-card">
-          <div class="card p-3">
-            <span class="stat-badge">Check Expiry</span>
+          <div class="card p-3 card-small">
             <div class="d-flex">
               <div class="stat-icon me-3 icon-warning">
                 <i class="fas fa-clock"></i>
@@ -831,10 +896,10 @@
         </a>
       </div>
 
+      <!-- Low Stock Items -->
       <div class="col-xl-3 col-md-6">
         <a href="{{ route('admin.products') }}?filter=low_stock" class="stat-card">
-          <div class="card p-3">
-            <span class="stat-badge">Restock Items</span>
+          <div class="card p-3 card-small">
             <div class="d-flex">
               <div class="stat-icon me-3 icon-danger">
                 <i class="fas fa-exclamation-triangle"></i>
@@ -851,11 +916,11 @@
       </div>
     </div>
 
-    <!-- SIMPLIFIED GRAPHS SECTION -->
+    <!-- Charts and Tables - Updated layout to match picture -->
     <div class="row g-3">
       <!-- Stock Movement Chart -->
       <div class="col-lg-6">
-        <div class="card p-3 card-small mb-3">
+        <div class="card p-3 card-small">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <strong>Stock Movement</strong>
             <small class="text-muted" id="trendPeriod">Last 7 Days</small>
@@ -868,13 +933,13 @@
 
       <!-- Sales by Category Chart -->
       <div class="col-lg-6">
-        <div class="card p-3 card-small mb-3">
+        <div class="card p-3 card-small">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <strong>Sales by Category</strong>
-            <small class="text-muted" id="salesPeriod">This Month</small>
+            <small class="text-muted" id="categoryPeriod">This Month</small>
           </div>
           <div class="chart-container">
-            <canvas id="salesChart"></canvas>
+            <canvas id="categoryChart"></canvas>
           </div>
         </div>
       </div>
@@ -887,7 +952,7 @@
             <small class="text-muted" id="topProductsPeriod">This Week</small>
           </div>
           <div class="table-responsive">
-            <table class="table table-hover mb-0">
+            <table class="table data-table">
               <thead>
                 <tr>
                   <th>Product</th>
@@ -898,34 +963,50 @@
               </thead>
               <tbody id="topProductsList">
                 @if(isset($topProducts) && count($topProducts) > 0)
-                  @foreach($topProducts as $product)
+                  @foreach($topProducts as $index => $product)
+                  @php
+                    if (is_object($product)) {
+                      $productName = $product->ProductName ?? 'N/A';
+                      $sku = $product->SKUNumber ?? 'N/A';
+                      $category = $product->CategoryName ?? ($product->category->CategoryName ?? 'N/A');
+                      $totalSold = $product->total_sold ?? 0;
+                      $stockQty = $product->StockQty ?? 0;
+                    } else {
+                      $productName = $product['name'] ?? 'N/A';
+                      $sku = $product['sku'] ?? 'N/A';
+                      $category = $product['category'] ?? 'N/A';
+                      $totalSold = $product['sold'] ?? 0;
+                      $stockQty = $product['stock'] ?? 0;
+                    }
+                    
+                    $stockClass = 'badge-success';
+                    if($stockQty <= 10) {
+                      $stockClass = 'badge-danger';
+                    } elseif($stockQty <= 20) {
+                      $stockClass = 'badge-warning';
+                    }
+                  @endphp
                   <tr>
                     <td>
-                      <div style="font-weight:600">{{ $product->ProductName }}</div>
-                      <small class="text-muted">SKU: {{ $product->SKUNumber }}</small>
+                      <div style="font-weight:600">{{ $productName }}</div>
+                      <small class="text-muted">SKU: {{ $sku }}</small>
                     </td>
-                    <td>{{ $product->category->CategoryName ?? 'N/A' }}</td>
+                    <td>{{ $category }}</td>
                     <td class="text-end">
-                      <span class="badge bg-primary">{{ $product->total_sold ?? 0 }}</span>
+                      <span class="badge bg-primary rounded-pill">{{ $totalSold }}</span>
                     </td>
                     <td class="text-end">
-                      @php
-                        $stockClass = 'bg-success';
-                        if($product->Stock <= 10) {
-                          $stockClass = 'bg-danger';
-                        } elseif($product->Stock <= 20) {
-                          $stockClass = 'bg-warning';
-                        }
-                      @endphp
-                      <span class="badge {{ $stockClass }}">{{ $product->Stock ?? 0 }}</span>
+                      <span class="status-badge {{ $stockClass }}">{{ $stockQty }}</span>
                     </td>
                   </tr>
                   @endforeach
                 @else
                   <tr>
-                    <td colspan="4" class="text-center text-muted py-3">
-                      <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
-                      No sales data available
+                    <td colspan="4" class="text-center py-4">
+                      <div class="text-muted">
+                        <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
+                        No sales data available
+                      </div>
                     </td>
                   </tr>
                 @endif
@@ -947,15 +1028,15 @@
           </div>
           <div class="row mt-3 text-center">
             <div class="col-4">
-              <div class="text-success fw-bold" id="healthyStock">{{ $stats['healthyStock'] ?? 0 }}</div>
+              <div class="text-success fw-bold" id="healthyStockCount">{{ $stats['healthyStock'] ?? 0 }}</div>
               <small class="text-muted">Healthy</small>
             </div>
             <div class="col-4">
-              <div class="text-warning fw-bold" id="warningStock">{{ $stats['warningStock'] ?? 0 }}</div>
+              <div class="text-warning fw-bold" id="warningStockCount">{{ $stats['warningStock'] ?? 0 }}</div>
               <small class="text-muted">Low</small>
             </div>
             <div class="col-4">
-              <div class="text-danger fw-bold" id="criticalStock">{{ $stats['criticalStock'] ?? 0 }}</div>
+              <div class="text-danger fw-bold" id="criticalStockCount">{{ $stats['criticalStock'] ?? 0 }}</div>
               <small class="text-muted">Critical</small>
             </div>
           </div>
@@ -965,88 +1046,192 @@
   </div>
 </main>
 
+<!-- JavaScript Libraries -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- Dashboard JavaScript -->
 <script>
-  // Mobile sidebar toggle functionality
-  const sidebar = document.getElementById('sidebar');
-  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const contentWrap = document.getElementById('contentWrap');
+  // Dashboard Configuration
+  const dashboardConfig = {
+    apiUrl: "{{ route('admin.dashboard.data') }}",
+    debugUrl: "/admin/dashboard/debug",
+    currentDate: "{{ $today }}"
+  };
 
-  mobileMenuToggle.addEventListener('click', function() {
-    sidebar.classList.toggle('mobile-open');
-    sidebarOverlay.classList.toggle('active');
-    document.body.style.overflow = sidebar.classList.contains('mobile-open') ? 'hidden' : '';
+  // Chart Instances
+  let trendChart = null;
+  let inventoryChart = null;
+  let categoryChart = null;
+
+  // Initialize Dashboard
+  document.addEventListener('DOMContentLoaded', function() {
+    initializeDashboard();
+    loadDashboardData();
+    
+    // Auto-refresh every 5 minutes
+    setInterval(loadDashboardData, 5 * 60 * 1000);
   });
 
-  sidebarOverlay.addEventListener('click', function() {
-    sidebar.classList.remove('mobile-open');
-    sidebarOverlay.classList.remove('active');
-    document.body.style.overflow = '';
-  });
+  // Initialize Dashboard Components
+  function initializeDashboard() {
+    initSidebar();
+    initUserDropdown();
+    initDateFilter();
+    createPlaceholderCharts();
+  }
 
-  document.querySelectorAll('.sidebar .nav-link').forEach(link => {
-    link.addEventListener('click', function() {
-      if (window.innerWidth < 992) {
+  // Sidebar Functionality
+  function initSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    mobileMenuToggle.addEventListener('click', function() {
+      sidebar.classList.toggle('mobile-open');
+      sidebarOverlay.classList.toggle('active');
+      document.body.style.overflow = sidebar.classList.contains('mobile-open') ? 'hidden' : '';
+    });
+
+    sidebarOverlay.addEventListener('click', function() {
+      sidebar.classList.remove('mobile-open');
+      sidebarOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // Close sidebar on mobile when clicking nav links
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        if (window.innerWidth < 992) {
+          sidebar.classList.remove('mobile-open');
+          sidebarOverlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+      if (window.innerWidth >= 992) {
         sidebar.classList.remove('mobile-open');
         sidebarOverlay.classList.remove('active');
         document.body.style.overflow = '';
       }
     });
-  });
+  }
 
-  // User dropdown functionality
-  const userDropdownToggle = document.getElementById('userDropdownToggle');
-  const userDropdownMenu = document.getElementById('userDropdownMenu');
-  
-  // Toggle user dropdown
-  userDropdownToggle.addEventListener('click', function(e) {
-    e.stopPropagation();
-    const isVisible = userDropdownMenu.style.display === 'block';
-    userDropdownMenu.style.display = isVisible ? 'none' : 'block';
-  });
-  
-  // Close dropdown when clicking outside
-  document.addEventListener('click', function() {
-    userDropdownMenu.style.display = 'none';
-  });
-  
-  // Close dropdown when clicking on a menu item
-  document.querySelectorAll('.user-dropdown-item').forEach(item => {
-    item.addEventListener('click', function() {
+  // User Dropdown Functionality
+  function initUserDropdown() {
+    const userDropdownToggle = document.getElementById('userDropdownToggle');
+    const userDropdownMenu = document.getElementById('userDropdownMenu');
+    
+    if (!userDropdownToggle || !userDropdownMenu) return;
+    
+    userDropdownToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isVisible = userDropdownMenu.style.display === 'block';
+      userDropdownMenu.style.display = isVisible ? 'none' : 'block';
+    });
+    
+    document.addEventListener('click', function() {
       userDropdownMenu.style.display = 'none';
     });
-  });
-
-  // ========== DATE FILTER FUNCTIONALITY ==========
-  const dateFilter = document.getElementById('dateFilter');
-
-  const calendarTrigger = document.getElementById('calendarTrigger');
-
-// Open date picker when calendar icon is clicked
-calendarTrigger.addEventListener('click', () => {
-  if (dateFilter.showPicker) {
-    dateFilter.showPicker(); // Chrome, Edge, Brave
-  } else {
-    dateFilter.focus(); // Fallback
+    
+    // Close on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        userDropdownMenu.style.display = 'none';
+      }
+    });
   }
-});
 
-  
-  // Auto-apply date filter on change
-  dateFilter.addEventListener('change', function() {
-    applyDateFilter(this.value);
-  });
+  // Date Filter Functionality
+  function initDateFilter() {
+    const dateFilter = document.getElementById('dateFilter');
+    const calendarTrigger = document.getElementById('calendarTrigger');
 
-  async function applyDateFilter(date) {
-    // Show loading state
+    if (!dateFilter || !calendarTrigger) return;
+
+    calendarTrigger.addEventListener('click', () => {
+      if (dateFilter.showPicker) {
+        dateFilter.showPicker();
+      } else {
+        dateFilter.focus();
+      }
+    });
+    
+    dateFilter.addEventListener('change', function() {
+      applyDateFilter(this.value);
+    });
+  }
+
+  // Create Placeholder Charts
+  function createPlaceholderCharts() {
+    // Stock Movement Chart Placeholder
+    const trendCtx = document.getElementById('trendChart');
+    if (trendCtx) {
+      trendChart = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Stock Movement',
+            data: [0, 0, 0, 0, 0, 0, 0],
+            borderColor: '#3b3183',
+            backgroundColor: 'rgba(59, 49, 131, 0.05)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: 4,
+            pointBackgroundColor: '#3b3183'
+          }]
+        },
+        options: getChartOptions('Stock Movement')
+      });
+    }
+
+    // Inventory Chart Placeholder
+    const inventoryCtx = document.getElementById('inventoryChart');
+    if (inventoryCtx) {
+      inventoryChart = new Chart(inventoryCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Healthy', 'Low', 'Critical'],
+          datasets: [{
+            data: [0, 0, 0],
+            backgroundColor: ['#23b07a', '#f08a24', '#e05252'],
+            borderWidth: 2,
+            borderColor: '#fff'
+          }]
+        },
+        options: getChartOptions('Inventory Status', true)
+      });
+    }
+
+    // Category Chart Placeholder
+    const categoryCtx = document.getElementById('categoryChart');
+    if (categoryCtx) {
+      categoryChart = new Chart(categoryCtx, {
+        type: 'bar',
+        data: {
+          labels: ['No Data'],
+          datasets: [{
+            label: 'Sales',
+            data: [0],
+            backgroundColor: '#3b3183',
+            borderRadius: 4
+          }]
+        },
+        options: getChartOptions('Category Performance')
+      });
+    }
+  }
+
+  // Load Dashboard Data
+  async function loadDashboardData() {
     showLoading();
     
     try {
-      // Fetch data for selected date
-      const response = await fetch('/api/dashboard-data?date=' + date, {
+      const response = await fetch(dashboardConfig.apiUrl, {
         headers: {
           'X-Requested-With': 'XMLHttpRequest',
           'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
@@ -1054,109 +1239,124 @@ calendarTrigger.addEventListener('click', () => {
       });
       
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
       
       const data = await response.json();
-      
-      // Update dashboard with real data
-      updateDashboardWithData(data);
+      updateDashboard(data);
       hideLoading();
       
-      // Show success message
+    } catch (error) {
+      console.error('Error loading dashboard data:', error);
+      hideLoading();
+      showError('Failed to load dashboard data. Please try again.');
+    }
+  }
+
+  // Apply Date Filter
+  async function applyDateFilter(date) {
+    showLoading();
+    
+    try {
+      const response = await fetch(`${dashboardConfig.apiUrl}?date=${date}`, {
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        }
+      });
+      
+      if (!response.ok) throw new Error('Network error');
+      
+      const data = await response.json();
+      updateDashboard(data);
+      hideLoading();
       showToast(`Dashboard updated for ${formatDate(date)}`);
       
     } catch (error) {
-      console.error('Error fetching dashboard data:', error);
+      console.error('Error applying date filter:', error);
       hideLoading();
-      showError('Failed to update dashboard data');
+      showError('Failed to update dashboard');
     }
   }
 
-  async function loadInitialDashboardData() {
-    try {
-      // Fetch initial dashboard data
-      const response = await fetch('/api/dashboard-data', {
-        headers: {
-          'X-Requested-With': 'XMLHttpRequest',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-        }
-      });
-      
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
+  // Update Dashboard with Data
+  function updateDashboard(data) {
+    // Update Stats
+    updateStats(data.stats);
+    
+    // Update Charts
+    updateCharts(data.charts);
+    
+    // Update Top Products
+    updateTopProducts(data.topProducts || []);
+    
+    // Update Period Labels
+    updatePeriodLabels(data.date);
+  }
+
+  // Update Statistics
+  function updateStats(stats) {
+    if (!stats) return;
+    
+    const statElements = {
+      'totalProducts': 'totalProducts',
+      'stockOutToday': 'stockOutToday',
+      'todayRevenue': 'todayRevenue',
+      'lowStock': 'lowStock',
+      'nearExpiry': 'nearExpiry',
+      'healthyStock': 'healthyStockCount',
+      'warningStock': 'warningStockCount',
+      'criticalStock': 'criticalStockCount',
+      'outOfStock': 'outOfStockCount'
+    };
+    
+    Object.entries(statElements).forEach(([key, elementId]) => {
+      const element = document.getElementById(elementId);
+      if (element) {
+        element.textContent = formatNumber(stats[key] || 0);
       }
-      
-      const data = await response.json();
-      
-      // Initialize charts with real data
-      initializeChartsWithData(data);
-      
-    } catch (error) {
-      console.error('Error loading initial dashboard data:', error);
-      // Use fallback data if API fails
-      useFallbackData();
+    });
+  }
+
+  // Update Charts
+  function updateCharts(charts) {
+    if (!charts) return;
+    
+    // Update Stock Movement Chart
+    if (trendChart && charts.salesTrend) {
+      trendChart.data.labels = charts.salesTrend.labels;
+      trendChart.data.datasets[0].data = charts.salesTrend.units;
+      trendChart.update();
+    }
+    
+    // Update Inventory Chart
+    if (inventoryChart && charts.inventoryStatus) {
+      // Only show Healthy, Low, Critical (skip Out of Stock for doughnut chart)
+      const inventoryData = [
+        charts.inventoryStatus.data[0] || 0, // Healthy
+        charts.inventoryStatus.data[1] || 0, // Low
+        charts.inventoryStatus.data[2] || 0  // Critical
+      ];
+      inventoryChart.data.datasets[0].data = inventoryData;
+      inventoryChart.update();
+    }
+    
+    // Update Category Chart
+    if (categoryChart && charts.categoryPerformance) {
+      categoryChart.data.labels = charts.categoryPerformance.labels;
+      categoryChart.data.datasets[0].data = charts.categoryPerformance.data;
+      categoryChart.update();
     }
   }
 
-  function updateDashboardWithData(data) {
-    // Update stats
-    document.getElementById('totalProducts').textContent = data.stats.totalProducts || 0;
-    document.getElementById('stockOutToday').textContent = data.stats.stockOutToday || 0;
-    document.getElementById('nearExpiry').textContent = data.stats.nearExpiry || 0;
-    document.getElementById('lowStock').textContent = data.stats.lowStock || 0;
-    
-    // Update inventory status
-    document.getElementById('healthyStock').textContent = data.stats.healthyStock || 0;
-    document.getElementById('warningStock').textContent = data.stats.warningStock || 0;
-    document.getElementById('criticalStock').textContent = data.stats.criticalStock || 0;
-    
-    // Update charts if they exist
-    if (window.trendChart && data.charts.stockMovement) {
-      updateChartData(trendChart, data.charts.stockMovement.labels, data.charts.stockMovement.data);
-    }
-    
-    if (window.salesChart && data.charts.salesByCategory) {
-      updateChartData(salesChart, data.charts.salesByCategory.labels, data.charts.salesByCategory.data);
-    }
-    
-    if (window.inventoryChart && data.charts.inventoryStatus) {
-      updateChartData(inventoryChart, data.charts.inventoryStatus.labels, data.charts.inventoryStatus.data);
-    }
-    
-    // Update period labels
-    const formattedDate = formatDate(data.date || dateFilter.value);
-    document.getElementById('trendPeriod').textContent = `Week of ${formattedDate}`;
-    document.getElementById('salesPeriod').textContent = `Month of ${new Date(data.date || dateFilter.value).toLocaleString('default', { month: 'long' })}`;
-    
-    // Update top products table
-    updateTopProductsTable(data.topProducts || []);
-  }
-
-  function updateTopProductsTable(products) {
+  // Update Top Products
+  function updateTopProducts(products) {
     const tbody = document.getElementById('topProductsList');
-    if (!tbody) return;
-    
-    if (products.length === 0) {
-      tbody.innerHTML = `
-        <tr>
-          <td colspan="4" class="text-center text-muted py-3">
-            <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
-            No sales data available
-          </td>
-        </tr>
-      `;
-      return;
-    }
+    if (!tbody || !products.length) return;
     
     let html = '';
-    products.forEach(product => {
-      let stockClass = 'bg-success';
-      if (product.stock <= 10) {
-        stockClass = 'bg-danger';
-      } else if (product.stock <= 20) {
-        stockClass = 'bg-warning';
-      }
+    products.forEach((product, index) => {
+      const stockClass = getStockClass(product.stock);
       
       html += `
         <tr>
@@ -1164,12 +1364,12 @@ calendarTrigger.addEventListener('click', () => {
             <div style="font-weight:600">${product.name}</div>
             <small class="text-muted">SKU: ${product.sku}</small>
           </td>
-          <td>${product.category || 'N/A'}</td>
+          <td>${product.category}</td>
           <td class="text-end">
-            <span class="badge bg-primary">${product.sold || 0}</span>
+            <span class="badge bg-primary rounded-pill">${product.sold}</span>
           </td>
           <td class="text-end">
-            <span class="badge ${stockClass}">${product.stock || 0}</span>
+            <span class="status-badge ${stockClass}">${product.stock}</span>
           </td>
         </tr>
       `;
@@ -1178,187 +1378,16 @@ calendarTrigger.addEventListener('click', () => {
     tbody.innerHTML = html;
   }
 
-  function initializeChartsWithData(data) {
-    // Initialize Stock Movement Chart with real data
-    if (document.getElementById('trendChart') && data.charts.stockMovement) {
-      trendChart = new Chart(document.getElementById('trendChart'), {
-        type: 'line',
-        data: {
-          labels: data.charts.stockMovement.labels || ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-          datasets: [{
-            label: 'Stock Movements',
-            data: data.charts.stockMovement.data || [0, 0, 0, 0, 0, 0, 0],
-            borderColor: '#3b3183',
-            backgroundColor: 'rgba(59, 49, 131, 0.05)',
-            tension: 0.4,
-            fill: true,
-            pointRadius: 4,
-            pointBackgroundColor: '#3b3183',
-            pointBorderColor: '#fff',
-            pointBorderWidth: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { 
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#3b3183',
-              titleColor: '#fff',
-              bodyColor: '#fff'
-            }
-          },
-          scales: {
-            y: { 
-              beginAtZero: true,
-              ticks: {
-                callback: function(value) {
-                  return value;
-                }
-              },
-              grid: { color: 'rgba(0,0,0,0.05)' }
-            },
-            x: { 
-              grid: { display: false } 
-            }
-          }
-        }
-      });
-    }
-
-    // Initialize Sales by Category Chart with real data
-    if (document.getElementById('salesChart') && data.charts.salesByCategory) {
-      salesChart = new Chart(document.getElementById('salesChart'), {
-        type: 'bar',
-        data: {
-          labels: data.charts.salesByCategory.labels || [],
-          datasets: [{
-            label: 'Sales',
-            data: data.charts.salesByCategory.data || [],
-            backgroundColor: [
-              '#3b3183',
-              '#5a4fa3',
-              '#796dc3',
-              '#988ce3',
-              '#b7abff'
-            ],
-            borderWidth: 0,
-            borderRadius: 4
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { 
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#3b3183',
-              titleColor: '#fff',
-              bodyColor: '#fff',
-              callbacks: {
-                label: function(context) {
-                  return `${context.label}: ${context.parsed.y} sales`;
-                }
-              }
-            }
-          },
-          scales: {
-            y: { 
-              beginAtZero: true,
-              grid: { color: 'rgba(0,0,0,0.05)' },
-              ticks: {
-                callback: function(value) {
-                  return value;
-                }
-              }
-            },
-            x: { 
-              grid: { display: false } 
-            }
-          }
-        }
-      });
-    }
-
-    // Initialize Inventory Status Chart with real data
-    if (document.getElementById('inventoryChart') && data.charts.inventoryStatus) {
-      inventoryChart = new Chart(document.getElementById('inventoryChart'), {
-        type: 'doughnut',
-        data: {
-          labels: data.charts.inventoryStatus.labels || ['Healthy', 'Low Stock', 'Critical'],
-          datasets: [{
-            data: data.charts.inventoryStatus.data || [0, 0, 0],
-            backgroundColor: [
-              '#23b07a',
-              '#f08a24',
-              '#e05252'
-            ],
-            borderWidth: 2,
-            borderColor: '#fff'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '70%',
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: {
-                padding: 15,
-                usePointStyle: true,
-                font: {
-                  size: 11
-                }
-              }
-            },
-            tooltip: {
-              callbacks: {
-                label: function(context) {
-                  let label = context.label || '';
-                  if (label) {
-                    label += ': ';
-                  }
-                  label += context.parsed + ' items';
-                  return label;
-                }
-              }
-            }
-          }
-        }
-      });
-    }
+  // Update Period Labels
+  function updatePeriodLabels(date) {
+    const formattedDate = formatDate(date);
+    
+    document.getElementById('trendPeriod').textContent = `Week of ${formattedDate}`;
+    document.getElementById('topProductsPeriod').textContent = `Week of ${formattedDate}`;
+    document.getElementById('categoryPeriod').textContent = `Month of ${new Date(date).toLocaleString('default', { month: 'long' })}`;
   }
 
-  function useFallbackData() {
-    // Fallback to server-side data
-    if (window.trendChart) {
-      updateChartData(trendChart, 
-        ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], 
-        [120, 150, 110, 180, 170, 210, 190]
-      );
-    }
-    
-    if (window.salesChart) {
-      updateChartData(salesChart,
-        ['Beauty', 'Clothing', 'Accessories', 'Gifts', 'Other'],
-        [35, 25, 20, 15, 5]
-      );
-    }
-    
-    if (window.inventoryChart) {
-      const healthy = parseInt('{{ $stats["healthyStock"] ?? 60 }}');
-      const warning = parseInt('{{ $stats["warningStock"] ?? 25 }}');
-      const critical = parseInt('{{ $stats["criticalStock"] ?? 15 }}');
-      
-      updateChartData(inventoryChart,
-        ['Healthy', 'Low Stock', 'Critical'],
-        [healthy, warning, critical]
-      );
-    }
-  }
-
+  // Utility Functions
   function formatDate(dateString) {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', { 
@@ -1368,48 +1397,82 @@ calendarTrigger.addEventListener('click', () => {
     });
   }
 
-  function updateChartData(chart, labels, data) {
-    if (chart) {
-      chart.data.labels = labels;
-      chart.data.datasets[0].data = data;
-      chart.update();
-    }
+  function formatNumber(num, decimals = 0) {
+    if (typeof num !== 'number') num = parseFloat(num) || 0;
+    return num.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
   }
 
-  // Utility functions
+  function getStockClass(stock) {
+    if (stock <= 10) return 'badge-danger';
+    if (stock <= 20) return 'badge-warning';
+    return 'badge-success';
+  }
+
+  function getChartOptions(title, isDoughnut = false) {
+    const baseOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: !isDoughnut,
+          position: 'top'
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          titleColor: '#fff',
+          bodyColor: '#fff'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: {
+            color: 'rgba(0,0,0,0.05)'
+          },
+          ticks: {
+            callback: function(value) {
+              return formatNumber(value);
+            }
+          }
+        },
+        x: {
+          grid: {
+            display: false
+          }
+        }
+      }
+    };
+
+    if (isDoughnut) {
+      baseOptions.plugins.legend = {
+        position: 'bottom',
+        labels: {
+          padding: 15,
+          usePointStyle: true,
+          font: {
+            size: 11
+          }
+        }
+      };
+      baseOptions.cutout = '70%';
+    }
+
+    return baseOptions;
+  }
+
+  // UI Feedback Functions
   function showLoading() {
-    // Add subtle loading effect to stats cards
-    document.querySelectorAll('.stat-card').forEach(card => {
-      card.style.opacity = '0.8';
-    });
-    
-    // Show loading indicator on charts
-    document.querySelectorAll('.chart-container').forEach(container => {
-      const loadingDiv = document.createElement('div');
-      loadingDiv.className = 'chart-loading';
-      loadingDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-      loadingDiv.style.cssText = `
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-size: 20px;
-        color: var(--primary-color);
-        z-index: 10;
-      `;
-      container.appendChild(loadingDiv);
+    document.querySelectorAll('.stat-card, .card-small').forEach(card => {
+      card.classList.add('loading');
     });
   }
 
   function hideLoading() {
-    // Remove loading effect
-    document.querySelectorAll('.stat-card').forEach(card => {
-      card.style.opacity = '1';
-    });
-    
-    // Remove loading indicators
-    document.querySelectorAll('.chart-loading').forEach(loading => {
-      loading.remove();
+    document.querySelectorAll('.stat-card, .card-small').forEach(card => {
+      card.classList.remove('loading');
     });
   }
 
@@ -1417,13 +1480,13 @@ calendarTrigger.addEventListener('click', () => {
     // Create toast element
     const toast = document.createElement('div');
     toast.className = 'position-fixed bottom-0 end-0 p-3';
-    toast.style.zIndex = '1050';
+    toast.style.zIndex = '9999';
     
     toast.innerHTML = `
-      <div class="toast show" role="alert">
+      <div class="toast show" role="alert" style="min-width: 250px;">
         <div class="toast-header bg-primary text-white">
           <strong class="me-auto">Dashboard Updated</strong>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+          <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.remove()"></button>
         </div>
         <div class="toast-body">
           <i class="fas fa-check-circle text-success me-2"></i>${message}
@@ -1435,7 +1498,9 @@ calendarTrigger.addEventListener('click', () => {
     
     // Auto remove after 3 seconds
     setTimeout(() => {
-      toast.remove();
+      if (toast.parentElement) {
+        toast.remove();
+      }
     }, 3000);
   }
 
@@ -1443,16 +1508,16 @@ calendarTrigger.addEventListener('click', () => {
     // Create error toast
     const toast = document.createElement('div');
     toast.className = 'position-fixed bottom-0 end-0 p-3';
-    toast.style.zIndex = '1050';
+    toast.style.zIndex = '9999';
     
     toast.innerHTML = `
-      <div class="toast show" role="alert">
+      <div class="toast show" role="alert" style="min-width: 250px;">
         <div class="toast-header bg-danger text-white">
           <strong class="me-auto">Error</strong>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+          <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.remove()"></button>
         </div>
         <div class="toast-body">
-          <i class="fas fa-exclamation-circle me-2"></i>${message}
+          <i class="fas fa-times-circle me-2"></i>${message}
         </div>
       </div>
     `;
@@ -1461,32 +1526,33 @@ calendarTrigger.addEventListener('click', () => {
     
     // Auto remove after 5 seconds
     setTimeout(() => {
-      toast.remove();
+      if (toast.parentElement) {
+        toast.remove();
+      }
     }, 5000);
   }
 
-  // Close dropdowns on window resize
-  window.addEventListener('resize', function() {
-    if (window.innerWidth >= 992) {
-      sidebar.classList.remove('mobile-open');
-      sidebarOverlay.classList.remove('active');
-      document.body.style.overflow = '';
+  // Debug function
+  async function debugDashboard() {
+    try {
+      const response = await fetch(dashboardConfig.debugUrl, {
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        }
+      });
+      
+      if (!response.ok) throw new Error('Debug failed');
+      
+      const data = await response.json();
+      console.log('Dashboard Debug:', data);
+      alert('Check console for debug information');
+      
+    } catch (error) {
+      console.error('Debug error:', error);
+      alert('Debug failed: ' + error.message);
     }
-    
-    // Close dropdowns on mobile view
-    if (window.innerWidth < 992) {
-      userDropdownMenu.style.display = 'none';
-    }
-  });
-
-  // Load initial dashboard data when page loads
-  document.addEventListener('DOMContentLoaded', function() {
-    // Load initial data from server
-    loadInitialDashboardData();
-    
-    // Auto-refresh dashboard every 5 minutes
-    setInterval(loadInitialDashboardData, 5 * 60 * 1000);
-  });
+  }
 </script>
 </body>
 </html>

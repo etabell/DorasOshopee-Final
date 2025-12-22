@@ -44,16 +44,25 @@
             flex: 1;
         }
         .brand-title {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 700;
             color: #3b3183;
-            margin-bottom: 5px;
+            margin-bottom: 0;
             line-height: 1.1;
         }
         .brand-subtitle {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3b3183;
+            margin: 0 0 8px 0;
+            line-height: 1.1;
+        }
+        .brand-tagline {
             font-size: 1.2rem;
             color: #5b5f72;
             font-weight: 400;
+            margin: 0;
+            white-space: nowrap; /* Ensures the tagline stays on one line */
         }
         .login-card {
             background: white;
@@ -112,10 +121,6 @@
             color: #8D8EF6;
             font-size: 0.9rem;
             padding: 0;
-            margin-top: 8px;
-            text-align: center;
-            width: 100%;
-            display: block;
             cursor: pointer;
             text-decoration: none;
         }
@@ -149,17 +154,6 @@
             border-bottom: 1px solid #dadde1;
             margin: 20px 0;
         }
-        .create-account {
-            text-align: center;
-            padding-top: 15px;
-            border-top: 1px solid #dadde1;
-        }
-        .create-account-text {
-            color: #6c757d;
-            font-size: 0.9rem;
-            margin: 0;
-        }
-        
         /* Responsive Design */
         @media (max-width: 992px) {
             .brand-section {
@@ -167,17 +161,19 @@
                 gap: 20px;
             }
             .brand-title {
-                font-size: 2rem;
+                font-size: 2.4rem;
             }
             .brand-subtitle {
+                font-size: 1.6rem;
+            }
+            .brand-tagline {
                 font-size: 1.1rem;
             }
             .brand-logo {
-                width: 140px;
-                height: 140px;
+                width: 160px;
+                height: 160px;
             }
         }
-        
         @media (max-width: 768px) {
             .row {
                 text-align: center;
@@ -196,33 +192,40 @@
                 margin: 0 auto;
             }
             .brand-title {
-                font-size: 2.2rem;
+                font-size: 2.4rem;
+            }
+            .brand-subtitle {
+                font-size: 1.6rem;
+            }
+            .brand-tagline {
+                font-size: 1rem;
             }
             .brand-logo {
                 width: 160px;
                 height: 160px;
             }
         }
-        
         @media (max-width: 576px) {
             .login-wrapper {
                 padding: 10px;
             }
             .brand-title {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
             .brand-subtitle {
-                font-size: 1rem;
+                font-size: 1.4rem;
+            }
+            .brand-tagline {
+                font-size: 0.95rem;
             }
             .brand-logo {
-                width: 120px;
-                height: 120px;
+                width: 140px;
+                height: 140px;
             }
             .login-card {
                 padding: 15px;
             }
         }
-        
         /* Animation for alerts */
         .alert-success {
             animation: fadeIn 0.8s ease-in-out;
@@ -234,39 +237,33 @@
             font-size: 0.9rem;
             margin-bottom: 15px;
         }
-        
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
         .text-danger {
             font-size: 0.875rem;
             text-align: left;
             margin-top: 5px;
             color: #e05252;
         }
-        
         .form-group {
             margin-bottom: 1rem;
             text-align: left;
         }
-        
-        /* Modal Styles */
+        /* Modal Styles (unchanged) */
         .modal-content {
             border-radius: 8px;
             border: none;
             box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
             font-family: 'Poppins', sans-serif;
         }
-        
         .modal-header {
             background: #f8f8ff;
             border-bottom: 1px solid #dddfe2;
             border-radius: 8px 8px 0 0;
             padding: 20px;
         }
-        
         .modal-title {
             color: #3b3183;
             font-weight: 600;
@@ -275,29 +272,24 @@
             align-items: center;
             gap: 8px;
         }
-        
         .modal-title i {
             color: #8D8EF6;
         }
-        
         .modal-body {
             padding: 25px;
         }
-        
         .modal-footer {
             border-top: 1px solid #dddfe2;
             padding: 15px 25px;
             background: #f8f8ff;
             border-radius: 0 0 8px 8px;
         }
-        
         .modal-subtitle {
             color: #5b5f72;
             font-size: 0.95rem;
             margin-bottom: 20px;
             text-align: center;
         }
-        
         .btn-modal-primary {
             background: #8D8EF6;
             border: none;
@@ -310,26 +302,9 @@
             width: 100%;
             margin-top: 10px;
         }
-        
         .btn-modal-primary:hover {
             background: #7a7bf0;
         }
-        
-        .btn-modal-secondary {
-            background: #f5f6f7;
-            border: 1px solid #dddfe2;
-            border-radius: 6px;
-            padding: 10px 20px;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #5b5f72;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-modal-secondary:hover {
-            background: #e9ecef;
-        }
-        
         .modal-alert {
             animation: fadeIn 0.8s ease-in-out;
             background-color: #E6E6FF;
@@ -344,23 +319,11 @@
             align-items: center;
             gap: 10px;
         }
-        
         .modal-alert.danger {
             background-color: #ffe6e6;
             color: #a34b4b;
             border: 1px solid #f68d8d;
         }
-        
-        .modal-alert i {
-            font-size: 1.1rem;
-        }
-        
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        
         .loading-spinner {
             display: inline-block;
             width: 20px;
@@ -371,16 +334,13 @@
             animation: spin 1s ease-in-out infinite;
             margin-right: 8px;
         }
-        
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-        
         .btn[disabled] {
             opacity: 0.7;
             cursor: not-allowed;
         }
-        
         /* Two-step modal styles */
         .step-indicator {
             display: flex;
@@ -389,14 +349,12 @@
             gap: 20px;
             margin-bottom: 25px;
         }
-        
         .step {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
         }
-        
         .step-circle {
             width: 30px;
             height: 30px;
@@ -410,38 +368,31 @@
             font-size: 0.9rem;
             transition: all 0.3s ease;
         }
-        
         .step-circle.active {
             background: #8D8EF6;
             color: white;
         }
-        
         .step-circle.completed {
             background: #28a745;
             color: white;
         }
-        
         .step-label {
             font-size: 0.8rem;
             color: #6c757d;
             font-weight: 500;
         }
-        
         .step-line {
             width: 40px;
             height: 2px;
             background: #e9ecef;
             margin-top: -15px;
         }
-        
         .step-content {
             display: none;
         }
-        
         .step-content.active {
             display: block;
         }
-        
         .verified-email-badge {
             background: #E6E6FF;
             border: 1px solid #8D8EF6;
@@ -452,38 +403,30 @@
             align-items: center;
             gap: 10px;
         }
-        
         .verified-email-badge i {
             color: #4B50A3;
         }
-        
         .verified-email-badge span {
             color: #4B50A3;
             font-weight: 500;
         }
-        
         .password-strength {
             margin-top: 5px;
             font-size: 0.85rem;
         }
-        
         .strength-weak { color: #dc3545; }
         .strength-medium { color: #ffc107; }
         .strength-strong { color: #28a745; }
-        
         .password-match {
             margin-top: 5px;
             font-size: 0.85rem;
         }
-        
         .form-control.is-invalid {
             border-color: #dc3545;
         }
-        
         .form-control.is-valid {
             border-color: #28a745;
         }
-        
         .back-btn {
             background: none;
             border: none;
@@ -495,10 +438,18 @@
             gap: 5px;
             margin-bottom: 15px;
         }
-        
         .back-btn:hover {
             color: #7a7bf0;
             text-decoration: underline;
+        }
+        .remember-forgot-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .remember-forgot-wrapper .form-check {
+            margin-bottom: 0;
         }
     </style>
 </head>
@@ -510,8 +461,9 @@
                     <div class="brand-section">
                         <img src="{{ asset('images/logo1.png') }}" alt="Dora's Oshoppe Logo" class="brand-logo">
                         <div class="brand-text">
-                            <h1 class="brand-title">DORA'S OSHOPPE GIFT SHOP</h1>
-                            <p class="brand-subtitle">your one stop gift shop.</p>
+                            <h1 class="brand-title">DORA'S OSHOPPE</h1>
+                            <p class="brand-subtitle">GIFT SHOP</p>
+                            <p class="brand-tagline">your one stop gift shop.</p>
                         </div>
                     </div>
                 </div>
@@ -564,19 +516,17 @@
                             <!-- Login Button -->
                             <button type="submit" class="btn btn-login" id="loginBtn">Log in</button>
 
-                            <!-- Forgot Password Button (Triggers Modal) -->
-                            <button type="button" class="btn-forgot" data-bs-toggle="modal" data-bs-target="#passwordResetModal">
-                                Forgot Password?
-                            </button>
-
                             <div class="divider"></div>
 
-                            <!-- Remember Me Checkbox -->
-                            <div class="form-group">
+                            <!-- Remember Me Checkbox and Forgot Password -->
+                            <div class="remember-forgot-wrapper">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="remember" id="remember">
                                     <label class="form-check-label" for="remember">Remember me</label>
                                 </div>
+                                <button type="button" class="btn-forgot" data-bs-toggle="modal" data-bs-target="#passwordResetModal">
+                                    Forgot Password?
+                                </button>
                             </div>
                         </form>
                     </div>
@@ -737,7 +687,7 @@
             button.disabled = true;
         });
 
-        // Password Reset Modal Logic
+        // Password Reset Modal Logic (unchanged)
         document.addEventListener('DOMContentLoaded', function() {
             const modal = document.getElementById('passwordResetModal');
             const verifyEmailForm = document.getElementById('verifyEmailForm');
@@ -752,36 +702,24 @@
             
             let verifiedEmail = '';
             
-            // Reset modal when opened
             modal.addEventListener('show.bs.modal', function () {
                 resetModal();
             });
             
-            // Step 1: Email Verification
             verifyEmailForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                
-                // Reset alert
                 modalAlert.style.display = 'none';
-                
-                // Show loading state
                 const verifyBtn = document.getElementById('verifyBtn');
                 const originalContent = verifyBtn.innerHTML;
                 verifyBtn.innerHTML = '<span class="loading-spinner"></span> Verifying...';
                 verifyBtn.disabled = true;
-                
-                // Get form data
                 const formData = new FormData(this);
                 const email = formData.get('email');
-                
-                // Validate email
                 if (!isValidEmail(email)) {
                     showModalAlert('Please enter a valid email address.', 'danger');
                     resetButton(verifyBtn, originalContent);
                     return;
                 }
-                
-                // Submit via AJAX
                 fetch('{{ route("password.email") }}', {
                     method: 'POST',
                     body: formData,
@@ -793,17 +731,10 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        // Store verified email
                         verifiedEmail = email;
                         verifiedEmailText.textContent = email;
-                        
-                        // Show success message
                         showModalAlert(data.message, 'success');
-                        
-                        // Move to step 2
-                        setTimeout(() => {
-                            goToStep2();
-                        }, 1000);
+                        setTimeout(() => goToStep2(), 1000);
                     } else {
                         showModalAlert(data.message || 'Email verification failed.', 'danger');
                     }
@@ -812,40 +743,27 @@
                     console.error('Error:', error);
                     showModalAlert('An error occurred. Please try again.', 'danger');
                 })
-                .finally(() => {
-                    resetButton(verifyBtn, originalContent);
-                });
+                .finally(() => resetButton(verifyBtn, originalContent));
             });
             
-            // Step 2: Password Reset
             resetPasswordForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                
-                // Validate passwords
                 const password = document.getElementById('newPassword').value;
                 const confirmPassword = document.getElementById('confirmPassword').value;
-                
                 if (password.length < 6) {
                     showModalAlert('Password must be at least 6 characters long.', 'danger');
                     return;
                 }
-                
                 if (password !== confirmPassword) {
                     showModalAlert('Passwords do not match.', 'danger');
                     return;
                 }
-                
-                // Show loading state
                 const resetBtn = document.getElementById('resetBtn');
                 const originalContent = resetBtn.innerHTML;
                 resetBtn.innerHTML = '<span class="loading-spinner"></span> Resetting...';
                 resetBtn.disabled = true;
-                
-                // Prepare form data
                 const formData = new FormData(this);
                 formData.append('email', verifiedEmail);
-                
-                // Submit via AJAX
                 fetch('{{ route("password.reset") }}', {
                     method: 'POST',
                     body: formData,
@@ -858,20 +776,12 @@
                 .then(data => {
                     if (data.success) {
                         showModalAlert(data.message, 'success');
-                        
-                        // Clear forms
                         verifyEmailForm.reset();
                         resetPasswordForm.reset();
-                        
-                        // Close modal and redirect after 2 seconds
                         setTimeout(() => {
                             const modalInstance = bootstrap.Modal.getInstance(modal);
                             modalInstance.hide();
-                            
-                            // Redirect to login page if needed
-                            if (data.redirect) {
-                                window.location.href = data.redirect;
-                            }
+                            if (data.redirect) window.location.href = data.redirect;
                         }, 2000);
                     } else {
                         showModalAlert(data.message || 'Password reset failed.', 'danger');
@@ -881,17 +791,13 @@
                     console.error('Error:', error);
                     showModalAlert('An error occurred. Please try again.', 'danger');
                 })
-                .finally(() => {
-                    resetButton(resetBtn, originalContent);
-                });
+                .finally(() => resetButton(resetBtn, originalContent));
             });
             
-            // Back button
             backToStep1Btn.addEventListener('click', function() {
                 goToStep1();
             });
             
-            // Password strength checker
             const passwordInput = document.getElementById('newPassword');
             const confirmInput = document.getElementById('confirmPassword');
             const strengthDisplay = document.getElementById('passwordStrength');
@@ -901,19 +807,16 @@
                 const password = this.value;
                 let strength = 'Weak';
                 let strengthClass = 'strength-weak';
-                
                 if (password.length >= 8) {
                     const hasUpperCase = /[A-Z]/.test(password);
                     const hasLowerCase = /[a-z]/.test(password);
                     const hasNumbers = /\d/.test(password);
                     const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
-                    
                     let score = 0;
                     if (hasUpperCase) score++;
                     if (hasLowerCase) score++;
                     if (hasNumbers) score++;
                     if (hasSpecial) score++;
-                    
                     if (score >= 3 && password.length >= 10) {
                         strength = 'Strong';
                         strengthClass = 'strength-strong';
@@ -922,15 +825,11 @@
                         strengthClass = 'strength-medium';
                     }
                 }
-                
                 strengthDisplay.textContent = `Password strength: ${strength}`;
                 strengthDisplay.className = `password-strength ${strengthClass}`;
-                
-                // Update match display
                 checkPasswordMatch();
             });
             
-            // Password match checker
             function checkPasswordMatch() {
                 if (passwordInput.value && confirmInput.value) {
                     if (passwordInput.value === confirmInput.value) {
@@ -955,7 +854,6 @@
             
             confirmInput.addEventListener('input', checkPasswordMatch);
             
-            // Helper functions
             function isValidEmail(email) {
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 return emailRegex.test(email);
@@ -963,20 +861,10 @@
             
             function showModalAlert(message, type = 'success') {
                 const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
-                
-                modalAlert.innerHTML = `
-                    <i class="fas ${icon}"></i>
-                    <span>${message}</span>
-                `;
+                modalAlert.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
                 modalAlert.className = `modal-alert ${type === 'danger' ? 'danger' : ''}`;
                 modalAlert.style.display = 'flex';
-                
-                // Auto-hide success messages after 5 seconds
-                if (type === 'success') {
-                    setTimeout(() => {
-                        modalAlert.style.display = 'none';
-                    }, 5000);
-                }
+                if (type === 'success') setTimeout(() => modalAlert.style.display = 'none', 5000);
             }
             
             function resetButton(button, originalContent) {

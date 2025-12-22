@@ -448,24 +448,21 @@
                 ->where('ProdStatus', 'Received')
                 ->sum('Qty');
             
-            // Calculate total pulled out quantity for this product
-            $totalPullOut = 0;
-            try {
-                if (\Schema::hasTable('pull_outs')) {
-                    $totalPullOut = \App\Models\PullOut::where('ProductID', $product->ProductID)
-                        ->sum('PullOutQty');
-                } elseif (\Schema::hasTable('pullouts')) {
-                    $totalPullOut = DB::table('pullouts')
-                        ->where('ProductID', $product->ProductID)
-                        ->sum('PullOutQty');
-                }
-            } catch (\Exception $e) {
-                $totalPullOut = 0;
-            }
+            // Calculate total sold quantity from completed orders
+            $totalSold = \App\Models\OrderDetail::where('ProductID', $product->ProductID)
+                ->whereHas('order', function($query) {
+                    $query->where('OrderStatus', 'Completed');
+                })
+                ->sum('OrderQty');
             
-            $product->current_stock = max(0, $totalStockIn - $totalPullOut);
+            // Calculate total pulled out quantity for this product
+            $totalPullOut = \App\Models\PullOut::where('ProductID', $product->ProductID)
+                ->sum('PullOutQty');
+            
+            $product->current_stock = max(0, $totalStockIn - $totalSold - $totalPullOut);
             $product->total_stock_in = $totalStockIn;
             $product->total_pull_out = $totalPullOut;
+            $product->total_sold = $totalSold;
             
             return $product;
         });
@@ -641,7 +638,7 @@
           <div class="search-filter-row">
             <div class="input-group search-input">
               <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-              <input type="text" class="form-control" name="search" placeholder="Search Product ID, Name, Category..." id="searchInput" value="{{ request('search') }}">
+              <input type="text" class="form-control" name="search" placeholder="Search..." id="searchInput" value="{{ request('search') }}">
             </div>
 
             <div class="filter-dropdown">
@@ -781,7 +778,7 @@
                 <td>{{ $product->category?->CategoryName ?? $product->category?->CatName ?? 'Uncategorized' }}</td>
                 <td>
                   <div style="display:flex; align-items:center; gap:8px;">
-                    <strong>{{ $product->StockQty ?? 0 }}</strong>
+                    <strong>{{ $product->current_stock ?? 0 }}</strong>
                     <span class="text-muted" style="font-size: 0.75rem;">units</span>
                     <div class="stock-bar">
                       <div class="stock-fill {{ $fill }}" style="width:{{ $percent }}%"></div>

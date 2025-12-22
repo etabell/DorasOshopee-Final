@@ -8,13 +8,8 @@ use App\Models\OrderItem;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Schema;
-use Mpdf\Mpdf; // Correct MPDF class
-use Mpdf\Config\ConfigVariables;
-use Mpdf\Config\FontVariables;
-
-
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class TransactionController extends Controller
 {
@@ -262,25 +257,13 @@ private function exportToPDF($orders, $totalAmount, $totalOrders, $dateFrom = nu
         'dateFrom' => $dateFrom,
         'dateTo' => $dateTo
     ])->render();
-    
-    $mpdf = new Mpdf([
-        'mode' => 'utf-8',
-        'format' => 'A4-L', // Landscape
-        'margin_left' => 10,
-        'margin_right' => 10,
-        'margin_top' => 15,
-        'margin_bottom' => 15,
-        'margin_header' => 10,
-        'margin_footer' => 10
-    ]);
-    
-    $mpdf->WriteHTML($html);
-    
+
+    // Use DomPDF (barryvdh/laravel-dompdf), which is compatible with PHP 8.2,
+    // instead of the legacy mpdf version that breaks on PHP 8.2.
+    $pdf = Pdf::loadHTML($html)->setPaper('a4', 'landscape');
+
     $filename = 'transaction_report_' . ($dateFrom ?? 'all') . '_to_' . ($dateTo ?? 'all') . '_' . now()->format('Y-m-d_H-i-s') . '.pdf';
-    
-    return response($mpdf->Output($filename, 'D'), 200, [
-        'Content-Type' => 'application/pdf',
-        'Content-Disposition' => 'attachment; filename="' . $filename . '"'
-    ]);
+
+    return $pdf->download($filename);
 }
 }

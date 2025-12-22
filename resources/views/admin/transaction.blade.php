@@ -612,7 +612,7 @@
           <div class="search-filter-row">
             <div class="input-group search-input">
               <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-              <input type="text" class="form-control" name="search" placeholder="Search transactions..." id="searchInput" value="{{ request('search') }}">
+              <input type="text" class="form-control" name="search" placeholder="Search..." id="searchInput" value="{{ request('search') }}">
             </div>
 
             <div class="filter-dropdown">

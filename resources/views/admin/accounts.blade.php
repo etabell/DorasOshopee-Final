@@ -1035,7 +1035,7 @@
                 <div class="search-filter-section">
                     <div class="input-group search-input">
                         <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-                        <input type="text" class="form-control" placeholder="Search accounts..." id="searchInput">
+                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
                     </div>
                     
                     <div class="filter-dropdown">

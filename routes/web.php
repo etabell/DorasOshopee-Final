@@ -40,6 +40,8 @@ Route::middleware('auth')->group(function () {
 
         // Dashboard
         Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
+        // Dashboard data (used by charts in admin dashboard)
+        Route::get('/dashboard/data', [DashboardAdminController::class, 'getDashboardData'])->name('dashboard.data');
 
         // ==================== ACCOUNTS ====================
         Route::get('/accounts', [AccountController::class, 'index'])->name('accounts');

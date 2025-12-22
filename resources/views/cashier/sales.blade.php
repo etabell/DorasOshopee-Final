@@ -761,9 +761,9 @@
 <aside class="sidebar" id="sidebar">
     <div class="brand">
         <img src="{{ asset('images/logo_.png') }}" alt="Logo">
-        <div class="brand-text">
+        <div>
             <div style="font-weight:600">Dora's Oshoppe</div>
-            <small class="text-muted">Gift Shop</small>
+            <small class="text-muted">Gift Shop</small> <!-- Fixed: Changed from "Showing 2 of 2 orders" to "Gift Shop" -->
         </div>
     </div>
 
@@ -813,7 +813,7 @@
     <div class="topbar">
         <div class="page-title-section">
             <h4 class="mb-1">Sales Management</h4>
-            <small class="text-muted">Manage orders and payments</small>
+            
         </div>
 
         <div class="user-section">
@@ -843,7 +843,7 @@
                 <div class="search-filter-section">
                     <div class="input-group search-input">
                         <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-                        <input class="form-control" placeholder="Search orders, products, employee..." id="searchInput" />
+                        <input class="form-control" placeholder="Search..." id="searchInput" />
                     </div>
                     
                     <div class="filter-dropdown">
@@ -1056,7 +1056,7 @@
 
                     @if(isset($orders) && $orders->count() > 0)
                     <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
-                        <div class="text-muted">
+                        <div class="text-muted" id="ordersPaginationCount">
                             Showing {{ $orders->firstItem() ?? 0 }} to {{ $orders->lastItem() ?? 0 }} of {{ $orders->total() }} orders
                         </div>
                         {{ $orders->links() }}
@@ -1555,9 +1555,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('searchInput');
     const ordersTableBody = document.getElementById('ordersTableBody');
     
-    // Store current filters
+    // Store current filters (default = no custom filters applied)
     let currentFilters = {
-        status: [],
+        // All statuses selected by default
+        status: ['completed', 'pending', 'archived'],
+        // All payment methods selected by default
         payment: ['cash', 'gcash', 'n/a'],
         dateFrom: '',
         dateTo: '',
@@ -1623,8 +1625,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (dateFromFilter) dateFromFilter.value = '';
         if (dateToFilter) dateToFilter.value = '';
         if (searchInput) searchInput.value = '';
+        // Reset to default (no custom filters)
         currentFilters = {
-            status: [],
+            status: ['completed', 'pending', 'archived'],
             payment: ['cash', 'gcash', 'n/a'],
             dateFrom: '',
             dateTo: '',
@@ -1677,7 +1680,7 @@ document.addEventListener('DOMContentLoaded', function() {
             activeFilters.innerHTML = '';
             const hasCustomFilters = 
                 currentFilters.status.length !== 3 ||
-                currentFilters.payment.length !== 2 ||
+                currentFilters.payment.length !== 3 ||
                 currentFilters.dateFrom !== '' ||
                 currentFilters.dateTo !== '' ||
                 currentFilters.search !== '';
@@ -1836,7 +1839,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
             
-            const countElement = document.querySelector('.text-muted');
+            const countElement = document.getElementById('ordersPaginationCount');
             if (countElement && visibleCount > 0) {
                 const totalRows = rows.length;
                 countElement.textContent = 'Showing ' + visibleCount + ' of ' + totalRows + ' orders';

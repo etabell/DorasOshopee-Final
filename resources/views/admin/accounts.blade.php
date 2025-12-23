@@ -1,3 +1,4 @@
+accounts.blade.php;
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -334,14 +335,16 @@
         .filter-toggle {
             background: #fff;
             border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 10px 16px;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            height: 38px;
             display: flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s ease;
+            box-sizing: border-box;
         }
 
         .filter-toggle:hover {
@@ -1211,15 +1214,11 @@
                                 <div class="filter-section-title">Account Status</div>
                                 <div class="filter-options">
                                     <div class="filter-option">
-                                        <input type="checkbox" id="status-all" checked>
-                                        <label for="status-all">All Status</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="status-active">
+                                        <input type="checkbox" id="status-active" checked>
                                         <label for="status-active">Active</label>
                                     </div>
                                     <div class="filter-option">
-                                        <input type="checkbox" id="status-inactive">
+                                        <input type="checkbox" id="status-inactive" checked>
                                         <label for="status-inactive">Inactive</label>
                                     </div>
                                 </div>
@@ -1238,22 +1237,6 @@
             </div>
         </div>
     </div>
-
-    {{-- Success Alert --}}
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show">
-            <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    {{-- Error Alert --}}
-    @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show">
-            <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
 
     <div class="card table-card">
         <div class="card-body">
@@ -1356,37 +1339,37 @@
                             </td>
                         </tr>
                         @empty
-                        <tr>
+                        <tr id="noAccountsRow">
                             <td colspan="7" class="text-center text-muted py-5">
                                 <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
                                 No accounts found.
                             </td>
                         </tr>
                         @endforelse
+                        <tr id="noFilteredAccountsRow" style="display: none;">
+                            <td colspan="7" class="text-center text-muted py-5">
+                                <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
+                                No accounts found matching the selected filters.
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
                 <div class="text-muted">
-                    <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ $accounts->count() }}</span> account{{ $accounts->count() != 1 ? 's' : '' }}
+                    Showing {{ $accounts->firstItem() ? $accounts->firstItem() : 0 }} to {{ $accounts->lastItem() ? $accounts->lastItem() : 0 }} of {{ $accounts->total() }} records
+                    @if($accounts->lastPage() > 1)
+                        (Page {{ $accounts->currentPage() }} of {{ $accounts->lastPage() }})
+                    @endif
                 </div>
-            </div>
-            
-            @if($accounts->hasPages())
-                <div class="pagination-wrapper">
-                    <div class="pagination-info">
-                        Showing {{ $accounts->firstItem() ? $accounts->firstItem() : 0 }} to {{ $accounts->lastItem() ? $accounts->lastItem() : 0 }} of {{ $accounts->total() }} records
-                        @if($accounts->lastPage() > 1)
-                            (Page {{ $accounts->currentPage() }} of {{ $accounts->lastPage() }})
-                        @endif
-                    </div>
-                    
+                
+                @if($accounts->hasPages())
                     <nav aria-label="Page navigation">
                         {{ $accounts->withQueryString()->links('pagination::simple-bootstrap-5') }}
                     </nav>
-                </div>
-            @endif
+                @endif
+            </div>
         </div>
     </div>
 </main>
@@ -1452,14 +1435,13 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Create Account</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
-
 @foreach($accounts as $account)
     <div class="modal fade" id="viewModal{{ $account->UserID }}" tabindex="-1">
         <div class="modal-dialog modal-lg">
@@ -1605,7 +1587,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Mobile sidebar functionality
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
     const sidebarOverlay = document.getElementById('sidebarOverlay');
@@ -1623,7 +1604,6 @@
         document.body.style.overflow = '';
     });
 
-    // Close sidebar when clicking on a link (mobile)
     document.querySelectorAll('.sidebar .nav-link').forEach(link => {
         link.addEventListener('click', function() {
             if (window.innerWidth < 992) {
@@ -1634,26 +1614,46 @@
         });
     });
 
-    // Filter functionality - MODIFIED TO MATCH SUPPLIER.BLADE.PHP
     const filterToggle = document.getElementById('filterToggle');
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
     const searchInput = document.getElementById('searchInput');
     const accountsTableBody = document.getElementById('accountsTableBody');
-    const totalCount = document.getElementById('totalCount');
+    const totalCount = document.getElementById('totalCount') || { textContent: 0 };
     
-    // User dropdown functionality
     const userDropdownToggle = document.getElementById('userDropdownToggle');
     const userDropdownMenu = document.getElementById('userDropdownMenu');
     
-    // Store current filters - UPDATED TO MATCH SUPPLIER
+    // Handle "All Roles" checkbox behavior
+    const roleAllCheckbox = document.getElementById('role-all');
+    const roleAdminCheckbox = document.getElementById('role-admin');
+    const roleCashierCheckbox = document.getElementById('role-cashier');
+    
+    if (roleAllCheckbox) {
+        roleAllCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                roleAdminCheckbox.checked = false;
+                roleCashierCheckbox.checked = false;
+            }
+        });
+    }
+    
+    if (roleAdminCheckbox && roleCashierCheckbox) {
+        [roleAdminCheckbox, roleCashierCheckbox].forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    roleAllCheckbox.checked = false;
+                }
+            });
+        });
+    }
+    
     let currentFilters = {
         roles: ['All Roles'],
-        status: ['All Status'],
+        status: ['Active', 'Inactive'],
         search: ''
     };
     
-    // Filter toggle
     filterToggle.addEventListener('click', function(e) {
         e.stopPropagation();
         const isVisible = filterMenu.style.display === 'block';
@@ -1661,37 +1661,33 @@
         filterToggle.classList.toggle('active', !isVisible);
     });
     
-    // User dropdown toggle
     userDropdownToggle.addEventListener('click', function(e) {
         e.stopPropagation();
         const isVisible = userDropdownMenu.style.display === 'block';
         userDropdownMenu.style.display = isVisible ? 'none' : 'block';
     });
     
-    // Close dropdowns when clicking outside
     document.addEventListener('click', function() {
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
         userDropdownMenu.style.display = 'none';
     });
     
-    // Prevent closing when clicking inside the filter menu
     filterMenu.addEventListener('click', function(e) {
         e.stopPropagation();
     });
     
-    // Prevent closing when clicking inside the user dropdown
     userDropdownMenu.addEventListener('click', function(e) {
         e.stopPropagation();
     });
     
-    // Search functionality - SIMPLIFIED LIKE SUPPLIER
+    // Search functionality - same as supplier.blade.php
     searchInput.addEventListener('input', function() {
         currentFilters.search = this.value.toLowerCase();
         filterAccounts();
     });
     
-    // Apply filters - UPDATED
+    // Apply filters
     document.getElementById('applyFilters').addEventListener('click', function() {
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
@@ -1706,7 +1702,7 @@
         filterAccounts();
     });
     
-    // Clear filters - UPDATED
+    // Clear filters
     document.getElementById('clearFilters').addEventListener('click', function() {
         // Clear all checkboxes
         document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
@@ -1715,7 +1711,8 @@
         
         // Set default values
         document.getElementById('role-all').checked = true;
-        document.getElementById('status-all').checked = true;
+        document.getElementById('status-active').checked = true;
+        document.getElementById('status-inactive').checked = true;
         
         // Clear search
         searchInput.value = '';
@@ -1723,7 +1720,7 @@
         // Update current filters to defaults
         currentFilters = {
             roles: ['All Roles'],
-            status: ['All Status'],
+            status: ['Active', 'Inactive'],
             search: ''
         };
         
@@ -1732,33 +1729,6 @@
         
         // Reset account display
         filterAccounts();
-    });
-    
-    // Handle checkbox behavior for "All" options
-    document.getElementById('role-all').addEventListener('change', function() {
-        if (this.checked) {
-            document.getElementById('role-admin').checked = false;
-            document.getElementById('role-cashier').checked = false;
-        }
-    });
-    
-    document.getElementById('status-all').addEventListener('change', function() {
-        if (this.checked) {
-            document.getElementById('status-active').checked = false;
-            document.getElementById('status-inactive').checked = false;
-        }
-    });
-    
-    document.querySelectorAll('.filter-option input[type="checkbox"]:not(#role-all):not(#status-all)').forEach(checkbox => {
-        checkbox.addEventListener('change', function() {
-            if (this.checked) {
-                if (this.id === 'role-admin' || this.id === 'role-cashier') {
-                    document.getElementById('role-all').checked = false;
-                } else if (this.id === 'status-active' || this.id === 'status-inactive') {
-                    document.getElementById('status-all').checked = false;
-                }
-            }
-        });
     });
     
     function updateCurrentFilters() {
@@ -1777,16 +1747,15 @@
         
         // Update status
         currentFilters.status = [];
-        if (document.getElementById('status-all').checked) {
-            currentFilters.status.push('All Status');
-        } else {
-            if (document.getElementById('status-active').checked) {
-                currentFilters.status.push('Active');
-            }
-            if (document.getElementById('status-inactive').checked) {
-                currentFilters.status.push('Inactive');
-            }
+        if (document.getElementById('status-active').checked) {
+            currentFilters.status.push('Active');
         }
+        if (document.getElementById('status-inactive').checked) {
+            currentFilters.status.push('Inactive');
+        }
+        
+        // Get search value from input
+        currentFilters.search = searchInput.value.trim().toLowerCase();
     }
     
     function updateActiveFilters() {
@@ -1797,8 +1766,7 @@
         const hasCustomFilters = 
             currentFilters.roles.length !== 1 || 
             currentFilters.roles[0] !== 'All Roles' ||
-            currentFilters.status.length !== 1 || 
-            currentFilters.status[0] !== 'All Status' ||
+            currentFilters.status.length < 2 ||
             currentFilters.search !== '';
         
         if (!hasCustomFilters) {
@@ -1819,9 +1787,8 @@
             });
         }
         
-        // Add status filter tags if not "All Status"
-        if (currentFilters.status.length > 0 && 
-            (currentFilters.status.length > 1 || currentFilters.status[0] !== 'All Status')) {
+        // Add status filter tags if not both selected
+        if (currentFilters.status.length < 2) {
             currentFilters.status.forEach(status => {
                 const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
                 activeFilters.appendChild(statusTag);
@@ -1864,17 +1831,10 @@
             const index = currentFilters.roles.indexOf(roleName);
             if (index > -1) {
                 currentFilters.roles.splice(index, 1);
-                // Uncheck the corresponding checkbox
-                if (roleName === 'Admin') {
-                    document.getElementById('role-admin').checked = false;
-                } else if (roleName === 'Cashier') {
-                    document.getElementById('role-cashier').checked = false;
-                }
-                // If no roles selected, check "All Roles"
-                if (currentFilters.roles.length === 0) {
-                    document.getElementById('role-all').checked = true;
-                    currentFilters.roles.push('All Roles');
-                }
+            }
+            // If no roles selected, set to "All Roles"
+            if (currentFilters.roles.length === 0) {
+                currentFilters.roles = ['All Roles'];
             }
         } else if (filterType.startsWith('status-')) {
             const filterName = filterType.replace('status-', '');
@@ -1882,17 +1842,10 @@
             const index = currentFilters.status.indexOf(statusName);
             if (index > -1) {
                 currentFilters.status.splice(index, 1);
-                // Uncheck the corresponding checkbox
-                if (statusName === 'Active') {
-                    document.getElementById('status-active').checked = false;
-                } else if (statusName === 'Inactive') {
-                    document.getElementById('status-inactive').checked = false;
-                }
-                // If no status selected, check "All Status"
-                if (currentFilters.status.length === 0) {
-                    document.getElementById('status-all').checked = true;
-                    currentFilters.status.push('All Status');
-                }
+            }
+            // If no status selected, set to both Active and Inactive
+            if (currentFilters.status.length === 0) {
+                currentFilters.status = ['Active', 'Inactive'];
             }
         } else if (filterType === 'search') {
             currentFilters.search = '';
@@ -1916,17 +1869,25 @@
         document.getElementById('role-cashier').checked = currentFilters.roles.includes('Cashier');
         
         // Update status checkboxes
-        document.getElementById('status-all').checked = currentFilters.status.includes('All Status');
         document.getElementById('status-active').checked = currentFilters.status.includes('Active');
         document.getElementById('status-inactive').checked = currentFilters.status.includes('Inactive');
     }
     
     function filterAccounts() {
         const rows = accountsTableBody.getElementsByTagName('tr');
+        const noFilteredRow = document.getElementById('noFilteredAccountsRow');
         let visibleCount = 0;
         
+        // Hide the "no filtered accounts" row initially
+        if (noFilteredRow) {
+            noFilteredRow.style.display = 'none';
+        }
+        
         for (let row of rows) {
-            if (row.cells.length < 2) continue; // Skip empty rows
+            // Skip the "no filtered accounts" row and empty rows
+            if (row.id === 'noFilteredAccountsRow' || row.id === 'noAccountsRow' || row.cells.length < 2) {
+                continue;
+            }
             
             const email = row.cells[1].textContent.toLowerCase();
             const employeeName = row.cells[2] ? row.cells[2].textContent.toLowerCase() : '';
@@ -1943,7 +1904,7 @@
             const roleMatch = currentFilters.roles.includes('All Roles') || currentFilters.roles.includes(role);
             
             // Check status filter
-            const statusMatch = currentFilters.status.includes('All Status') || currentFilters.status.includes(status);
+            const statusMatch = currentFilters.status.includes(status);
             
             // Show/hide row based on filters
             if (searchMatch && roleMatch && statusMatch) {
@@ -1954,27 +1915,22 @@
             }
         }
         
-        // Update total count
-        totalCount.textContent = visibleCount;
+        // Show "no accounts found" message if no rows are visible
+        if (visibleCount === 0 && rows.length > 0 && noFilteredRow) {
+            noFilteredRow.style.display = '';
+        }
+        
+        // Update total count if element exists
+        if (totalCount) {
+            totalCount.textContent = visibleCount;
+        }
     }
     
     // Initialize filtering on page load
     document.addEventListener('DOMContentLoaded', function() {
-        // Initialize filters
-        updateCurrentFilters();
-        updateActiveFilters();
         filterAccounts();
-        
-        // Auto-hide alerts after 5 seconds
-        document.querySelectorAll('.alert').forEach(alert => {
-            setTimeout(() => {
-                const bsAlert = new bootstrap.Alert(alert);
-                bsAlert.close();
-            }, 5000);
-        });
     });
 
-    // Handle window resize
     window.addEventListener('resize', function() {
         if (window.innerWidth >= 992) {
             sidebar.classList.remove('mobile-open');
@@ -2092,6 +2048,21 @@
                 form.submit();
             }
         });
+    });
+
+    // Display flash messages after page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        @if(session('success'))
+            setTimeout(function() {
+                alert('{{ session('success') }}');
+            }, 100);
+        @endif
+
+        @if(session('error'))
+            setTimeout(function() {
+                alert('{{ session('error') }}');
+            }, 100);
+        @endif
     });
 </script>
 </body>

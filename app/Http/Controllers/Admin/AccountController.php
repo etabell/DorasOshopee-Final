@@ -9,49 +9,105 @@ use Illuminate\Support\Facades\Hash;
 
 class AccountController extends Controller
 {
-    // 1. List all accounts
-    public function index()
+    // 1. List all accounts with pagination
+    public function index(Request $request)
     {
-        $accounts = DB::table('users')
+        // Build the query
+        $query = DB::table('users')
             ->leftJoin('Employees', 'users.EmployeeID', '=', 'Employees.EmployeeID')
             ->select(
                 'users.UserID',
                 'users.email as Email',
-                'users.Role as UserRole', // Alias to avoid conflict
+                'users.Role as UserRole',
                 'users.created_at',
                 'users.updated_at',
                 'Employees.EmployeeID',
                 'Employees.EmployeeFName',
                 'Employees.EmployeeLName',
                 'Employees.EmployeeMName',
-                'Employees.Role as EmployeeRole' // Alias to distinguish from user role
-            )
-            ->orderByDesc('users.Role')
-            ->orderBy('Employees.EmployeeLName')
-            ->orderBy('Employees.EmployeeFName')
-            ->get();
+                'Employees.Role as EmployeeRole',
+                'Employees.EmployeeStatus'
+            );
 
-        // Build FullName, Username
-        $accounts = $accounts->map(function ($acc) {
+        // Apply role filter
+        if ($request->has('role') && is_array($request->role) && count($request->role) > 0) {
+            $query->whereIn('users.Role', $request->role);
+        }
+
+        // Apply status filter based on employee status
+        // For linked accounts: use employee status
+        // For external accounts: default to 'Active' (you can add a status field to users table later)
+        if ($request->has('status') && is_array($request->status) && count($request->status) > 0) {
+            $query->where(function($q) use ($request) {
+                // For accounts linked to employees, filter by employee status
+                $q->where(function($subQ) use ($request) {
+                    $subQ->whereNotNull('users.EmployeeID')
+                         ->whereIn('Employees.EmployeeStatus', $request->status);
+                });
+                
+                // For external accounts (no employee linked), include them if 'Active' is selected
+                // (since external accounts don't have a status field, we treat them as Active by default)
+                if (in_array('Active', $request->status)) {
+                    $q->orWhereNull('users.EmployeeID');
+                }
+            });
+        }
+
+        // Apply search filter
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('users.email', 'like', "%{$search}%")
+                  ->orWhere('Employees.EmployeeFName', 'like', "%{$search}%")
+                  ->orWhere('Employees.EmployeeLName', 'like', "%{$search}%")
+                  ->orWhere('Employees.EmployeeMName', 'like', "%{$search}%");
+            });
+        }
+
+        // Apply sorting - only for UserID
+        $sortColumn = $request->get('sort', 'UserID');
+        $sortDirection = $request->get('direction', 'asc');
+        
+        // Only allow sorting by UserID
+        if ($sortColumn === 'UserID') {
+            $query->orderBy('users.UserID', $sortDirection);
+        } else {
+            // Default sorting
+            $query->orderByDesc('users.Role')
+                  ->orderBy('Employees.EmployeeLName')
+                  ->orderBy('Employees.EmployeeFName');
+        }
+
+        // Paginate with query string preservation
+        $accounts = $query->paginate(3)->withQueryString();
+
+        // Transform the items in the paginator
+        $transformedAccounts = $accounts->getCollection()->transform(function ($acc) {
             $middle = $acc->EmployeeMName ? trim($acc->EmployeeMName) . ' ' : '';
             $fullName = trim("{$acc->EmployeeFName} {$middle}{$acc->EmployeeLName}");
 
             $acc->FullName = $fullName ?: '— (No Employee Linked)';
             $acc->Username = $acc->Email ?? '—';
-            $acc->Role = $acc->UserRole; // Use the user role for display
+            $acc->Role = $acc->UserRole;
+            
+            // Set account status: use employee status if linked, otherwise default to 'Active'
+            $acc->Status = $acc->EmployeeID ? ($acc->EmployeeStatus ?? 'Active') : 'Active';
 
             return $acc;
         });
 
+        // Set the transformed collection back to the paginator
+        $accounts->setCollection($transformedAccounts);
+
         // Get employees for dropdown - Only Cashier and Admin employees
         $allEmployees = DB::table('Employees')
-            ->whereIn('Role', ['Cashier', 'Admin']) // Capital R
+            ->whereIn('Role', ['Cashier', 'Admin'])
             ->select(
                 'EmployeeID', 
                 'EmployeeFName', 
                 'EmployeeLName', 
                 'EmployeeMName',
-                'Role'  // Capital R
+                'Role'
             )
             ->orderBy('EmployeeLName')
             ->get();
@@ -65,6 +121,7 @@ class AccountController extends Controller
         return view('admin.accounts', compact('accounts', 'allEmployees', 'employeesWithAccounts'));
     }
 
+    // ... rest of the controller methods remain the same ...
     // 2. Show single account (View Details)
     public function show($id)
     {
@@ -131,7 +188,7 @@ class AccountController extends Controller
 
         $data = [
             'email'       => $request->email,
-            'Role'        => $request->role, // Capital R
+            'Role'        => $request->role,
             'EmployeeID'  => $request->employee_id ?: null,
             'updated_at'  => now(),
         ];
@@ -186,7 +243,7 @@ class AccountController extends Controller
             return redirect()->route('admin.accounts')->with('error', 'Employee not found.');
         }
 
-        // Check if employee Role is Cashier or Admin (Capital R)
+        // Check if employee Role is Cashier or Admin
         if (!in_array($employee->Role, ['Cashier', 'Admin'])) {
             return redirect()->route('admin.accounts')->with('error', 'Only employees with Cashier or Admin Role can have accounts.');
         }
@@ -204,7 +261,7 @@ class AccountController extends Controller
             'UserID'      => $newId,
             'email'       => $request->email,
             'password'    => Hash::make($request->password),
-            'Role'        => $request->role, // Capital R
+            'Role'        => $request->role,
             'EmployeeID'  => $request->employee_id,
             'created_at'  => now(),
             'updated_at'  => now(),

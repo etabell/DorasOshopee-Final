@@ -295,111 +295,112 @@
             color: var(--primary-color);
         }
 
-.search-filter-section {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    width: 100%;
-}
+        .search-filter-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            width: 100%;
+        }
 
-.filter-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    width: 100%;
-}
+        .filter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            width: 100%;
+        }
 
-.search-filter-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    flex-wrap: nowrap;
-}
+        .search-filter-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
 
-.search-input {
-    flex: 1;
-    min-width: 250px;
-    max-width: 500px;
-}
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            max-width: 500px;
+        }
 
-.filter-dropdown {
-    position: relative;
-    flex-shrink: 0;
-}
+        .filter-dropdown {
+            position: relative;
+            flex-shrink: 0;
+        }
 
-.filter-toggle {
-    background: #fff;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-}
+        .filter-toggle {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
 
-.filter-toggle:hover {
-    background: #f8f9fa;
-    border-color: #adb5bd;
-}
+        .filter-toggle:hover {
+            background: #f8f9fa;
+            border-color: #adb5bd;
+        }
 
-.filter-toggle.active {
-    background: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
-}
+        .filter-toggle.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
 
-.filter-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 20px;
-    min-width: 300px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    margin-top: 8px;
-    display: none;
-    z-index: 1000;
-}
+        .filter-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            min-width: 300px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin-top: 8px;
+            display: none;
+            z-index: 1000;
+        }
 
-.filter-menu.show {
-    display: block;
-}
+        .filter-menu.show {
+            display: block;
+        }
 
-@media (max-width: 768px) {
-    .search-filter-row {
-        flex-wrap: wrap;
-    }
-    
-    .search-input {
-        max-width: 100%;
-        min-width: 100%;
-    }
-    
-    .filter-toggle {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .filter-menu {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 90%;
-        max-width: 400px;
-        max-height: 80vh;
-        overflow-y: auto;
-    }
-}
+        @media (max-width: 768px) {
+            .search-filter-row {
+                flex-wrap: wrap;
+            }
+            
+            .search-input {
+                max-width: 100%;
+                min-width: 100%;
+            }
+            
+            .filter-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .filter-menu {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 400px;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+        }
+
         .filter-section {
             margin-bottom: 16px;
         }
@@ -544,6 +545,35 @@
             padding: 12px 16px;
             white-space: nowrap;
         }
+
+        .table th.sortable {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 30px;
+            transition: background-color 0.2s;
+        }
+
+        .table th.sortable:hover {
+            background-color: #f8f9fa;
+        }
+
+        .table th.sortable .sort-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            font-size: 0.75rem;
+        }
+
+        .table th.sortable.active .sort-icon {
+            color: var(--primary-color);
+        }
+
+        .table th.sortable .sort-icon i {
+            display: block;
+        }
         
         .table td {
             padding: 16px;
@@ -607,6 +637,93 @@
         .modal-title {
             font-weight: 600;
             color: var(--primary-color);
+        }
+
+        .modal-dialog.modal-lg {
+            max-width: 600px;
+        }
+
+        .modal-dialog.modal-xl {
+            max-width: 900px;
+        }
+
+        .btn-primary, .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .btn-outline-warning {
+            color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover {
+            background-color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover,
+        .btn-outline-warning:hover i,
+        .btn-outline-warning:hover .fa-pencil {
+            color: white !important;
+        }
+
+        .pagination-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .pagination-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .pagination-info {
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .pagination .page-link {
+            color: var(--primary-color);
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #6c757d;
+            background-color: #fff;
+        }
+
+        .page-info {
+            font-size: 0.875rem;
+            color: var(--secondary-color);
         }
 
         @media (max-width: 1199.98px) {
@@ -721,6 +838,22 @@
                 padding: 4px 6px;
                 font-size: 0.75rem;
             }
+
+            .pagination .page-link {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+
+            .pagination-container {
+                align-items: center;
+            }
+            
+            .pagination-info {
+                align-self: center;
+                text-align: center;
+                width: 100%;
+                margin-bottom: 15px;
+            }
         }
 
         @media (max-width: 767.98px) {
@@ -771,6 +904,21 @@
             .table td:nth-child(6) {
                 display: none;
             }
+
+            .pagination {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .pagination-container {
+                align-items: center;
+            }
+            
+            .pagination-info {
+                text-align: center;
+                margin-bottom: 10px;
+                width: 100%;
+            }
         }
 
         @media (max-width: 575.98px) {
@@ -819,6 +967,11 @@
             .table th:nth-child(2),
             .table td:nth-child(2) {
                 display: none;
+            }
+
+            .pagination .page-link {
+                padding: 4px 8px;
+                font-size: 0.75rem;
             }
         }
 
@@ -885,32 +1038,26 @@
 </head>
 <body>
 @php
-    // Get employee data
     $user = Auth::user() ?? null;
-    $employeeName = 'Admin'; // Default
+    $employeeName = 'Admin';
     $employeeId = null;
     
     if ($user) {
-        // Check if user has an employee record
-        // Method 1: If user has employee relationship
         if (isset($user->employee) && $user->employee) {
             $employeeName = $user->employee->EmployeeName ?? 
                            ($user->employee->EmployeeFName . ' ' . $user->employee->EmployeeLName) ?? 
                            $user->name;
             $employeeId = $user->employee->EmployeeID ?? null;
         }
-        // Method 2: If user has direct employee fields
         elseif (isset($user->EmployeeName)) {
             $employeeName = $user->EmployeeName;
             $employeeId = $user->EmployeeID ?? null;
         }
-        // Method 3: Fallback to user's name
         else {
             $employeeName = $user->name ?? 'Admin';
         }
     }
 @endphp
-
 
 <button class="sidebar-toggle" id="sidebarToggle">
     <i class="fas fa-bars"></i>
@@ -918,7 +1065,6 @@
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-{{-- Sidebar --}}
 <aside class="sidebar" id="sidebar">
     <div class="brand">
         <img src="{{ asset('images/logo_.png') }}" alt="Logo">
@@ -997,9 +1143,7 @@
     </div>
 </aside>
 
-{{-- Content --}}
 <main class="content-wrap" id="contentWrap">
-    {{-- Topbar --}}
     <div class="topbar">
         <div class="page-title-section">
             <h4 class="mb-1">Account Management</h4>
@@ -1014,7 +1158,6 @@
                         <div class="user-role">
                             @if($employeeId)
                                  Admin
-                            
                             @endif
                         </div>
                     </div>
@@ -1068,30 +1211,16 @@
                                 <div class="filter-section-title">Account Status</div>
                                 <div class="filter-options">
                                     <div class="filter-option">
-                                        <input type="checkbox" id="status-active" checked>
+                                        <input type="checkbox" id="status-all" checked>
+                                        <label for="status-all">All Status</label>
+                                    </div>
+                                    <div class="filter-option">
+                                        <input type="checkbox" id="status-active">
                                         <label for="status-active">Active</label>
                                     </div>
                                     <div class="filter-option">
-                                        <input type="checkbox" id="status-inactive" checked>
+                                        <input type="checkbox" id="status-inactive">
                                         <label for="status-inactive">Inactive</label>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="filter-section">
-                                <div class="filter-section-title">Employee Link</div>
-                                <div class="filter-options">
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="link-all" checked>
-                                        <label for="link-all">All Accounts</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="link-linked">
-                                        <label for="link-linked">Linked to Employee</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="link-external">
-                                        <label for="link-external">External Accounts</label>
                                     </div>
                                 </div>
                             </div>
@@ -1110,7 +1239,22 @@
         </div>
     </div>
 
-    {{-- Accounts Table --}}
+    {{-- Success Alert --}}
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    {{-- Error Alert --}}
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
     <div class="card table-card">
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
@@ -1124,7 +1268,38 @@
                 <table class="table table-hover">
                     <thead>
                         <tr>
-                            <th>ACCOUNT ID</th>
+                            @php
+                                $currentSort = request('sort', 'UserID');
+                                $currentDirection = request('direction', 'asc');
+                                
+                                function getSortUrl($column, $currentSort, $currentDirection) {
+                                    $params = request()->except(['sort', 'direction', 'page']);
+                                    $params['sort'] = $column;
+                                    
+                                    // Toggle direction if clicking the same column
+                                    if ($currentSort === $column && $currentDirection === 'asc') {
+                                        $params['direction'] = 'desc';
+                                    } else {
+                                        $params['direction'] = 'asc';
+                                    }
+                                    
+                                    return route('admin.accounts', $params);
+                                }
+                                
+                                function getSortIcon($column, $currentSort, $currentDirection) {
+                                    if ($currentSort !== $column) {
+                                        return '<i class="fas fa-sort"></i>';
+                                    }
+                                    return $currentDirection === 'asc' 
+                                        ? '<i class="fas fa-sort-up"></i>' 
+                                        : '<i class="fas fa-sort-down"></i>';
+                                }
+                            @endphp
+                            <th class="sortable {{ $currentSort === 'UserID' ? 'active' : '' }}" 
+                                onclick="window.location.href='{{ getSortUrl('UserID', $currentSort, $currentDirection) }}'">
+                                ACCOUNT ID
+                                <span class="sort-icon">{!! getSortIcon('UserID', $currentSort, $currentDirection) !!}</span>
+                            </th>
                             <th>EMAIL</th>
                             <th class="d-none d-md-table-cell">EMPLOYEE</th>
                             <th>ROLE</th>
@@ -1136,7 +1311,7 @@
                         @forelse($accounts as $account)
                         <tr>
                             <td>
-                                <strong>ACC{{ str_pad($loop->iteration, 3, '0', STR_PAD_LEFT) }}</strong>
+                                <strong>{{ $account->UserID }}</strong>
                             </td>
                             <td>
                                 <div class="fw-600">{{ $account->Username }}</div>
@@ -1153,7 +1328,13 @@
                                 </span>
                             </td>
                             <td>
-                                <span class="status-badge status-active">Active</span>
+                                @if($account->Status === 'Active')
+                                    <span class="status-badge status-active">Active</span>
+                                @elseif($account->Status === 'Inactive')
+                                    <span class="status-badge status-inactive">Inactive</span>
+                                @else
+                                    <span class="status-badge" style="color: #f08a24;">{{ $account->Status }}</span>
+                                @endif
                             </td>
                            
                             <td>
@@ -1164,7 +1345,11 @@
                                     <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $account->UserID }}" title="Edit">
                                         <i class="fas fa-pencil"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $account->UserID }}" title="Delete">
+                                    <button class="btn btn-sm btn-outline-danger delete-account-btn" 
+                                            data-account-id="{{ $account->UserID }}"
+                                            data-account-name="{{ $account->FullName }}"
+                                            data-account-email="{{ $account->Username }}"
+                                            title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
@@ -1184,14 +1369,28 @@
 
             <div class="d-flex justify-content-between align-items-center mt-4">
                 <div class="text-muted">
-                    <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ $accounts->count() }}</span> record{{ $accounts->count() !== 1 ? 's' : '' }}
+                    <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ $accounts->count() }}</span> account{{ $accounts->count() != 1 ? 's' : '' }}
                 </div>
             </div>
+            
+            @if($accounts->hasPages())
+                <div class="pagination-wrapper">
+                    <div class="pagination-info">
+                        Showing {{ $accounts->firstItem() ? $accounts->firstItem() : 0 }} to {{ $accounts->lastItem() ? $accounts->lastItem() : 0 }} of {{ $accounts->total() }} records
+                        @if($accounts->lastPage() > 1)
+                            (Page {{ $accounts->currentPage() }} of {{ $accounts->lastPage() }})
+                        @endif
+                    </div>
+                    
+                    <nav aria-label="Page navigation">
+                        {{ $accounts->withQueryString()->links('pagination::simple-bootstrap-5') }}
+                    </nav>
+                </div>
+            @endif
         </div>
     </div>
 </main>
 
-{{-- CREATE MODAL --}}
 <div class="modal fade" id="addAccountModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <form action="{{ route('admin.accounts.store') }}" method="POST" id="createAccountForm">
@@ -1202,46 +1401,53 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Link to Employee <span class="text-danger">*</span></label>
-                            <select class="form-select" name="employee_id" id="employee_id" required>
-                                <option value="">Select Employee</option>
-                                @foreach($allEmployees as $emp)
-                                    @php
-                                        $hasAccount = in_array($emp->EmployeeID, $employeesWithAccounts);
-                                        $middle = $emp->EmployeeMName ? ' ' . $emp->EmployeeMName . ' ' : ' ';
-                                        $fullName = $emp->EmployeeFName . $middle . $emp->EmployeeLName;
-                                        $empCode = str_pad($emp->EmployeeID, 3, '0', STR_PAD_LEFT);
-                                        // Use correct property name from query (capital R), with fallback
-                                        $role = $emp->Role ?? $emp->role ?? '';
-                                    @endphp
-                                    <option value="{{ $emp->EmployeeID }}"
-                                        data-role="{{ $role }}"
-                                        {{ $hasAccount ? 'disabled' : '' }}>
-                                        {{ $fullName }} ({{ $empCode }})
-                                        @if($hasAccount) - Already has account @endif
-                                    </option>
-                                @endforeach
-                            </select>
-                            <small class="text-muted">Only Cashier/Admin employees without existing accounts are shown</small>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Link to Employee <span class="text-danger">*</span></label>
+                                <select class="form-select" name="employee_id" id="employee_id" required>
+                                    <option value="">Select Employee</option>
+                                    @foreach($allEmployees as $emp)
+                                        @php
+                                            $hasAccount = in_array($emp->EmployeeID, $employeesWithAccounts);
+                                            $middle = $emp->EmployeeMName ? ' ' . $emp->EmployeeMName . ' ' : ' ';
+                                            $fullName = $emp->EmployeeFName . $middle . $emp->EmployeeLName;
+                                            $empCode = str_pad($emp->EmployeeID, 3, '0', STR_PAD_LEFT);
+                                            $role = $emp->Role ?? $emp->role ?? '';
+                                        @endphp
+                                        <option value="{{ $emp->EmployeeID }}"
+                                            data-role="{{ $role }}"
+                                            {{ $hasAccount ? 'disabled' : '' }}>
+                                            {{ $fullName }} ({{ $empCode }})
+                                            @if($hasAccount) - Already has account @endif
+                                        </option>
+                                    @endforeach
+                                </select>
+                               
+                            </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Detected Role</label>
-                            <input type="text" class="form-control readonly-field" id="detected_role_display" readonly placeholder="Select an employee to see role">
-                            <input type="hidden" name="role" id="role_hidden">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Detected Role</label>
+                                <input type="text" class="form-control readonly-field" id="detected_role_display" readonly placeholder="Select an employee to see role">
+                                <input type="hidden" name="role" id="role_hidden">
+                            </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Email / Username <span class="text-danger">*</span></label>
-                            <input type="email" class="form-control" name="email" id="account_email" required>
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Email/Username <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" name="email" id="account_email" required>
+                            </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Password <span class="text-danger">*</span></label>
-                            <input type="password" class="form-control" name="password" required minlength="6">
-                            <small class="text-muted">Minimum 6 characters</small>
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="password" required minlength="6">
+                                <small class="text-muted">Minimum 6 characters</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1253,8 +1459,8 @@
         </form>
     </div>
 </div>
+
 @foreach($accounts as $account)
-    {{-- VIEW MODAL - Updated to match Add modal style --}}
     <div class="modal fade" id="viewModal{{ $account->UserID }}" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1264,44 +1470,64 @@
                 </div>
                 <div class="modal-body">
                     <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Account ID</label>
-                            <input type="text" class="form-control readonly-field" value="ACC{{ str_pad($loop->iteration, 3, '0', STR_PAD_LEFT) }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Account ID</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->UserID }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Email / Username</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $account->Username }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Email/Username</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->Username }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Employee Name</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $account->FullName }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Employee Name</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->FullName }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Employee ID</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $account->EmployeeID ? str_pad($account->EmployeeID, 3, '0', STR_PAD_LEFT) : '—' }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Employee ID</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->EmployeeID ? str_pad($account->EmployeeID, 3, '0', STR_PAD_LEFT) : '—' }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Role</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $account->Role }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Role</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->Role }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Status</label>
-                            <input type="text" class="form-control readonly-field" value="Active" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->Status ?? 'Active' }}" readonly>
+                                @if($account->EmployeeID)
+                                @else
+                                    <small class="text-muted">External account (no employee linked).</small>
+                                @endif
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Date Created</label>
-                            <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($account->created_at)->format('M d, Y H:i') }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Date Created</label>
+                                <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($account->created_at)->format('M d, Y H:i') }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Last Updated</label>
-                            <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($account->updated_at)->format('M d, Y H:i') }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Last Updated</label>
+                                <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($account->updated_at)->format('M d, Y H:i') }}" readonly>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1312,7 +1538,6 @@
         </div>
     </div>
 
-    {{-- EDIT MODAL --}}
     <div class="modal fade" id="editModal{{ $account->UserID }}" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <form action="{{ route('admin.accounts.update', $account->UserID) }}" method="POST">
@@ -1324,27 +1549,46 @@
                     </div>
                     <div class="modal-body">
                         <div class="row g-3">
-                            <div class="col-12 col-md-6">
-                                <label class="form-label">Email / Username</label>
-                                <input type="email" name="email" class="form-control" value="{{ $account->Username }}" required>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Email/Username</label>
+                                    <input type="email" name="email" class="form-control" value="{{ $account->Username }}" required>
+                                </div>
                             </div>
                             
-                            <div class="col-12 col-md-6">
-                                <label class="form-label">Role</label>
-                                <div class="readonly-field">{{ $account->Role }}</div>
-                                <input type="hidden" name="role" value="{{ $account->Role }}">
-                                <small class="text-muted">Role cannot be changed</small>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Role</label>
+                                    <div class="readonly-field">{{ $account->Role }}</div>
+                                    <input type="hidden" name="role" value="{{ $account->Role }}">
+                                </div>
                             </div>
-                            <div class="col-12 col-md-6">
-                                <label class="form-label">Linked Employee</label>
-                                @if($account->EmployeeID)
-                                    <div class="readonly-field">{{ $account->FullName }} (EMP{{ str_pad($account->EmployeeID, 3, '0', STR_PAD_LEFT) }})</div>
-                                    <input type="hidden" name="employee_id" value="{{ $account->EmployeeID }}">
-                                @else
-                                    <div class="readonly-field">External Account (No Employee Linked)</div>
-                                    <input type="hidden" name="employee_id" value="">
-                                @endif
-                                <small class="text-muted">Employee link cannot be changed</small>
+                            
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Linked Employee</label>
+                                    @if($account->EmployeeID)
+                                        <div class="readonly-field">{{ $account->FullName }} ({{ $account->EmployeeID }})</div>
+                                        <input type="hidden" name="employee_id" value="{{ $account->EmployeeID }}">
+                                    @else
+                                        <div class="readonly-field">External Account (No Employee Linked)</div>
+                                        <input type="hidden" name="employee_id" value="">
+                                    @endif
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Account Status</label>
+                                    <div class="readonly-field">{{ $account->Status ?? 'Active' }}</div>
+                                    @if($account->EmployeeID)
+                                    @else
+                                        <small class="text-muted d-block mt-1">
+                                            <i class="fas fa-info-circle"></i> 
+                                            External account (no employee linked). Status defaults to Active.
+                                        </small>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1357,35 +1601,8 @@
         </div>
     </div>
 
-    {{-- DELETE MODAL --}}
-    <div class="modal fade" id="deleteModal{{ $account->UserID }}" tabindex="-1">
-        <div class="modal-dialog">
-            <form action="{{ route('admin.accounts.destroy', $account->UserID) }}" method="POST">
-                @csrf @method('DELETE')
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title text-danger"><i class="fas fa-trash me-2"></i>Delete Account</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Are you sure you want to <strong>permanently delete</strong> this account?</p>
-                        <div class="alert alert-danger">
-                            <strong>{{ $account->FullName }}</strong><br>
-                            <small>{{ $account->Username }}</small>
-                        </div>
-                        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
 @endforeach
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     // Mobile sidebar functionality
@@ -1417,7 +1634,7 @@
         });
     });
 
-    // Filter functionality
+    // Filter functionality - MODIFIED TO MATCH SUPPLIER.BLADE.PHP
     const filterToggle = document.getElementById('filterToggle');
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
@@ -1429,11 +1646,10 @@
     const userDropdownToggle = document.getElementById('userDropdownToggle');
     const userDropdownMenu = document.getElementById('userDropdownMenu');
     
-    // Store current filters
+    // Store current filters - UPDATED TO MATCH SUPPLIER
     let currentFilters = {
         roles: ['All Roles'],
-        status: ['Active', 'Inactive'],
-        link: ['All Accounts'],
+        status: ['All Status'],
         search: ''
     };
     
@@ -1469,13 +1685,13 @@
         e.stopPropagation();
     });
     
-    // Search functionality
+    // Search functionality - SIMPLIFIED LIKE SUPPLIER
     searchInput.addEventListener('input', function() {
         currentFilters.search = this.value.toLowerCase();
         filterAccounts();
     });
     
-    // Apply filters
+    // Apply filters - UPDATED
     document.getElementById('applyFilters').addEventListener('click', function() {
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
@@ -1490,7 +1706,7 @@
         filterAccounts();
     });
     
-    // Clear filters
+    // Clear filters - UPDATED
     document.getElementById('clearFilters').addEventListener('click', function() {
         // Clear all checkboxes
         document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
@@ -1499,9 +1715,7 @@
         
         // Set default values
         document.getElementById('role-all').checked = true;
-        document.getElementById('status-active').checked = true;
-        document.getElementById('status-inactive').checked = true;
-        document.getElementById('link-all').checked = true;
+        document.getElementById('status-all').checked = true;
         
         // Clear search
         searchInput.value = '';
@@ -1509,8 +1723,7 @@
         // Update current filters to defaults
         currentFilters = {
             roles: ['All Roles'],
-            status: ['Active', 'Inactive'],
-            link: ['All Accounts'],
+            status: ['All Status'],
             search: ''
         };
         
@@ -1519,6 +1732,33 @@
         
         // Reset account display
         filterAccounts();
+    });
+    
+    // Handle checkbox behavior for "All" options
+    document.getElementById('role-all').addEventListener('change', function() {
+        if (this.checked) {
+            document.getElementById('role-admin').checked = false;
+            document.getElementById('role-cashier').checked = false;
+        }
+    });
+    
+    document.getElementById('status-all').addEventListener('change', function() {
+        if (this.checked) {
+            document.getElementById('status-active').checked = false;
+            document.getElementById('status-inactive').checked = false;
+        }
+    });
+    
+    document.querySelectorAll('.filter-option input[type="checkbox"]:not(#role-all):not(#status-all)').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                if (this.id === 'role-admin' || this.id === 'role-cashier') {
+                    document.getElementById('role-all').checked = false;
+                } else if (this.id === 'status-active' || this.id === 'status-inactive') {
+                    document.getElementById('status-all').checked = false;
+                }
+            }
+        });
     });
     
     function updateCurrentFilters() {
@@ -1537,23 +1777,14 @@
         
         // Update status
         currentFilters.status = [];
-        if (document.getElementById('status-active').checked) {
-            currentFilters.status.push('Active');
-        }
-        if (document.getElementById('status-inactive').checked) {
-            currentFilters.status.push('Inactive');
-        }
-        
-        // Update employee link
-        currentFilters.link = [];
-        if (document.getElementById('link-all').checked) {
-            currentFilters.link.push('All Accounts');
+        if (document.getElementById('status-all').checked) {
+            currentFilters.status.push('All Status');
         } else {
-            if (document.getElementById('link-linked').checked) {
-                currentFilters.link.push('Linked');
+            if (document.getElementById('status-active').checked) {
+                currentFilters.status.push('Active');
             }
-            if (document.getElementById('link-external').checked) {
-                currentFilters.link.push('External');
+            if (document.getElementById('status-inactive').checked) {
+                currentFilters.status.push('Inactive');
             }
         }
     }
@@ -1566,18 +1797,20 @@
         const hasCustomFilters = 
             currentFilters.roles.length !== 1 || 
             currentFilters.roles[0] !== 'All Roles' ||
-            currentFilters.status.length < 2 ||
-            currentFilters.link.length !== 1 || 
-            currentFilters.link[0] !== 'All Accounts' ||
+            currentFilters.status.length !== 1 || 
+            currentFilters.status[0] !== 'All Status' ||
             currentFilters.search !== '';
         
         if (!hasCustomFilters) {
+            // No custom filters applied, hide the active filters section
             activeFilters.classList.remove('has-filters');
             return;
         }
         
+        // Show active filters section
         activeFilters.classList.add('has-filters');
         
+        // Add role filter tags if not "All Roles"
         if (currentFilters.roles.length > 0 && 
             (currentFilters.roles.length > 1 || currentFilters.roles[0] !== 'All Roles')) {
             currentFilters.roles.forEach(role => {
@@ -1586,21 +1819,16 @@
             });
         }
         
-        if (currentFilters.status.length < 2) {
+        // Add status filter tags if not "All Status"
+        if (currentFilters.status.length > 0 && 
+            (currentFilters.status.length > 1 || currentFilters.status[0] !== 'All Status')) {
             currentFilters.status.forEach(status => {
                 const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
                 activeFilters.appendChild(statusTag);
             });
         }
         
-        if (currentFilters.link.length > 0 && 
-            (currentFilters.link.length > 1 || currentFilters.link[0] !== 'All Accounts')) {
-            currentFilters.link.forEach(link => {
-                const linkTag = createFilterTag(`Link: ${link}`, `link-${link.toLowerCase()}`);
-                activeFilters.appendChild(linkTag);
-            });
-        }
-        
+        // Add search filter tag if not empty
         if (currentFilters.search !== '') {
             const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
             activeFilters.appendChild(searchTag);
@@ -1629,45 +1857,68 @@
     }
     
     function removeFilter(filterType) {
+        // Remove the specific filter and update the UI
         if (filterType.startsWith('role-')) {
             const filterName = filterType.replace('role-', '');
-            const index = currentFilters.roles.indexOf(
-                filterName.charAt(0).toUpperCase() + filterName.slice(1)
-            );
-            if (index > -1) currentFilters.roles.splice(index, 1);
+            const roleName = filterName.charAt(0).toUpperCase() + filterName.slice(1);
+            const index = currentFilters.roles.indexOf(roleName);
+            if (index > -1) {
+                currentFilters.roles.splice(index, 1);
+                // Uncheck the corresponding checkbox
+                if (roleName === 'Admin') {
+                    document.getElementById('role-admin').checked = false;
+                } else if (roleName === 'Cashier') {
+                    document.getElementById('role-cashier').checked = false;
+                }
+                // If no roles selected, check "All Roles"
+                if (currentFilters.roles.length === 0) {
+                    document.getElementById('role-all').checked = true;
+                    currentFilters.roles.push('All Roles');
+                }
+            }
         } else if (filterType.startsWith('status-')) {
             const filterName = filterType.replace('status-', '');
-            const index = currentFilters.status.indexOf(
-                filterName.charAt(0).toUpperCase() + filterName.slice(1)
-            );
-            if (index > -1) currentFilters.status.splice(index, 1);
-        } else if (filterType.startsWith('link-')) {
-            const filterName = filterType.replace('link-', '');
-            const index = currentFilters.link.indexOf(
-                filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-            );
-            if (index > -1) currentFilters.link.splice(index, 1);
+            const statusName = filterName.charAt(0).toUpperCase() + filterName.slice(1);
+            const index = currentFilters.status.indexOf(statusName);
+            if (index > -1) {
+                currentFilters.status.splice(index, 1);
+                // Uncheck the corresponding checkbox
+                if (statusName === 'Active') {
+                    document.getElementById('status-active').checked = false;
+                } else if (statusName === 'Inactive') {
+                    document.getElementById('status-inactive').checked = false;
+                }
+                // If no status selected, check "All Status"
+                if (currentFilters.status.length === 0) {
+                    document.getElementById('status-all').checked = true;
+                    currentFilters.status.push('All Status');
+                }
+            }
         } else if (filterType === 'search') {
             currentFilters.search = '';
             searchInput.value = '';
         }
         
+        // Update the checkboxes to reflect the change
         updateFilterInputs();
+        
+        // Update active filters display
         updateActiveFilters();
+        
+        // Refresh account display
         filterAccounts();
     }
     
     function updateFilterInputs() {
+        // Update role checkboxes
         document.getElementById('role-all').checked = currentFilters.roles.includes('All Roles');
         document.getElementById('role-admin').checked = currentFilters.roles.includes('Admin');
         document.getElementById('role-cashier').checked = currentFilters.roles.includes('Cashier');
         
+        // Update status checkboxes
+        document.getElementById('status-all').checked = currentFilters.status.includes('All Status');
         document.getElementById('status-active').checked = currentFilters.status.includes('Active');
         document.getElementById('status-inactive').checked = currentFilters.status.includes('Inactive');
-        
-        document.getElementById('link-all').checked = currentFilters.link.includes('All Accounts');
-        document.getElementById('link-linked').checked = currentFilters.link.includes('Linked');
-        document.getElementById('link-external').checked = currentFilters.link.includes('External');
     }
     
     function filterAccounts() {
@@ -1675,30 +1926,27 @@
         let visibleCount = 0;
         
         for (let row of rows) {
-            if (row.cells.length < 2) continue;
+            if (row.cells.length < 2) continue; // Skip empty rows
             
             const email = row.cells[1].textContent.toLowerCase();
+            const employeeName = row.cells[2] ? row.cells[2].textContent.toLowerCase() : '';
             const role = row.cells[3].textContent.trim();
             const status = row.cells[4].textContent.trim();
-            const employeeCell = row.cells[2];
-            const hasEmployeeLink = employeeCell ? !employeeCell.textContent.includes('No Employee Linked') : false;
             
+            // Check search filter
             const searchMatch = currentFilters.search === '' || 
                                email.includes(currentFilters.search) ||
+                               employeeName.includes(currentFilters.search) ||
                                row.textContent.toLowerCase().includes(currentFilters.search);
             
+            // Check role filter
             const roleMatch = currentFilters.roles.includes('All Roles') || currentFilters.roles.includes(role);
-            const statusMatch = currentFilters.status.includes(status);
             
-            let linkMatch = false;
-            if (currentFilters.link.includes('All Accounts')) {
-                linkMatch = true;
-            } else {
-                if (currentFilters.link.includes('Linked') && hasEmployeeLink) linkMatch = true;
-                if (currentFilters.link.includes('External') && !hasEmployeeLink) linkMatch = true;
-            }
+            // Check status filter
+            const statusMatch = currentFilters.status.includes('All Status') || currentFilters.status.includes(status);
             
-            if (searchMatch && roleMatch && statusMatch && linkMatch) {
+            // Show/hide row based on filters
+            if (searchMatch && roleMatch && statusMatch) {
                 row.style.display = '';
                 visibleCount++;
             } else {
@@ -1706,12 +1954,24 @@
             }
         }
         
+        // Update total count
         totalCount.textContent = visibleCount;
     }
     
-    // Initialize on page load
+    // Initialize filtering on page load
     document.addEventListener('DOMContentLoaded', function() {
+        // Initialize filters
+        updateCurrentFilters();
+        updateActiveFilters();
         filterAccounts();
+        
+        // Auto-hide alerts after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
     });
 
     // Handle window resize
@@ -1723,55 +1983,30 @@
         }
     });
 
-    // === Auto-display employee role in Create Account Modal ===
-const employeeSelect = document.getElementById('employee_id');
-const detectedRoleDisplay = document.getElementById('detected_role_display');
-const roleHiddenInput = document.getElementById('role_hidden');
+    const employeeSelect = document.getElementById('employee_id');
+    const detectedRoleDisplay = document.getElementById('detected_role_display');
+    const roleHiddenInput = document.getElementById('role_hidden');
 
-if (employeeSelect && detectedRoleDisplay && roleHiddenInput) {
-    employeeSelect.addEventListener('change', function() {
-        const selectedOption = this.options[this.selectedIndex];
-        
-        // Debug: Log the selected option to see what data-role contains
-        console.log('Selected option:', selectedOption);
-        console.log('data-role attribute:', selectedOption.getAttribute('data-role'));
-        
-        // Get the role from data-role attribute
-        const role = selectedOption.getAttribute('data-role');
-        
-        // Update role display
-        if (role && role.trim() !== '') {
-            detectedRoleDisplay.value = role;
-            roleHiddenInput.value = role;
-        } else if (this.value === '') {
-            detectedRoleDisplay.value = '';
-            roleHiddenInput.value = '';
-            detectedRoleDisplay.placeholder = 'Select an employee to see role';
-        } else {
-            detectedRoleDisplay.value = 'No role registered';
-            roleHiddenInput.value = '';
-        }
-    });
-}
-
-// Also, let's add a test function to check all option elements
-document.addEventListener('DOMContentLoaded', function() {
-    // Check if employee select exists and has options
-    if (employeeSelect) {
-        console.log('Employee select options:');
-        for (let i = 0; i < employeeSelect.options.length; i++) {
-            const option = employeeSelect.options[i];
-            console.log(`Option ${i}:`, {
-                text: option.text,
-                value: option.value,
-                'data-role': option.getAttribute('data-role'),
-                disabled: option.disabled
-            });
-        }
+    if (employeeSelect && detectedRoleDisplay && roleHiddenInput) {
+        employeeSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            
+            const role = selectedOption.getAttribute('data-role');
+            
+            if (role && role.trim() !== '') {
+                detectedRoleDisplay.value = role;
+                roleHiddenInput.value = role;
+            } else if (this.value === '') {
+                detectedRoleDisplay.value = '';
+                roleHiddenInput.value = '';
+                detectedRoleDisplay.placeholder = 'Select an employee to see role';
+            } else {
+                detectedRoleDisplay.value = 'No role registered';
+                roleHiddenInput.value = '';
+            }
+        });
     }
-});
 
-    // Reset create modal form when opened
     const addAccountModal = document.getElementById('addAccountModal');
     const createAccountForm = document.getElementById('createAccountForm');
 
@@ -1783,18 +2018,15 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (employeeSelect) {
                 employeeSelect.selectedIndex = 0;
-                // Trigger change event to reset role display
                 employeeSelect.dispatchEvent(new Event('change'));
             }
         });
     }
 
-    // Form validation before submission
     if (createAccountForm) {
         createAccountForm.addEventListener('submit', function(event) {
             const selectedOption = employeeSelect.options[employeeSelect.selectedIndex];
             
-            // Check if employee is selected
             if (!employeeSelect.value) {
                 event.preventDefault();
                 alert('Please select an employee.');
@@ -1802,7 +2034,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 return false;
             }
             
-            // Check if selected employee already has an account
             if (selectedOption && selectedOption.disabled) {
                 event.preventDefault();
                 alert('This employee already has an account. Please select a different employee.');
@@ -1810,7 +2041,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 return false;
             }
 
-            // Validate role is Cashier or Admin
             const selectedRole = roleHiddenInput.value;
             if (!['Cashier', 'Admin'].includes(selectedRole)) {
                 event.preventDefault();
@@ -1822,6 +2052,47 @@ document.addEventListener('DOMContentLoaded', function() {
             return true;
         });
     }
+
+    // Handle delete account with confirmation dialog
+    document.querySelectorAll('.delete-account-btn').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const accountId = this.getAttribute('data-account-id');
+            const accountName = this.getAttribute('data-account-name');
+            const accountEmail = this.getAttribute('data-account-email');
+            
+            const confirmMessage = `Are you sure you want to PERMANENTLY DELETE this account?\n\n` +
+                                 `Account: ${accountName}\n` +
+                                 `Email: ${accountEmail}\n\n` +
+                                 `WARNING: This action cannot be undone!`;
+            
+            if (confirm(confirmMessage)) {
+                // Create a form and submit it
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `{{ url('admin/accounts') }}/${accountId}`;
+                
+                // Add CSRF token
+                const csrfToken = document.createElement('input');
+                csrfToken.type = 'hidden';
+                csrfToken.name = '_token';
+                csrfToken.value = '{{ csrf_token() }}';
+                form.appendChild(csrfToken);
+                
+                // Add method spoofing for DELETE
+                const methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = '_method';
+                methodInput.value = 'DELETE';
+                form.appendChild(methodInput);
+                
+                // Append to body and submit
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    });
 </script>
 </body>
 </html>

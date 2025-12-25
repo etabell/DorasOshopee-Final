@@ -1553,14 +1553,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
     const searchInput = document.getElementById('searchInput');
-    const productsTableBody = document.getElementById('productsTableBody');
-    
-    // Store current filters
-    let currentFilters = {
-        categories: [],
-        status: [],
-        search: ''
-    };
     
     // Filter toggle
     filterToggle?.addEventListener('click', function(e) {
@@ -1581,25 +1573,16 @@ document.addEventListener('DOMContentLoaded', function() {
         e.stopPropagation();
     });
     
-    // Search functionality
+    // Server-side search - submit form on input
     searchInput?.addEventListener('input', function() {
-        currentFilters.search = this.value.toLowerCase();
-        filterProducts();
+        submitFilters();
     });
     
     // Apply filters
     document.getElementById('applyFilters')?.addEventListener('click', function() {
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
-        
-        // Update current filters based on selections
-        updateCurrentFilters();
-        
-        // Update active filters display
-        updateActiveFilters();
-        
-        // Filter products
-        filterProducts();
+        submitFilters();
     });
     
     // Clear filters
@@ -1616,91 +1599,112 @@ document.addEventListener('DOMContentLoaded', function() {
         // Clear search
         searchInput.value = '';
         
-        // Update current filters to defaults
-        currentFilters = {
-            categories: [],
-            status: [],
-            search: ''
-        };
-        
-        // Update active filters
-        updateActiveFilters();
-        
-        // Reset product display
-        filterProducts();
+        submitFilters();
     });
     
-    function updateCurrentFilters() {
-        // Update categories
-        currentFilters.categories = [];
-        if (document.getElementById('cat-all').checked) {
-            // If "All Categories" is checked, collect all category names
+    function submitFilters() {
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        // Add search parameter
+        if (searchInput.value.trim()) {
+            params.append('search', searchInput.value.trim());
+        }
+        
+        // Add category filters (unless "All Categories" is selected)
+        if (!document.getElementById('cat-all').checked) {
             @foreach($categories as $cat)
-                currentFilters.categories.push('{{ $cat->CategoryName }}');
-            @endforeach
-        } else {
-            // Collect selected categories
-            @foreach($categories as $cat)
-                if (document.getElementById('cat-{{ $cat->CategoryID }}').checked) {
-                    currentFilters.categories.push('{{ $cat->CategoryName }}');
+                if (document.getElementById('cat-{{ $cat->CategoryID }}')?.checked) {
+                    params.append('category[]', '{{ $cat->CategoryID }}');
                 }
             @endforeach
         }
         
-        // Update status
-        currentFilters.status = [];
-        if (document.getElementById('status-all').checked) {
-            currentFilters.status.push('Available', 'Phase Out');
-        } else {
-            if (document.getElementById('status-active').checked) {
-                currentFilters.status.push('Available');
+        // Add status filters (unless "All Status" is selected)
+        if (!document.getElementById('status-all').checked) {
+            if (document.getElementById('status-active')?.checked) {
+                params.append('status[]', 'Available');
             }
-            if (document.getElementById('status-inactive').checked) {
-                currentFilters.status.push('Phase Out');
+            if (document.getElementById('status-inactive')?.checked) {
+                params.append('status[]', 'Phase Out');
             }
         }
+        
+        // Redirect with query parameters
+        window.location.href = '{{ route("admin.products") }}' + (params.toString() ? '?' + params.toString() : '');
     }
     
-    function updateActiveFilters() {
-        // Clear existing filter tags
+    // Restore filter state from URL parameters on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        
+        // Restore search
+        if (params.has('search')) {
+            searchInput.value = params.get('search');
+        }
+        
+        // Restore category filters
+        const categories = params.getAll('category[]');
+        if (categories.length > 0) {
+            document.getElementById('cat-all').checked = false;
+            categories.forEach(catId => {
+                const elem = document.getElementById(`cat-${catId}`);
+                if (elem) elem.checked = true;
+            });
+        }
+        
+        // Restore status filters
+        const statuses = params.getAll('status[]');
+        if (statuses.length > 0) {
+            document.getElementById('status-all').checked = false;
+            document.getElementById('status-active').checked = statuses.includes('Available');
+            document.getElementById('status-inactive').checked = statuses.includes('Phase Out');
+        } else {
+            // Default to all if not specified
+            document.getElementById('status-all').checked = true;
+        }
+        
+        // Update active filters display
+        updateActiveFiltersFromURL();
+    });
+    
+    function updateActiveFiltersFromURL() {
+        const params = new URLSearchParams(window.location.search);
         activeFilters.innerHTML = '';
         
-        // Check if we have any non-default filters
-        const hasCustomFilters = 
-            currentFilters.categories.length !== {{ count($categories) }} ||
-            currentFilters.status.length !== 2 ||
-            currentFilters.search !== '';
+        // Check if we have any filters
+        const hasSearch = params.has('search');
+        const categories = params.getAll('category[]');
+        const statuses = params.getAll('status[]');
         
-        if (!hasCustomFilters) {
-            // No custom filters applied, hide the active filters section
+        const hasCustomCategories = categories.length > 0 && categories.length < {{ count($categories) }};
+        const hasCustomStatus = statuses.length > 0 && statuses.length < 2;
+        
+        if (!hasSearch && !hasCustomCategories && !hasCustomStatus) {
             activeFilters.classList.remove('has-filters');
             return;
         }
         
-        // Show active filters section
         activeFilters.classList.add('has-filters');
         
-        // Add category filter tags if not all are selected
-        if (currentFilters.categories.length !== {{ count($categories) }}) {
-            currentFilters.categories.forEach(category => {
-                const categoryTag = createFilterTag(`Category: ${category}`, `category-${category.toLowerCase().replace(' ', '-')}`);
+        // Add category filter tags
+        if (hasCustomCategories) {
+            categories.forEach(catId => {
+                const catName = document.querySelector(`#cat-${catId} + label`)?.textContent || catId;
+                const categoryTag = createFilterTag(`Category: ${catName}`, `category-${catId}`);
                 activeFilters.appendChild(categoryTag);
             });
         }
         
-        // Add status filter tags if not all are selected
-        if (currentFilters.status.length !== 2) {
-            currentFilters.status.forEach(status => {
+        // Add status filter tags
+        if (hasCustomStatus) {
+            statuses.forEach(status => {
                 const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
                 activeFilters.appendChild(statusTag);
             });
         }
         
-        // Add search filter tag if not empty
-        if (currentFilters.search !== '') {
-            const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
-            activeFilters.appendChild(searchTag);
-        }
+        // Do NOT add search filter tag - only show status and category filters
     }
     
     function createFilterTag(text, filterType) {
@@ -1725,89 +1729,38 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function removeFilter(filterType) {
-        // Remove the specific filter and update the UI
+        const params = new URLSearchParams(window.location.search);
+        
         if (filterType.startsWith('category-')) {
-            const filterName = filterType.replace('category-', '').replace('-', ' ');
-            const index = currentFilters.categories.indexOf(
-                filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-            );
-            if (index > -1) {
-                currentFilters.categories.splice(index, 1);
+            const catId = filterType.replace('category-', '');
+            const categories = params.getAll('category[]').filter(c => c !== catId);
+            
+            // Remove all category params and re-add without the removed one
+            params.delete('category[]');
+            categories.forEach(c => params.append('category[]', c));
+            
+            // If no categories selected, clear category filter (means all)
+            if (categories.length === 0) {
+                params.delete('category[]');
             }
         } else if (filterType.startsWith('status-')) {
-            const filterName = filterType.replace('status-', '');
-            const index = currentFilters.status.indexOf(
-                filterName.charAt(0).toUpperCase() + filterName.slice(1)
-            );
-            if (index > -1) {
-                currentFilters.status.splice(index, 1);
-            }
-        } else if (filterType === 'search') {
-            currentFilters.search = '';
-            searchInput.value = '';
-        }
-        
-        // Update the checkboxes to reflect the change
-        updateFilterInputs();
-        
-        // Update active filters display
-        updateActiveFilters();
-        
-        // Refresh product display
-        filterProducts();
-    }
-    
-    function updateFilterInputs() {
-        // Update category checkboxes
-        document.getElementById('cat-all').checked = currentFilters.categories.length === {{ count($categories) }};
-        
-        // Update status checkboxes
-        document.getElementById('status-all').checked = currentFilters.status.length === 2;
-        document.getElementById('status-active').checked = currentFilters.status.includes('Available');
-        document.getElementById('status-inactive').checked = currentFilters.status.includes('Phase Out');
-    }
-    
-    function filterProducts() {
-        const rows = productsTableBody.getElementsByTagName('tr');
-        let visibleCount = 0;
-        
-        for (let row of rows) {
-            const productName = row.cells[1].textContent.toLowerCase();
-            const productId = row.cells[0].textContent.toLowerCase();
-            const category = row.cells[3].textContent.trim();
-            const status = row.cells[5].textContent.trim();
+            const statusName = filterType.replace('status-', '').charAt(0).toUpperCase() + 
+                             filterType.replace('status-', '').slice(1);
+            const statuses = params.getAll('status[]').filter(s => s !== statusName);
             
-            // Check search filter
-            const searchMatch = currentFilters.search === '' || 
-                               productName.includes(currentFilters.search) || 
-                               productId.includes(currentFilters.search);
+            // Remove all status params and re-add without the removed one
+            params.delete('status[]');
+            statuses.forEach(s => params.append('status[]', s));
             
-            // Check category filter
-            const categoryMatch = currentFilters.categories.length === 0 || 
-                                 currentFilters.categories.includes(category);
-            
-            // Check status filter
-            const statusMatch = currentFilters.status.length === 0 || 
-                               currentFilters.status.includes(status);
-            
-            // Show/hide row based on filters
-            if (searchMatch && categoryMatch && statusMatch) {
-                row.style.display = '';
-                visibleCount++;
-            } else {
-                row.style.display = 'none';
+            // If no statuses selected, clear the status filter (means all)
+            if (statuses.length === 0) {
+                params.delete('status[]');
             }
         }
         
-        // Update total count if needed
-        const totalCountElement = document.querySelector('.text-muted');
-        if (totalCountElement) {
-            totalCountElement.textContent = `Total: ${visibleCount} product(s)`;
-        }
+        // Redirect with updated parameters
+        window.location.href = '{{ route("admin.products") }}' + (params.toString() ? '?' + params.toString() : '');
     }
-    
-    // Initialize filtering on page load
-    filterProducts();
     
     // Edit Product Modal
     const editProductButtons = document.querySelectorAll('.edit-product');

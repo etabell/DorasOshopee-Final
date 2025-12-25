@@ -1,4 +1,3 @@
-accounts.blade.php;
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1060,6 +1059,24 @@ accounts.blade.php;
             $employeeName = $user->name ?? 'Admin';
         }
     }
+    
+    // Get current filter values from request
+    $search = request('search', '');
+    $roleFilter = request('role', []);
+    $statusFilter = request('status', []);
+    
+    // Convert arrays to proper format
+    if (!is_array($roleFilter)) {
+        $roleFilter = $roleFilter ? explode(',', $roleFilter) : [];
+    }
+    if (!is_array($statusFilter)) {
+        $statusFilter = $statusFilter ? explode(',', $statusFilter) : [];
+    }
+    
+    // Default to both statuses if none selected
+    if (empty($statusFilter)) {
+        $statusFilter = ['Active', 'Inactive'];
+    }
 @endphp
 
 <button class="sidebar-toggle" id="sidebarToggle">
@@ -1179,60 +1196,99 @@ accounts.blade.php;
             
             <div class="filter-container">
                 <div class="search-filter-section">
-                    <div class="input-group search-input">
-                        <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
-                    </div>
-                    
-                    <div class="filter-dropdown">
-                        <button class="filter-toggle" id="filterToggle">
-                            <i class="fas fa-filter"></i>
-                            <span>Filter</span>
-                            <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
-                        </button>
-                        
-                        <div class="filter-menu" id="filterMenu" style="display: none;">
-                            <div class="filter-section">
-                                <div class="filter-section-title">Account Role</div>
-                                <div class="filter-options">
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="role-all" checked>
-                                        <label for="role-all">All Roles</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="role-admin">
-                                        <label for="role-admin">Administrator</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="role-cashier">
-                                        <label for="role-cashier">Cashier</label>
-                                    </div>
-                                </div>
+                    <form method="GET" action="{{ route('admin.accounts') }}" class="filter-form" id="filterForm">
+                        <div class="search-filter-row">
+                            <div class="input-group search-input">
+                                <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" placeholder="Search..." id="searchInput" name="search" value="{{ $search }}">
                             </div>
                             
-                            <div class="filter-section">
-                                <div class="filter-section-title">Account Status</div>
-                                <div class="filter-options">
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="status-active" checked>
-                                        <label for="status-active">Active</label>
+                            <div class="filter-dropdown">
+                                <button type="button" class="filter-toggle" id="filterToggle">
+                                    <i class="fas fa-filter"></i>
+                                    <span>Filter</span>
+                                    <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                                </button>
+                                
+                                <div class="filter-menu" id="filterMenu" style="display: none;">
+                                    <div class="filter-section">
+                                        <div class="filter-section-title">Account Role</div>
+                                        <div class="filter-options">
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="role-all" 
+                                                    {{ empty($roleFilter) ? 'checked' : '' }}>
+                                                <label for="role-all">All Roles</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="role-admin" name="role_admin" 
+                                                    {{ in_array('Admin', $roleFilter) ? 'checked' : '' }}>
+                                                <label for="role-admin">Administrator</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="role-cashier" name="role_cashier" 
+                                                    {{ in_array('Cashier', $roleFilter) ? 'checked' : '' }}>
+                                                <label for="role-cashier">Cashier</label>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="status-inactive" checked>
-                                        <label for="status-inactive">Inactive</label>
+                                    
+                                    <div class="filter-section">
+                                        <div class="filter-section-title">Account Status</div>
+                                        <div class="filter-options">
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="status-active" name="status_active" 
+                                                    {{ in_array('Active', $statusFilter) ? 'checked' : '' }}>
+                                                <label for="status-active">Active</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="status-inactive" name="status_inactive" 
+                                                    {{ in_array('Inactive', $statusFilter) ? 'checked' : '' }}>
+                                                <label for="status-inactive">Inactive</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="filter-actions">
+                                        <button type="submit" class="btn-apply" id="applyFilters">Apply Filters</button>
+                                        <button type="button" class="btn-clear" id="clearFilters">Reset Filters</button>
                                     </div>
                                 </div>
-                            </div>
-                            
-                            <div class="filter-actions">
-                                <button class="btn-apply" id="applyFilters">Apply Filters</button>
-                                <button class="btn-clear" id="clearFilters">Reset Filters</button>
                             </div>
                         </div>
-                    </div>
+                        <!-- Hidden inputs for role filters -->
+                        @foreach($roleFilter as $role)
+                            <input type="hidden" name="role[]" value="{{ $role }}">
+                        @endforeach
+                        <!-- Hidden inputs for status filters -->
+                        @foreach($statusFilter as $status)
+                            <input type="hidden" name="status[]" value="{{ $status }}">
+                        @endforeach
+                    </form>
                 </div>
                 
                 <div class="active-filters" id="activeFilters">
+                    @if($search)
+                        <div class="filter-tag">
+                            <span>Search: "{{ $search }}"</span>
+                            <button class="filter-tag-remove" data-filter="search" data-value="{{ $search }}">×</button>
+                        </div>
+                    @endif
+                    @if(!empty($roleFilter))
+                        @foreach($roleFilter as $role)
+                            <div class="filter-tag">
+                                <span>Role: {{ $role }}</span>
+                                <button class="filter-tag-remove" data-filter="role" data-value="{{ $role }}">×</button>
+                            </div>
+                        @endforeach
+                    @endif
+                    @if(count($statusFilter) == 1)
+                        @foreach($statusFilter as $status)
+                            <div class="filter-tag">
+                                <span>Status: {{ $status }}</span>
+                                <button class="filter-tag-remove" data-filter="status" data-value="{{ $status }}">×</button>
+                            </div>
+                        @endforeach
+                    @endif
                 </div>
             </div>
         </div>
@@ -1256,7 +1312,7 @@ accounts.blade.php;
                                 $currentDirection = request('direction', 'asc');
                                 
                                 function getSortUrl($column, $currentSort, $currentDirection) {
-                                    $params = request()->except(['sort', 'direction', 'page']);
+                                    $params = request()->all();
                                     $params['sort'] = $column;
                                     
                                     // Toggle direction if clicking the same column
@@ -1346,12 +1402,6 @@ accounts.blade.php;
                             </td>
                         </tr>
                         @endforelse
-                        <tr id="noFilteredAccountsRow" style="display: none;">
-                            <td colspan="7" class="text-center text-muted py-5">
-                                <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
-                                No accounts found matching the selected filters.
-                            </td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -1617,10 +1667,8 @@ accounts.blade.php;
     const filterToggle = document.getElementById('filterToggle');
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
+    const filterForm = document.getElementById('filterForm');
     const searchInput = document.getElementById('searchInput');
-    const accountsTableBody = document.getElementById('accountsTableBody');
-    const totalCount = document.getElementById('totalCount') || { textContent: 0 };
-    
     const userDropdownToggle = document.getElementById('userDropdownToggle');
     const userDropdownMenu = document.getElementById('userDropdownMenu');
     
@@ -1647,12 +1695,6 @@ accounts.blade.php;
             });
         });
     }
-    
-    let currentFilters = {
-        roles: ['All Roles'],
-        status: ['Active', 'Inactive'],
-        search: ''
-    };
     
     filterToggle.addEventListener('click', function(e) {
         e.stopPropagation();
@@ -1681,29 +1723,43 @@ accounts.blade.php;
         e.stopPropagation();
     });
     
-    // Search functionality - same as supplier.blade.php
+    // Auto-submit search when user stops typing
+    let searchTimeout;
     searchInput.addEventListener('input', function() {
-        currentFilters.search = this.value.toLowerCase();
-        filterAccounts();
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            // Add page=1 parameter when searching to reset to first page
+            const pageInput = document.createElement('input');
+            pageInput.type = 'hidden';
+            pageInput.name = 'page';
+            pageInput.value = '1';
+            filterForm.appendChild(pageInput);
+            filterForm.submit();
+        }, 500);
     });
     
-    // Apply filters
-    document.getElementById('applyFilters').addEventListener('click', function() {
+    // Apply filters button
+    document.getElementById('applyFilters').addEventListener('click', function(e) {
+        e.preventDefault();
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
         
-        // Update current filters based on selections
-        updateCurrentFilters();
+        // Reset to page 1 when applying filters
+        const pageInput = document.createElement('input');
+        pageInput.type = 'hidden';
+        pageInput.name = 'page';
+        pageInput.value = '1';
+        filterForm.appendChild(pageInput);
         
-        // Update active filters display
-        updateActiveFilters();
-        
-        // Filter accounts
-        filterAccounts();
+        // Update hidden inputs based on checkbox state
+        updateFormInputs();
+        filterForm.submit();
     });
     
-    // Clear filters
-    document.getElementById('clearFilters').addEventListener('click', function() {
+    // Clear filters button
+    document.getElementById('clearFilters').addEventListener('click', function(e) {
+        e.preventDefault();
+        
         // Clear all checkboxes
         document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
             checkbox.checked = false;
@@ -1717,219 +1773,86 @@ accounts.blade.php;
         // Clear search
         searchInput.value = '';
         
-        // Update current filters to defaults
-        currentFilters = {
-            roles: ['All Roles'],
-            status: ['Active', 'Inactive'],
-            search: ''
-        };
-        
-        // Update active filters
-        updateActiveFilters();
-        
-        // Reset account display
-        filterAccounts();
+        // Redirect to base URL without any parameters
+        window.location.href = '{{ route("admin.accounts") }}';
     });
     
-    function updateCurrentFilters() {
-        // Update roles
-        currentFilters.roles = [];
-        if (document.getElementById('role-all').checked) {
-            currentFilters.roles.push('All Roles');
-        } else {
-            if (document.getElementById('role-admin').checked) {
-                currentFilters.roles.push('Admin');
-            }
-            if (document.getElementById('role-cashier').checked) {
-                currentFilters.roles.push('Cashier');
-            }
-        }
-        
-        // Update status
-        currentFilters.status = [];
-        if (document.getElementById('status-active').checked) {
-            currentFilters.status.push('Active');
-        }
-        if (document.getElementById('status-inactive').checked) {
-            currentFilters.status.push('Inactive');
-        }
-        
-        // Get search value from input
-        currentFilters.search = searchInput.value.trim().toLowerCase();
-    }
-    
-    function updateActiveFilters() {
-        // Clear existing filter tags
-        activeFilters.innerHTML = '';
-        
-        // Check if we have any non-default filters
-        const hasCustomFilters = 
-            currentFilters.roles.length !== 1 || 
-            currentFilters.roles[0] !== 'All Roles' ||
-            currentFilters.status.length < 2 ||
-            currentFilters.search !== '';
-        
-        if (!hasCustomFilters) {
-            // No custom filters applied, hide the active filters section
-            activeFilters.classList.remove('has-filters');
-            return;
-        }
-        
-        // Show active filters section
-        activeFilters.classList.add('has-filters');
-        
-        // Add role filter tags if not "All Roles"
-        if (currentFilters.roles.length > 0 && 
-            (currentFilters.roles.length > 1 || currentFilters.roles[0] !== 'All Roles')) {
-            currentFilters.roles.forEach(role => {
-                const roleTag = createFilterTag(`Role: ${role}`, `role-${role.toLowerCase()}`);
-                activeFilters.appendChild(roleTag);
-            });
-        }
-        
-        // Add status filter tags if not both selected
-        if (currentFilters.status.length < 2) {
-            currentFilters.status.forEach(status => {
-                const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
-                activeFilters.appendChild(statusTag);
-            });
-        }
-        
-        // Add search filter tag if not empty
-        if (currentFilters.search !== '') {
-            const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
-            activeFilters.appendChild(searchTag);
-        }
-    }
-    
-    function createFilterTag(text, filterType) {
-        const tag = document.createElement('div');
-        tag.className = 'filter-tag';
-        
-        const span = document.createElement('span');
-        span.textContent = text;
-        
-        const removeBtn = document.createElement('button');
-        removeBtn.className = 'filter-tag-remove';
-        removeBtn.setAttribute('data-filter', filterType);
-        removeBtn.innerHTML = '×';
-        removeBtn.addEventListener('click', function() {
-            removeFilter(filterType);
+    // Handle filter tag removal
+    document.querySelectorAll('.filter-tag-remove').forEach(button => {
+        button.addEventListener('click', function() {
+            const filterType = this.getAttribute('data-filter');
+            const filterValue = this.getAttribute('data-value');
+            removeFilter(filterType, filterValue);
         });
-        
-        tag.appendChild(span);
-        tag.appendChild(removeBtn);
-        
-        return tag;
-    }
-    
-    function removeFilter(filterType) {
-        // Remove the specific filter and update the UI
-        if (filterType.startsWith('role-')) {
-            const filterName = filterType.replace('role-', '');
-            const roleName = filterName.charAt(0).toUpperCase() + filterName.slice(1);
-            const index = currentFilters.roles.indexOf(roleName);
-            if (index > -1) {
-                currentFilters.roles.splice(index, 1);
-            }
-            // If no roles selected, set to "All Roles"
-            if (currentFilters.roles.length === 0) {
-                currentFilters.roles = ['All Roles'];
-            }
-        } else if (filterType.startsWith('status-')) {
-            const filterName = filterType.replace('status-', '');
-            const statusName = filterName.charAt(0).toUpperCase() + filterName.slice(1);
-            const index = currentFilters.status.indexOf(statusName);
-            if (index > -1) {
-                currentFilters.status.splice(index, 1);
-            }
-            // If no status selected, set to both Active and Inactive
-            if (currentFilters.status.length === 0) {
-                currentFilters.status = ['Active', 'Inactive'];
-            }
-        } else if (filterType === 'search') {
-            currentFilters.search = '';
-            searchInput.value = '';
-        }
-        
-        // Update the checkboxes to reflect the change
-        updateFilterInputs();
-        
-        // Update active filters display
-        updateActiveFilters();
-        
-        // Refresh account display
-        filterAccounts();
-    }
-    
-    function updateFilterInputs() {
-        // Update role checkboxes
-        document.getElementById('role-all').checked = currentFilters.roles.includes('All Roles');
-        document.getElementById('role-admin').checked = currentFilters.roles.includes('Admin');
-        document.getElementById('role-cashier').checked = currentFilters.roles.includes('Cashier');
-        
-        // Update status checkboxes
-        document.getElementById('status-active').checked = currentFilters.status.includes('Active');
-        document.getElementById('status-inactive').checked = currentFilters.status.includes('Inactive');
-    }
-    
-    function filterAccounts() {
-        const rows = accountsTableBody.getElementsByTagName('tr');
-        const noFilteredRow = document.getElementById('noFilteredAccountsRow');
-        let visibleCount = 0;
-        
-        // Hide the "no filtered accounts" row initially
-        if (noFilteredRow) {
-            noFilteredRow.style.display = 'none';
-        }
-        
-        for (let row of rows) {
-            // Skip the "no filtered accounts" row and empty rows
-            if (row.id === 'noFilteredAccountsRow' || row.id === 'noAccountsRow' || row.cells.length < 2) {
-                continue;
-            }
-            
-            const email = row.cells[1].textContent.toLowerCase();
-            const employeeName = row.cells[2] ? row.cells[2].textContent.toLowerCase() : '';
-            const role = row.cells[3].textContent.trim();
-            const status = row.cells[4].textContent.trim();
-            
-            // Check search filter
-            const searchMatch = currentFilters.search === '' || 
-                               email.includes(currentFilters.search) ||
-                               employeeName.includes(currentFilters.search) ||
-                               row.textContent.toLowerCase().includes(currentFilters.search);
-            
-            // Check role filter
-            const roleMatch = currentFilters.roles.includes('All Roles') || currentFilters.roles.includes(role);
-            
-            // Check status filter
-            const statusMatch = currentFilters.status.includes(status);
-            
-            // Show/hide row based on filters
-            if (searchMatch && roleMatch && statusMatch) {
-                row.style.display = '';
-                visibleCount++;
-            } else {
-                row.style.display = 'none';
-            }
-        }
-        
-        // Show "no accounts found" message if no rows are visible
-        if (visibleCount === 0 && rows.length > 0 && noFilteredRow) {
-            noFilteredRow.style.display = '';
-        }
-        
-        // Update total count if element exists
-        if (totalCount) {
-            totalCount.textContent = visibleCount;
-        }
-    }
-    
-    // Initialize filtering on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        filterAccounts();
     });
+    
+    function removeFilter(filterType, filterValue) {
+        // Get current URL parameters
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+        
+        if (filterType === 'search') {
+            // Remove search parameter
+            params.delete('search');
+        } else if (filterType === 'role') {
+            // Remove specific role from role[] parameters
+            const roles = params.getAll('role[]').filter(r => r !== filterValue);
+            params.delete('role[]');
+            roles.forEach(r => params.append('role[]', r));
+        } else if (filterType === 'status') {
+            // When removing a status, set to both Active and Inactive
+            params.delete('status[]');
+            params.append('status[]', 'Active');
+            params.append('status[]', 'Inactive');
+        }
+        
+        // Redirect with updated parameters
+        url.search = params.toString();
+        window.location.href = url.toString();
+    }
+    
+    function updateFormInputs() {
+        // Remove existing hidden role and status inputs
+        document.querySelectorAll('input[name="role[]"]').forEach(input => input.remove());
+        document.querySelectorAll('input[name="status[]"]').forEach(input => input.remove());
+        
+        // Add role filters (unless "All Roles" is selected)
+        if (!roleAllCheckbox.checked) {
+            if (roleAdminCheckbox.checked) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'role[]';
+                input.value = 'Admin';
+                filterForm.appendChild(input);
+            }
+            if (roleCashierCheckbox.checked) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'role[]';
+                input.value = 'Cashier';
+                filterForm.appendChild(input);
+            }
+        }
+        
+        // Add status filters
+        const statusActiveCheckbox = document.getElementById('status-active');
+        const statusInactiveCheckbox = document.getElementById('status-inactive');
+        
+        if (statusActiveCheckbox.checked) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'status[]';
+            input.value = 'Active';
+            filterForm.appendChild(input);
+        }
+        if (statusInactiveCheckbox.checked) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'status[]';
+            input.value = 'Inactive';
+            filterForm.appendChild(input);
+        }
+    }
 
     window.addEventListener('resize', function() {
         if (window.innerWidth >= 992) {
@@ -2063,6 +1986,11 @@ accounts.blade.php;
                 alert('{{ session('error') }}');
             }, 100);
         @endif
+        
+        // Show active filters if any are applied
+        if (activeFilters.children.length > 0) {
+            activeFilters.classList.add('has-filters');
+        }
     });
 </script>
 </body>

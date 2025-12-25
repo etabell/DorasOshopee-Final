@@ -1615,16 +1615,8 @@
   const filterMenu = document.getElementById('filterMenu');
   const activeFilters = document.getElementById('activeFilters');
   const searchInput = document.getElementById('searchInput');
-  const employeesTableBody = document.getElementById('employeesTableBody');
-  
   const userDropdownToggle = document.getElementById('userDropdownToggle');
   const userDropdownMenu = document.getElementById('userDropdownMenu');
-  
-  let currentFilters = {
-    status: ['Active', 'Inactive', 'On Leave'],
-    roles: ['All Roles'],
-    search: ''
-  };
   
   filterToggle.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -1653,17 +1645,15 @@
     e.stopPropagation();
   });
   
+  // Server-side search - submit form on input
   searchInput.addEventListener('input', function() {
-    currentFilters.search = this.value.toLowerCase();
-    filterEmployees();
+    submitFilters();
   });
   
   document.getElementById('applyFilters').addEventListener('click', function() {
     filterMenu.style.display = 'none';
     filterToggle.classList.remove('active');
-    updateCurrentFilters();
-    updateActiveFilters();
-    filterEmployees();
+    submitFilters();
   });
   
   document.getElementById('clearFilters').addEventListener('click', function() {
@@ -1678,80 +1668,121 @@
     
     searchInput.value = '';
     
-    currentFilters = {
-      status: ['Active', 'Inactive', 'On Leave'],
-      roles: ['All Roles'],
-      search: ''
-    };
-    
-    updateActiveFilters();
-    filterEmployees();
+    submitFilters();
   });
   
-  function updateCurrentFilters() {
-    currentFilters.status = [];
+  function submitFilters() {
+    // Build query parameters
+    const params = new URLSearchParams();
+    
+    // Add search parameter
+    if (searchInput.value.trim()) {
+      params.append('search', searchInput.value.trim());
+    }
+    
+    // Add status filters
+    const statuses = [];
     if (document.getElementById('status-active').checked) {
-      currentFilters.status.push('Active');
+      statuses.push('Active');
     }
     if (document.getElementById('status-inactive').checked) {
-      currentFilters.status.push('Inactive');
+      statuses.push('Inactive');
     }
     if (document.getElementById('status-on-leave').checked) {
-      currentFilters.status.push('On Leave');
+      statuses.push('On Leave');
     }
+    statuses.forEach(status => params.append('status[]', status));
     
-    currentFilters.roles = [];
-    if (document.getElementById('role-all').checked) {
-      currentFilters.roles.push('All Roles');
-    } else {
+    // Add role filters (unless "All Roles" is selected)
+    if (!document.getElementById('role-all').checked) {
       if (document.getElementById('role-admin').checked) {
-        currentFilters.roles.push('Admin');
+        params.append('role[]', 'Admin');
       }
       if (document.getElementById('role-cashier').checked) {
-        currentFilters.roles.push('Cashier');
+        params.append('role[]', 'Cashier');
       }
       if (document.getElementById('role-sales-person').checked) {
-        currentFilters.roles.push('Sales Person');
+        params.append('role[]', 'Sales Person');
       }
-      
     }
+    
+    // Redirect with query parameters
+    window.location.href = '{{ route("admin.employees") }}' + (params.toString() ? '?' + params.toString() : '');
   }
   
-  function updateActiveFilters() {
+  // Restore filter state from URL parameters on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    const params = new URLSearchParams(window.location.search);
+    
+    // Restore search
+    if (params.has('search')) {
+      searchInput.value = params.get('search');
+    }
+    
+    // Restore status filters
+    const statuses = params.getAll('status[]');
+    if (statuses.length > 0) {
+      document.getElementById('status-active').checked = statuses.includes('Active');
+      document.getElementById('status-inactive').checked = statuses.includes('Inactive');
+      document.getElementById('status-on-leave').checked = statuses.includes('On Leave');
+    } else {
+      // Default to all if not specified
+      document.getElementById('status-active').checked = true;
+      document.getElementById('status-inactive').checked = true;
+      document.getElementById('status-on-leave').checked = true;
+    }
+    
+    // Restore role filters
+    const roles = params.getAll('role[]');
+    if (roles.length > 0) {
+      document.getElementById('role-all').checked = false;
+      roles.forEach(role => {
+        if (role === 'Admin') document.getElementById('role-admin').checked = true;
+        if (role === 'Cashier') document.getElementById('role-cashier').checked = true;
+        if (role === 'Sales Person') document.getElementById('role-sales-person').checked = true;
+      });
+    }
+    
+    // Update active filters display
+    updateActiveFiltersFromURL();
+  });
+  
+  function updateActiveFiltersFromURL() {
+    const params = new URLSearchParams(window.location.search);
     activeFilters.innerHTML = '';
     
-    const hasCustomFilters = 
-      currentFilters.status.length < 3 ||
-      currentFilters.roles.length !== 1 || 
-      currentFilters.roles[0] !== 'All Roles' ||
-      currentFilters.search !== '';
+    // Check if we have any filters
+    const hasSearch = params.has('search');
+    const statuses = params.getAll('status[]');
+    const roles = params.getAll('role[]');
     
-    if (!hasCustomFilters) {
+    const hasCustomStatus = statuses.length > 0 && statuses.length < 3;
+    const hasCustomRoles = roles.length > 0;
+    
+    if (!hasSearch && !hasCustomStatus && !hasCustomRoles) {
       activeFilters.classList.remove('has-filters');
       return;
     }
     
     activeFilters.classList.add('has-filters');
     
-    if (currentFilters.status.length < 3) {
-      currentFilters.status.forEach(status => {
+    // Add status filter tags
+    if (hasCustomStatus) {
+      statuses.forEach(status => {
         const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase().replace(' ', '-')}`);
         activeFilters.appendChild(statusTag);
       });
     }
     
-    if (currentFilters.roles.length > 0 && 
-        (currentFilters.roles.length > 1 || currentFilters.roles[0] !== 'All Roles')) {
-      currentFilters.roles.forEach(role => {
+    // Add role filter tags
+    if (hasCustomRoles) {
+      roles.forEach(role => {
         const roleTag = createFilterTag(`Role: ${role}`, `role-${role.toLowerCase().replace(' ', '-')}`);
         activeFilters.appendChild(roleTag);
       });
     }
     
-    if (currentFilters.search !== '') {
-      const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
-      activeFilters.appendChild(searchTag);
-    }
+    // Do NOT add search filter tag - only show status and role filters
   }
   
   function createFilterTag(text, filterType) {
@@ -1776,72 +1807,49 @@
   }
   
   function removeFilter(filterType) {
+    const params = new URLSearchParams(window.location.search);
+    
     if (filterType.startsWith('status-')) {
-      const filterName = filterType.replace('status-', '').replace('-', ' ');
-      const index = currentFilters.status.indexOf(
-        filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-      );
-      if (index > -1) {
-        currentFilters.status.splice(index, 1);
+      const statusMap = {
+        'on-leave': 'On Leave',
+        'active': 'Active',
+        'inactive': 'Inactive'
+      };
+      const statusName = statusMap[filterType.replace('status-', '')];
+      const statuses = params.getAll('status[]').filter(s => s !== statusName);
+      
+      // Remove all status params and re-add without the removed one
+      params.delete('status[]');
+      statuses.forEach(s => params.append('status[]', s));
+      
+      // If no statuses selected, add all three defaults
+      if (statuses.length === 0) {
+        params.append('status[]', 'Active');
+        params.append('status[]', 'Inactive');
+        params.append('status[]', 'On Leave');
       }
     } else if (filterType.startsWith('role-')) {
-      const filterName = filterType.replace('role-', '').replace('-', ' ');
-      const index = currentFilters.roles.indexOf(
-        filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-      );
-      if (index > -1) {
-        currentFilters.roles.splice(index, 1);
-      }
-    } else if (filterType === 'search') {
-      currentFilters.search = '';
-      searchInput.value = '';
-    }
-    
-    updateFilterInputs();
-    updateActiveFilters();
-    filterEmployees();
-  }
-  
-  function updateFilterInputs() {
-    document.getElementById('status-active').checked = currentFilters.status.includes('Active');
-    document.getElementById('status-inactive').checked = currentFilters.status.includes('Inactive');
-    document.getElementById('status-on-leave').checked = currentFilters.status.includes('On Leave');
-    
-    document.getElementById('role-all').checked = currentFilters.roles.includes('All Roles');
-    document.getElementById('role-admin').checked = currentFilters.roles.includes('Admin');
-    document.getElementById('role-cashier').checked = currentFilters.roles.includes('Cashier');
-    document.getElementById('role-sales-person').checked = currentFilters.roles.includes('Sales Person');
-  }
-  
-  function filterEmployees() {
-    const rows = employeesTableBody.getElementsByTagName('tr');
-    let visibleCount = 0;
-    
-    for (let row of rows) {
-      if (row.style.display === 'none') continue;
+      const roleMap = {
+        'sales-person': 'Sales Person',
+        'admin': 'Admin',
+        'cashier': 'Cashier'
+      };
+      const roleName = roleMap[filterType.replace('role-', '')];
+      const roles = params.getAll('role[]').filter(r => r !== roleName);
       
-      const name = row.cells[1].textContent.toLowerCase();
-      const role = row.cells[3].textContent.trim();
-      const status = row.cells[4].textContent.trim();
+      // Remove all role params and re-add without the removed one
+      params.delete('role[]');
+      roles.forEach(r => params.append('role[]', r));
       
-      const searchMatch = currentFilters.search === '' || name.includes(currentFilters.search);
-      
-      const roleMatch = currentFilters.roles.includes('All Roles') || currentFilters.roles.includes(role);
-      
-      const statusMatch = currentFilters.status.includes(status);
-      
-      if (searchMatch && roleMatch && statusMatch) {
-        row.style.display = '';
-        visibleCount++;
-      } else {
-        row.style.display = 'none';
+      // If no roles selected, clear the role filter (means all roles)
+      if (roles.length === 0) {
+        params.delete('role[]');
       }
     }
+    
+    // Redirect with updated parameters
+    window.location.href = '{{ route("admin.employees") }}' + (params.toString() ? '?' + params.toString() : '');
   }
-  
-  document.addEventListener('DOMContentLoaded', function() {
-    filterEmployees();
-  });
 
   window.addEventListener('resize', function() {
     if (window.innerWidth >= 992) {

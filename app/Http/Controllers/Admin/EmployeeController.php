@@ -9,12 +9,35 @@ use Carbon\Carbon;
 
 class EmployeeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $employees = Employee::leftJoin('users', 'employees.EmployeeID', '=', 'users.EmployeeID')
-            ->select('employees.*', 'users.email as EmployeeEmail')
-            ->orderBy('employees.EmployeeFName')
-            ->paginate(3); // 3 records per page
+        $query = Employee::leftJoin('users', 'employees.EmployeeID', '=', 'users.EmployeeID')
+            ->select('employees.*', 'users.email as EmployeeEmail');
+
+        // Search functionality - search across all pages
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('employees.EmployeeFName', 'like', "%{$search}%")
+                  ->orWhere('employees.EmployeeLName', 'like', "%{$search}%")
+                  ->orWhere('users.email', 'like', "%{$search}%")
+                  ->orWhere('employees.EmployeeContactNum', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by status
+        if ($request->has('status') && is_array($request->status) && count($request->status) > 0) {
+            $query->whereIn('employees.EmployeeStatus', $request->status);
+        }
+
+        // Filter by role
+        if ($request->has('role') && is_array($request->role) && count($request->role) > 0) {
+            $query->whereIn('employees.Role', $request->role);
+        }
+
+        $employees = $query->orderBy('employees.EmployeeFName')
+            ->paginate(3)
+            ->appends($request->query()); // Keep search/filter params in pagination links
 
         return view('admin.employees', compact('employees'));
     }

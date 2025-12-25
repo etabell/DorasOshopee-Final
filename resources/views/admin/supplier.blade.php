@@ -1568,19 +1568,10 @@
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
     const searchInput = document.getElementById('searchInput');
-    const suppliersTableBody = document.getElementById('suppliersTableBody');
-    const totalCount = document.getElementById('totalCount');
     
     // User dropdown functionality
     const userDropdownToggle = document.getElementById('userDropdownToggle');
     const userDropdownMenu = document.getElementById('userDropdownMenu');
-    
-    // Store current filters
-    let currentFilters = {
-        status: ['All Status'],
-        products: ['All Suppliers'],
-        search: ''
-    };
     
     // Filter toggle
     filterToggle.addEventListener('click', function(e) {
@@ -1614,25 +1605,16 @@
         e.stopPropagation();
     });
     
-    // Search functionality - Updated for pagination
+    // Server-side search - submit form on input
     searchInput.addEventListener('input', function() {
-        currentFilters.search = this.value.toLowerCase();
-        filterSuppliers();
+        submitFilters();
     });
     
     // Apply filters
     document.getElementById('applyFilters').addEventListener('click', function() {
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
-        
-        // Update current filters based on selections
-        updateCurrentFilters();
-        
-        // Update active filters display
-        updateActiveFilters();
-        
-        // Filter suppliers
-        filterSuppliers();
+        submitFilters();
     });
     
     // Clear filters
@@ -1649,95 +1631,84 @@
         // Clear search
         searchInput.value = '';
         
-        // Update current filters to defaults
-        currentFilters = {
-            status: ['All Status'],
-            products: ['All Suppliers'],
-            search: ''
-        };
-        
-        // Update active filters
-        updateActiveFilters();
-        
-        // Reset supplier display
-        filterSuppliers();
+        submitFilters();
     });
     
-    function updateCurrentFilters() {
-        // Update status
-        currentFilters.status = [];
-        if (document.getElementById('status-all').checked) {
-            currentFilters.status.push('All Status');
-        } else {
+    function submitFilters() {
+        // Build query parameters
+        const params = new URLSearchParams();
+        
+        // Add search parameter
+        if (searchInput.value.trim()) {
+            params.append('search', searchInput.value.trim());
+        }
+        
+        // Add status filters (unless "All Status" is selected)
+        if (!document.getElementById('status-all').checked) {
             if (document.getElementById('status-active').checked) {
-                currentFilters.status.push('Active');
+                params.append('status[]', 'Active');
             }
             if (document.getElementById('status-inactive').checked) {
-                currentFilters.status.push('Inactive');
+                params.append('status[]', 'Inactive');
             }
         }
         
-        // Update products
-        currentFilters.products = [];
-        if (document.getElementById('products-all').checked) {
-            currentFilters.products.push('All Suppliers');
-        } else {
-            if (document.getElementById('products-with').checked) {
-                currentFilters.products.push('With Products');
-            }
-            if (document.getElementById('products-without').checked) {
-                currentFilters.products.push('Without Products');
-            }
-        }
-        
-        // Get search value from input
-        currentFilters.search = searchInput.value.trim().toLowerCase();
+        // Redirect with query parameters
+        window.location.href = '{{ route("admin.supplier") }}' + (params.toString() ? '?' + params.toString() : '');
     }
     
-    function updateActiveFilters() {
-        // Clear existing filter tags
+    // Restore filter state from URL parameters on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        
+        // Restore search
+        if (params.has('search')) {
+            searchInput.value = params.get('search');
+        }
+        
+        // Restore status filters
+        const statuses = params.getAll('status[]');
+        if (statuses.length > 0) {
+            document.getElementById('status-all').checked = false;
+            document.getElementById('status-active').checked = statuses.includes('Active');
+            document.getElementById('status-inactive').checked = statuses.includes('Inactive');
+        } else {
+            // Default to all if not specified
+            document.getElementById('status-all').checked = true;
+        }
+        
+        // Default products to all
+        document.getElementById('products-all').checked = true;
+        
+        // Update active filters display
+        updateActiveFiltersFromURL();
+    });
+    
+    function updateActiveFiltersFromURL() {
+        const params = new URLSearchParams(window.location.search);
         activeFilters.innerHTML = '';
         
-        // Check if we have any non-default filters
-        const hasCustomFilters = 
-            currentFilters.status.length !== 1 || 
-            currentFilters.status[0] !== 'All Status' ||
-            currentFilters.products.length !== 1 || 
-            currentFilters.products[0] !== 'All Suppliers' ||
-            currentFilters.search !== '';
+        // Check if we have any filters
+        const hasSearch = params.has('search');
+        const statuses = params.getAll('status[]');
+        const hasCustomStatus = statuses.length > 0 && statuses.length < 2;
         
-        if (!hasCustomFilters) {
-            // No custom filters applied, hide the active filters section
+        if (!hasSearch && !hasCustomStatus) {
             activeFilters.classList.remove('has-filters');
             return;
         }
         
-        // Show active filters section
         activeFilters.classList.add('has-filters');
         
-        // Add status filter tags if not "All Status"
-        if (currentFilters.status.length > 0 && 
-            (currentFilters.status.length > 1 || currentFilters.status[0] !== 'All Status')) {
-            currentFilters.status.forEach(status => {
-                const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase().replace(' ', '-')}`);
+        // Add status filter tags
+        if (hasCustomStatus) {
+            statuses.forEach(status => {
+                const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
                 activeFilters.appendChild(statusTag);
             });
         }
         
-        // Add products filter tags if not "All Suppliers"
-        if (currentFilters.products.length > 0 && 
-            (currentFilters.products.length > 1 || currentFilters.products[0] !== 'All Suppliers')) {
-            currentFilters.products.forEach(product => {
-                const productTag = createFilterTag(`Products: ${product}`, `products-${product.toLowerCase().replace(' ', '-')}`);
-                activeFilters.appendChild(productTag);
-            });
-        }
-        
-        // Add search filter tag if not empty
-        if (currentFilters.search !== '') {
-            const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
-            activeFilters.appendChild(searchTag);
-        }
+        // Do NOT add search filter tag - only show status filters
     }
     
     function createFilterTag(text, filterType) {
@@ -1762,141 +1733,33 @@
     }
     
     function removeFilter(filterType) {
-        // Remove the specific filter and update the UI
+        const params = new URLSearchParams(window.location.search);
+        
         if (filterType.startsWith('status-')) {
-            const filterName = filterType.replace('status-', '').replace('-', ' ');
-            const statusName = filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-            const index = currentFilters.status.indexOf(statusName);
-            if (index > -1) {
-                currentFilters.status.splice(index, 1);
+            const statusName = filterType.replace('status-', '').charAt(0).toUpperCase() + 
+                             filterType.replace('status-', '').slice(1);
+            const statuses = params.getAll('status[]').filter(s => s !== statusName);
+            
+            // Remove all status params and re-add without the removed one
+            params.delete('status[]');
+            statuses.forEach(s => params.append('status[]', s));
+            
+            // If no statuses selected, clear the status filter (means all)
+            if (statuses.length === 0) {
+                params.delete('status[]');
             }
-            // If no status selected, set to "All Status"
-            if (currentFilters.status.length === 0) {
-                currentFilters.status = ['All Status'];
-            }
-        } else if (filterType.startsWith('products-')) {
-            const filterName = filterType.replace('products-', '').replace('-', ' ');
-            const productName = filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-            const index = currentFilters.products.indexOf(productName);
-            if (index > -1) {
-                currentFilters.products.splice(index, 1);
-            }
-            // If no products selected, set to "All Suppliers"
-            if (currentFilters.products.length === 0) {
-                currentFilters.products = ['All Suppliers'];
-            }
-        } else if (filterType === 'search') {
-            currentFilters.search = '';
-            searchInput.value = '';
         }
         
-        // Update the checkboxes to reflect the change
-        updateFilterInputs();
-        
-        // Update active filters display
-        updateActiveFilters();
-        
-        // Refresh supplier display
-        filterSuppliers();
+        // Redirect with updated parameters
+        window.location.href = '{{ route("admin.supplier") }}' + (params.toString() ? '?' + params.toString() : '');
+    }
     }
     
     function updateFilterInputs() {
         // Update status checkboxes
-        document.getElementById('status-all').checked = currentFilters.status.includes('All Status');
-        document.getElementById('status-active').checked = currentFilters.status.includes('Active');
-        document.getElementById('status-inactive').checked = currentFilters.status.includes('Inactive');
-        
-        // Update products checkboxes
-        document.getElementById('products-all').checked = currentFilters.products.includes('All Suppliers');
-        document.getElementById('products-with').checked = currentFilters.products.includes('With Products');
-        document.getElementById('products-without').checked = currentFilters.products.includes('Without Products');
-    }
     
-    function filterSuppliers() {
-        const rows = suppliersTableBody.getElementsByTagName('tr');
-        const noFilteredRow = document.getElementById('noFilteredSuppliersRow');
-        let visibleCount = 0;
-        
-        // Hide the "no filtered suppliers" row initially
-        if (noFilteredRow) {
-            noFilteredRow.style.display = 'none';
-        }
-        
-        // Count only actual supplier rows (not message rows)
-        let supplierRowCount = 0;
-        for (let row of rows) {
-            if (row.id !== 'noFilteredSuppliersRow' && row.id !== 'noSuppliersRow' && row.cells.length >= 2) {
-                supplierRowCount++;
-            }
-        }
-        
-        // If there are no supplier rows at all, show the "no suppliers" message
-        if (supplierRowCount === 0) {
-            if (noFilteredRow) {
-                noFilteredRow.style.display = '';
-            }
-            // Update total count to show 0
-            if (totalCount) {
-                totalCount.textContent = 0;
-            }
-            return;
-        }
-        
-        for (let row of rows) {
-            // Skip the "no filtered suppliers" row and empty rows
-            if (row.id === 'noFilteredSuppliersRow' || row.id === 'noSuppliersRow' || row.cells.length < 2) {
-                continue;
-            }
-            
-            const name = row.cells[1].textContent.toLowerCase();
-            const status = row.cells[5].textContent.trim();
-            const productsCount = parseInt(row.cells[4].textContent.trim()) || 0;
-            
-            // Check search filter
-            const searchMatch = currentFilters.search === '' || 
-                               name.includes(currentFilters.search) ||
-                               row.textContent.toLowerCase().includes(currentFilters.search);
-            
-            // Check status filter
-            const statusMatch = currentFilters.status.includes('All Status') || currentFilters.status.includes(status);
-            
-            // Check products filter
-            let productsMatch = false;
-            if (currentFilters.products.includes('All Suppliers')) {
-                productsMatch = true;
-            } else {
-                if (currentFilters.products.includes('With Products') && productsCount > 0) {
-                    productsMatch = true;
-                }
-                if (currentFilters.products.includes('Without Products') && productsCount === 0) {
-                    productsMatch = true;
-                }
-            }
-            
-            // Show/hide row based on filters
-            if (searchMatch && statusMatch && productsMatch) {
-                row.style.display = '';
-                visibleCount++;
-            } else {
-                row.style.display = 'none';
-            }
-        }
-        
-        // Show "no suppliers found" message if no rows are visible on current page
-        if (visibleCount === 0 && supplierRowCount > 0 && noFilteredRow) {
-            noFilteredRow.style.display = '';
-        }
-        
-        // Update total count to show filtered count (for current page only)
-        if (totalCount) {
-            totalCount.textContent = visibleCount;
-        }
-    }
-    
-    // Initialize filtering on page load
+    // Initialize on page load
     document.addEventListener('DOMContentLoaded', function() {
-        filterSuppliers();
-        
         // Remove success alert header if exists (keeping only localhost alert)
         const successAlert = document.querySelector('.alert-success');
         if (successAlert) {

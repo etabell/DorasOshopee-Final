@@ -11,11 +11,33 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::with(['category', 'supplier'])
-            ->orderBy('ProductName')
-            ->paginate(3);
+        $query = Product::with(['category', 'supplier']);
+
+        // Search functionality - search across all pages
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('ProductName', 'like', "%{$search}%")
+                  ->orWhere('ProductDescription', 'like', "%{$search}%")
+                  ->orWhere('ProductID', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by status
+        if ($request->has('status') && is_array($request->status) && count($request->status) > 0) {
+            $query->whereIn('ProductStatus', $request->status);
+        }
+
+        // Filter by category
+        if ($request->has('category') && is_array($request->category) && count($request->category) > 0) {
+            $query->whereIn('CategoryID', $request->category);
+        }
+
+        $products = $query->orderBy('ProductName')
+            ->paginate(3)
+            ->appends($request->query()); // Keep search/filter params in pagination links
 
         $categories = Category::withCount('products')->get();
         $suppliers = Supplier::all();

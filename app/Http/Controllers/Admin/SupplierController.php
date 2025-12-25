@@ -10,11 +10,28 @@ use Illuminate\Support\Facades\DB;
 
 class SupplierController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $suppliers = Supplier::withCount('products')
-            ->orderBy('SupplierName')
-            ->paginate(3); // 3 records per page
+        $query = Supplier::withCount('products');
+
+        // Search functionality - search across all pages
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('SupplierName', 'like', "%{$search}%")
+                  ->orWhere('SupplierContactNo', 'like', "%{$search}%")
+                  ->orWhere('Address', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by status
+        if ($request->has('status') && is_array($request->status) && count($request->status) > 0) {
+            $query->whereIn('Status', $request->status);
+        }
+
+        $suppliers = $query->orderBy('SupplierName')
+            ->paginate(3)
+            ->appends($request->query()); // Keep search/filter params in pagination links
 
         return view('admin.supplier', compact('suppliers'));
     }

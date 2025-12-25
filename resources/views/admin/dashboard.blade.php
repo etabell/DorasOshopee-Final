@@ -1177,7 +1177,7 @@
     });
   }
 
-  // Create Placeholder Charts
+
   function createPlaceholderCharts() {
     // Stock Movement Chart Placeholder
     const trendCtx = document.getElementById('trendChart');

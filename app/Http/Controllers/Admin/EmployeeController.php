@@ -13,7 +13,8 @@ class EmployeeController extends Controller
     {
         $employees = Employee::leftJoin('users', 'employees.EmployeeID', '=', 'users.EmployeeID')
             ->select('employees.*', 'users.email as EmployeeEmail')
-            ->get();
+            ->orderBy('employees.EmployeeFName')
+            ->paginate(3); // 3 records per page
 
         return view('admin.employees', compact('employees'));
     }

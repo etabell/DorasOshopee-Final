@@ -51,8 +51,19 @@
 
     /* Content */
     .content-wrap { margin-left: 240px; padding: 28px; transition: all 0.3s ease; }
-    .topbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
-    .page-title-section h4 { margin-bottom: 4px; }
+    .topbar { 
+        background: transparent; 
+        display: flex; 
+        gap: 16px; 
+        align-items: flex-start; 
+        justify-content: space-between; 
+        margin-bottom: 22px; 
+        flex-wrap: wrap;
+    }
+    .page-title-section {
+        flex: 1;
+        min-width: 250px;
+    }
     
     /* ========== USER SECTION STYLES ========== */
     .user-section {
@@ -195,14 +206,16 @@
     .filter-toggle {
       background: #fff;
       border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 10px 16px;
+      border-radius: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      height: 38px;
       display: flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
+      box-sizing: border-box;
     }
 
     .filter-toggle:hover {
@@ -236,6 +249,33 @@
       display: block;
     }
 
+    @media (max-width: 768px) {
+        .search-filter-row {
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            max-width: 100%;
+            min-width: 100%;
+        }
+        
+        .filter-toggle {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .filter-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    }
+
     /* Filter sections */
     .filter-section { 
       margin-bottom: 16px; 
@@ -260,6 +300,11 @@
       cursor: pointer; 
     }
 
+    .filter-option input[type="checkbox"],
+    .filter-option input[type="radio"] {
+        margin: 0;
+    }
+
     .filter-option label { 
       cursor: pointer; 
       font-size: 0.875rem; 
@@ -272,15 +317,20 @@
       margin-top: 12px; 
       padding-top: 12px; 
       border-top: 1px solid #eef2f7; 
+      flex-wrap: nowrap;
+      justify-content: space-between;
     }
 
     .btn-apply, .btn-clear { 
-      flex: 1; 
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
       border: none; 
       padding: 8px 16px; 
       border-radius: 4px; 
       font-size: 0.875rem; 
       cursor: pointer; 
+      transition: background 0.2s;
     }
 
     .btn-apply { 
@@ -353,6 +403,35 @@
       white-space: nowrap; 
     }
     
+    .table th.sortable {
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+        padding-right: 30px;
+        transition: background-color 0.2s;
+    }
+
+    .table th.sortable:hover {
+        background-color: #f8f9fa;
+    }
+
+    .table th.sortable .sort-icon {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--secondary-color);
+        font-size: 0.75rem;
+    }
+
+    .table th.sortable.active .sort-icon {
+        color: var(--primary-color);
+    }
+
+    .table th.sortable .sort-icon i {
+        display: block;
+    }
+    
     .table td { 
       padding: 16px; 
       vertical-align: middle; 
@@ -368,38 +447,139 @@
     }
     
     .status-instock { 
-      color: #23b07a; 
+      color: var(--success-color); 
     }
     
     .status-low { 
-      color: #e05252; 
+      color: var(--warning-color); 
     }
     
     .status-out { 
-      color: #e05252; 
+      color: var(--danger-color); 
+    }
+
+    /* Action buttons */
+    .action-buttons {
+        display: flex;
+        gap: 4px;
+        flex-wrap: nowrap;
+    }
+
+    .action-buttons .btn {
+        padding: 6px 8px;
+        font-size: 0.8rem;
     }
 
     /* Stock Bar */
     .stock-bar { width: 60px; height: 6px; background: #e9ecef; border-radius: 3px; overflow: hidden; display: inline-block; }
     .stock-fill { height: 100%; border-radius: 3px; }
-    .stock-high { background: #23b07a; }
-    .stock-medium { background: #f08a24; }
-    .stock-low { background: #e05252; }
+    .stock-high { background: var(--success-color); }
+    .stock-medium { background: var(--warning-color); }
+    .stock-low { background: var(--danger-color); }
 
-    /* Export Button */
-    .export-btn {
-      background: var(--danger-color);
-      color: white;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* Button Styles */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
     }
-    .export-btn:hover {
-      background: #c0392b;
+
+    .btn-outline-primary {
+        color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-color) !important;
+        color: white !important;
+    }
+
+    .btn-outline-warning {
+        color: var(--warning-color) !important;
+        border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover {
+        background-color: var(--warning-color) !important;
+        border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:hover i,
+    .btn-outline-warning:hover .fa-pencil {
+        color: white !important;
+    }
+
+    .btn-outline-danger {
+        color: var(--danger-color) !important;
+        border-color: var(--danger-color) !important;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: var(--danger-color) !important;
+        border-color: var(--danger-color) !important;
+        color: white !important;
+    }
+
+    /* Pagination */
+    .pagination .page-link {
+        color: var(--primary-color);
+        border: 1px solid #dee2e6;
+        padding: 8px 12px;
+        font-size: 0.875rem;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+
+    .pagination .page-link:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        background-color: #fff;
+    }
+
+    /* Modal styles */
+    .modal-header {
+        border-bottom: 1px solid #eef2f7;
+        padding: 20px 24px;
+    }
+    
+    .modal-footer {
+        border-top: 1px solid #eef2f7;
+        padding: 16px 24px;
+    }
+    
+    .modal-title {
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: #dee2e6;
+      margin-bottom: 16px;
+    }
+
+    .empty-state h5 {
+      color: #6c757d;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: #adb5bd;
+      margin-bottom: 0;
     }
 
     /* Responsive */
@@ -412,6 +592,25 @@
       .user-section, .filter-container { align-items: stretch; min-width: 100%; }
       .search-input { min-width: 100%; }
       .filter-menu { right: auto; left: 0; }
+      
+      .user-dropdown {
+        width: 100%;
+      }
+
+      .user-dropdown-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .action-buttons .btn {
+        padding: 4px 6px;
+        font-size: 0.75rem;
+      }
     }
   </style>
 </head>
@@ -727,8 +926,8 @@
       <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
         <h5 class="card-title mb-0">Current Inventory</h5>
         <div class="d-flex gap-2">
-          <button class="export-btn" id="exportPdfBtn">
-            <i class="fas fa-file-pdf"></i> Export PDF
+          <button class="btn btn-primary" id="exportPdfBtn">
+            <i class="fas fa-file-pdf me-2"></i> Export PDF
           </button>
         </div>
       </div>
@@ -737,14 +936,61 @@
         <table class="table table-hover align-middle" id="inventoryTable">
           <thead class="table-light">
             <tr>
-              <th>Product ID</th>
-              <th>Product Name</th>
-              <th>Category</th>
-              <th>Current Stock</th>
-              <th>Reorder Level</th>
-              <th>Status</th>
-              <th>Price</th>
-              <th>Actions</th>
+              @php
+                  $currentSort = request('sort', 'ProductName');
+                  $currentDirection = request('direction', 'asc');
+                  
+                  function getSortUrl($column, $currentSort, $currentDirection) {
+                      $params = request()->except(['sort', 'direction', 'page']);
+                      $params['sort'] = $column;
+                      
+                      // Toggle direction if clicking the same column
+                      if ($currentSort === $column && $currentDirection === 'asc') {
+                          $params['direction'] = 'desc';
+                      } else {
+                          $params['direction'] = 'asc';
+                      }
+                      
+                      return route('admin.inventory', $params);
+                  }
+                  
+                  function getSortIcon($column, $currentSort, $currentDirection) {
+                      if ($currentSort !== $column) {
+                          return '<i class="fas fa-sort"></i>';
+                      }
+                      return $currentDirection === 'asc' 
+                          ? '<i class="fas fa-sort-up"></i>' 
+                          : '<i class="fas fa-sort-down"></i>';
+                  }
+              @endphp
+              <th class="sortable {{ $currentSort === 'ProductID' ? 'active' : '' }}" 
+                  onclick="window.location.href='{{ getSortUrl('ProductID', $currentSort, $currentDirection) }}'">
+                PRODUCT ID
+                <span class="sort-icon">{!! getSortIcon('ProductID', $currentSort, $currentDirection) !!}</span>
+              </th>
+              <th class="sortable {{ $currentSort === 'ProductName' ? 'active' : '' }}" 
+                  onclick="window.location.href='{{ getSortUrl('ProductName', $currentSort, $currentDirection) }}'">
+                PRODUCT NAME
+                <span class="sort-icon">{!! getSortIcon('ProductName', $currentSort, $currentDirection) !!}</span>
+              </th>
+              <th>CATEGORY</th>
+              <th class="sortable {{ $currentSort === 'current_stock' ? 'active' : '' }}" 
+                  onclick="window.location.href='{{ getSortUrl('current_stock', $currentSort, $currentDirection) }}'">
+                CURRENT STOCK
+                <span class="sort-icon">{!! getSortIcon('current_stock', $currentSort, $currentDirection) !!}</span>
+              </th>
+              <th>REORDER LEVEL</th>
+              <th class="sortable {{ $currentSort === 'stock_status' ? 'active' : '' }}" 
+                  onclick="window.location.href='{{ getSortUrl('stock_status', $currentSort, $currentDirection) }}'">
+                STATUS
+                <span class="sort-icon">{!! getSortIcon('stock_status', $currentSort, $currentDirection) !!}</span>
+              </th>
+              <th class="sortable {{ $currentSort === 'price' ? 'active' : '' }}" 
+                  onclick="window.location.href='{{ getSortUrl('price', $currentSort, $currentDirection) }}'">
+                PRICE
+                <span class="sort-icon">{!! getSortIcon('price', $currentSort, $currentDirection) !!}</span>
+              </th>
+              <th>ACTIONS</th>
             </tr>
           </thead>
           <tbody id="inventoryTableBody">
@@ -812,7 +1058,8 @@
                     <button class="btn btn-sm btn-outline-primary view-transaction-history" 
                             data-bs-toggle="modal" 
                             data-bs-target="#transactionHistoryModal"
-                            data-product-id="{{ $product->ProductID }}">
+                            data-product-id="{{ $product->ProductID }}"
+                            title="View Transaction History">
                       <i class="fas fa-history"></i>
                     </button>
                   </div>
@@ -883,15 +1130,15 @@
 <!-- Transaction History Modal -->
 <div class="modal fade transaction-history-modal" id="transactionHistoryModal" tabindex="-1">
   <div class="modal-dialog modal-lg">
-    <div class="modal-content rounded-3">
-      <div class="modal-header border-0">
-        <h5 class="modal-title fw-bold"><i class="fas fa-history me-2"></i>Product Transaction History</h5>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-history me-2"></i>Product Transaction History</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body" id="transactionHistoryContent">
         <!-- Content will be loaded dynamically -->
       </div>
-      <div class="modal-footer border-0">
+      <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
@@ -923,7 +1170,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-danger" id="confirmExport">Export PDF</button>
+        <button type="button" class="btn btn-primary" id="confirmExport">Export PDF</button>
       </div>
     </div>
   </div>
@@ -955,13 +1202,13 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   
   document.addEventListener('click', function() {
-    document.getElementById('userDropdownMenu').style.display = 'none';
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = 'none';
   });
   
   // Filter functionality
   const filterToggle = document.getElementById('filterToggle');
   const filterMenu = document.getElementById('filterMenu');
-  const filterForm = document.getElementById('filterForm');
   
   filterToggle?.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -971,8 +1218,12 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   
   document.addEventListener('click', function() {
-    filterMenu.style.display = 'none';
-    filterToggle.classList.remove('active');
+    if (filterMenu) {
+      filterMenu.style.display = 'none';
+    }
+    if (filterToggle) {
+      filterToggle.classList.remove('active');
+    }
   });
   
   filterMenu?.addEventListener('click', function(e) {
@@ -981,10 +1232,13 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Clear filters button
   document.getElementById('clearFilters')?.addEventListener('click', function() {
-    filterForm.reset();
-    const url = new URL(window.location.href);
-    url.search = '';
-    window.location.href = url.toString();
+    const filterForm = document.getElementById('filterForm');
+    if (filterForm) {
+      filterForm.reset();
+      const url = new URL(window.location.href);
+      url.search = '';
+      window.location.href = url.toString();
+    }
   });
   
   // Remove individual filter tags
@@ -1038,37 +1292,19 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   
-  // Search functionality
-  const searchInput = document.getElementById('searchInput');
-  const inventoryTableBody = document.getElementById('inventoryTableBody');
-  
-  searchInput?.addEventListener('input', function() {
-    const searchTerm = this.value.toLowerCase();
-    const rows = inventoryTableBody.querySelectorAll('tr');
-    
-    rows.forEach(row => {
-      if (row.cells.length < 2) {
-        row.style.display = '';
-        return;
-      }
-      
-      const text = row.textContent.toLowerCase();
-      const searchMatch = searchTerm === '' || text.includes(searchTerm);
-      
-      row.style.display = searchMatch ? '' : 'none';
-    });
-  });
-  
   // Export PDF - Open date range modal
   document.getElementById('exportPdfBtn')?.addEventListener('click', function() {
-    const modal = new bootstrap.Modal(document.getElementById('exportDateRangeModal'));
-    modal.show();
+    const exportModal = document.getElementById('exportDateRangeModal');
+    if (exportModal) {
+      const modal = new bootstrap.Modal(exportModal);
+      modal.show();
+    }
   });
 
   // Confirm export with selected dates
   document.getElementById('confirmExport')?.addEventListener('click', function() {
-    const startDate = document.getElementById('exportFromDate').value;
-    const endDate = document.getElementById('exportToDate').value;
+    const startDate = document.getElementById('exportFromDate')?.value;
+    const endDate = document.getElementById('exportToDate')?.value;
 
     // Get current filters
     const currentUrl = new URL(window.location.href);
@@ -1089,7 +1325,11 @@ document.addEventListener('DOMContentLoaded', function() {
     window.open(exportUrl, '_blank');
 
     // Close modal
-    bootstrap.Modal.getInstance(document.getElementById('exportDateRangeModal')).hide();
+    const exportModal = document.getElementById('exportDateRangeModal');
+    if (exportModal) {
+      const modal = bootstrap.Modal.getInstance(exportModal);
+      if (modal) modal.hide();
+    }
   });
   
   // Auto-hide alerts after 5 seconds

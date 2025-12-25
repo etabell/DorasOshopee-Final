@@ -17,7 +17,11 @@
       --light-bg: #f5f7fb;
       --card-shadow: 0 2px 4px rgba(0,0,0,0.04);
     }
-    body { font-family: 'Poppins', sans-serif; background: var(--light-bg); padding-top: 0; }
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        background: var(--light-bg);
+        padding-top: 0;
+    }
 
     /* Required field asterisk */
     .form-label.required::after {
@@ -26,40 +30,122 @@
     }
 
     /* Sidebar */
-    .sidebar {
-      min-width: 220px; max-width: 220px; background: #fff;
-      border-right: 1px solid #eef2f7; height: 100vh; position: fixed;
-      top: 0; left: 0; padding: 22px; display: flex; flex-direction: column;
-      overflow: hidden; transition: all 0.3s ease; z-index: 1000;
+    .sidebar { 
+        min-width: 220px; 
+        max-width: 220px; 
+        background: #fff; 
+        border-right: 1px solid #eef2f7; 
+        height: 100vh; 
+        position: fixed; 
+        top: 0; 
+        left: 0; 
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
     }
+
     .sidebar.mobile-open { transform: translateX(0); }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
-    .brand img { width: 100px; height: 100px; object-fit: contain; }
-    .sidebar .nav-link {
-      color: #5b5f72; padding: 12px 8px; border-radius: 10px;
-      font-size: 0.95rem; display: flex; align-items: center;
-      transition: all 0.2s ease;
+    .brand { 
+        display: flex; 
+        align-items: center; 
+        gap: 10px; 
+        margin-bottom: 18px; 
     }
-    .sidebar .nav-link.active { background: #efeaff; color: var(--primary-color); font-weight: 600; }
-    .sidebar .nav-link:hover { background: #f8f9fa; transform: translateX(2px); }
-    .sidebar .nav-link i { width: 20px; margin-right: 10px; text-align: center; }
-    .sidebar-nav { flex: 1; overflow-y: auto; margin-top: 18px; }
-    .nav.flex-column.ms-3 { border-left: 2px solid #eef2f7; margin-left: 12px !important; padding-left: 8px; }
-    .nav.flex-column.ms-3 .nav-link { padding: 10px 12px; font-size: 0.9rem; border-radius: 6px; }
+    .brand img { 
+        width: 100px; 
+        height: 100px;
+        object-fit: contain;
+    }
+    .sidebar .nav-link {
+        color: #5b5f72; 
+        padding: 12px 8px; 
+        border-radius: 10px;
+        font-size: 0.95rem; 
+        display: flex; 
+        align-items: center;
+        transition: all 0.2s ease;
+    }
+    .sidebar .nav-link.active { 
+        background: #efeaff; 
+        color: var(--primary-color); 
+        font-weight: 600; 
+    }
+    .sidebar .nav-link:hover { 
+        background: #f8f9fa; 
+        transform: translateX(2px); 
+    }
+    .sidebar .nav-link i { 
+        width: 20px; 
+        margin-right: 10px; 
+        text-align: center; 
+    }
+    .sidebar-nav { 
+        flex: 1; 
+        overflow-y: auto; 
+        margin-top: 18px; 
+    }
+    .nav.flex-column.ms-3 { 
+        border-left: 2px solid #eef2f7; 
+        margin-left: 12px !important; 
+        padding-left: 8px; 
+    }
+    .nav.flex-column.ms-3 .nav-link { 
+        padding: 10px 12px; 
+        font-size: 0.9rem; 
+        border-radius: 6px; 
+    }
 
     /* Mobile */
-    .sidebar-toggle { display: none; position: fixed; top: 15px; left: 15px; z-index: 1001;
-      background: var(--primary-color); color: white; border: none; border-radius: 8px;
-      width: 40px; height: 40px; font-size: 1.2rem; }
-    .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.5); z-index: 999; }
+    .sidebar-toggle { 
+        display: none; 
+        position: fixed; 
+        top: 15px; 
+        left: 15px; 
+        z-index: 1001;
+        background: var(--primary-color); 
+        color: white; 
+        border: none; 
+        border-radius: 8px;
+        width: 40px; 
+        height: 40px; 
+        font-size: 1.2rem; 
+    }
+    .sidebar-overlay { 
+        display: none; 
+        position: fixed; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%;
+        background: rgba(0,0,0,0.5); 
+        z-index: 999; 
+    }
     .sidebar-overlay.active { display: block; }
 
     /* Content */
-    .content-wrap { margin-left: 240px; padding: 28px; transition: all 0.3s ease; }
-    .topbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
-    .page-title-section h4 { margin-bottom: 4px; }
-           
+    .content-wrap { 
+        margin-left: 240px; 
+        padding: 28px; 
+        transition: all 0.3s ease; 
+    }
+    .topbar { 
+        background: transparent; 
+        display: flex; 
+        gap: 16px; 
+        align-items: flex-start; 
+        justify-content: space-between; 
+        margin-bottom: 22px; 
+        flex-wrap: wrap;
+    }
+
+    .page-title-section {
+        flex: 1;
+        min-width: 250px;
+    }
+
     /* ========== USER SECTION STYLES ========== */
     .user-section {
         display: flex;
@@ -173,6 +259,7 @@
         align-items: flex-end;
         gap: 8px;
         width: 100%;
+        margin-top: 20px;
     }
 
     /* Search and filter in one line */
@@ -209,6 +296,8 @@
         cursor: pointer;
         white-space: nowrap;
         transition: all 0.2s ease;
+        height: 38px;
+        box-sizing: border-box;
     }
 
     .filter-toggle:hover {
@@ -361,57 +450,116 @@
     }
 
     /* Table */
-    .table-card { border-radius: 12px; border: none; box-shadow: var(--card-shadow); overflow: hidden; }
-    .table th { font-weight: 600; color: #5b5f72; font-size: 0.85rem; text-transform: uppercase;
-      letter-spacing: 0.5px; padding: 12px 16px; white-space: nowrap; }
-    .table td { padding: 16px; vertical-align: middle; border-color: #f1f3f4; }
-    .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
-    .status-active {  color: var(--success-color); }
-    .status-inactive { color: var(--danger-color); }
+    .table-card { 
+        border-radius: 12px; 
+        border: none; 
+        box-shadow: var(--card-shadow); 
+        overflow: hidden; 
+    }
+    .table th { 
+        border-top: none;
+        font-weight: 600; 
+        color: #5b5f72; 
+        font-size: 0.85rem; 
+        text-transform: uppercase;
+        letter-spacing: 0.5px; 
+        padding: 12px 16px; 
+        white-space: nowrap; 
+    }
+    .table td { 
+        padding: 16px; 
+        vertical-align: middle; 
+        border-color: #f1f3f4; 
+    }
+    
+    /* Updated status styles to match accounts.blade.php */
+    .status-badge { 
+        padding: 6px 12px; 
+        border-radius: 20px; 
+        font-size: 0.75rem; 
+        font-weight: 500; 
+        white-space: nowrap;
+    }
+    
+    .status-active { 
+        color: var(--success-color);
+    }
+    
+    .status-inactive { 
+        color: var(--danger-color);
+    }
+
+    /* Action buttons styling to match accounts.blade.php */
+    .action-buttons {
+        display: flex;
+        gap: 4px;
+        flex-wrap: nowrap;
+    }
+
+    .action-buttons .btn {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+    }
 
     /* Tabs */
-    .nav-tabs .nav-link { color: #5b5f72; border: none; padding: 12px 20px; font-weight: 500; }
-    .nav-tabs .nav-link.active { color: var(--primary-color); background-color: #efeaff; border-bottom: 2px solid var(--primary-color); }
-
-    /* Responsive */
-    @media (max-width: 991.98px) {
-      .sidebar { transform: translateX(-100%); width: 280px; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
-      .sidebar.mobile-open { transform: translateX(0); }
-      .sidebar-toggle, .sidebar-overlay { display: block; }
-      .content-wrap { margin-left: 0; padding: 70px 16px 16px; }
-      .topbar { flex-direction: column; align-items: stretch; }
-      .user-section, .filter-container { align-items: stretch; min-width: 100%; }
-      .search-input { min-width: 100%; }
-      
-      .search-filter-row {
-          flex-wrap: wrap;
-      }
-      
-      .search-input {
-          max-width: 100%;
-          min-width: 100%;
-      }
-      
-      .filter-toggle {
-          width: 100%;
-          justify-content: center;
-      }
-      
-      .filter-menu {
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          width: 90%;
-          max-width: 400px;
-          max-height: 80vh;
-          overflow-y: auto;
-      }
+    .nav-tabs .nav-link { 
+        color: #5b5f72; 
+        border: none; 
+        padding: 12px 20px; 
+        font-weight: 500; 
     }
-    @media (max-width: 575.98px) {
-      .content-wrap { padding: 70px 8px 8px; }
-      .table th, .table td { padding: 10px 6px; font-size: 0.85rem; }
-      .action-buttons { flex-direction: column; }
+    .nav-tabs .nav-link.active { 
+        color: var(--primary-color); 
+        background-color: #efeaff; 
+        border-bottom: 2px solid var(--primary-color); 
+    }
+
+    /* Button styling to match accounts.blade.php */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary {
+        color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-color) !important;
+        color: white !important;
+    }
+
+    .btn-outline-warning {
+        color: var(--warning-color) !important;
+        border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover {
+        background-color: var(--warning-color) !important;
+        border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:hover i,
+    .btn-outline-warning:hover .fa-pencil {
+        color: white !important;
+    }
+
+    /* Modal styling to match accounts.blade.php */
+    .modal-header {
+        border-bottom: 1px solid #eef2f7;
+        padding: 20px 24px;
+    }
+    
+    .modal-footer {
+        border-top: 1px solid #eef2f7;
+        padding: 16px 24px;
+    }
+    
+    .modal-title {
+        font-weight: 600;
+        color: var(--primary-color);
     }
 
     /* Supplier info in select */
@@ -442,50 +590,152 @@
     
     /* Alert Styles */
     .alert {
-      border: none;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 16px;
     }
 
     .alert-success {
-      background: #d4edda;
-      color: #155724;
-      border-left: 4px solid #28a745;
+        background: #d4edda;
+        color: #155724;
+        border-left: 4px solid #28a745;
     }
 
     .alert-danger {
-      background: #f8d7da;
-      color: #721c24;
-      border-left: 4px solid #dc3545;
+        background: #f8d7da;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
     }
 
     .alert-warning {
-      background: #fff3cd;
-      color: #856404;
-      border-left: 4px solid #ffc107;
+        background: #fff3cd;
+        color: #856404;
+        border-left: 4px solid #ffc107;
     }
     
     .alert-info {
-      background: #d1ecf1;
-      color: #0c5460;
-      border-left: 4px solid #17a2b8;
+        background: #d1ecf1;
+        color: #0c5460;
+        border-left: 4px solid #17a2b8;
     }
-.table td {
-    padding: 12px 16px;
-    vertical-align: top;
-    border-color: #f1f3f4;
-}
+    
+    .table td {
+        padding: 12px 16px;
+        vertical-align: top;
+        border-color: #f1f3f4;
+    }
 
-.product-description {
-    display: -webkit-box;
-    -webkit-line-clamp: 2; 
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-height: 2.8em; 
-    line-height: 1.4em;
-}
+    .product-description {
+        display: -webkit-box;
+        -webkit-line-clamp: 2; 
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-height: 2.8em; 
+        line-height: 1.4em;
+    }
+
+    /* Pagination Styles */
+    .pagination .page-link {
+        color: var(--primary-color);
+        border: 1px solid #dee2e6;
+        padding: 8px 12px;
+        font-size: 0.875rem;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+
+    .pagination .page-link:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        background-color: #fff;
+    }
+
+    .page-info {
+        font-size: 0.875rem;
+        color: var(--secondary-color);
+    }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+        .sidebar { 
+            transform: translateX(-100%); 
+            width: 280px; 
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
+        }
+        .sidebar.mobile-open { transform: translateX(0); }
+        .sidebar-toggle, .sidebar-overlay { display: block; }
+        .content-wrap { 
+            margin-left: 0; 
+            padding: 70px 16px 16px; 
+        }
+        .topbar { 
+            flex-direction: column; 
+            align-items: stretch; 
+        }
+        .user-section, .filter-container { 
+            align-items: stretch; 
+            min-width: 100%; 
+        }
+        .search-input { min-width: 100%; }
+        
+        .search-filter-row {
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            max-width: 100%;
+            min-width: 100%;
+        }
+        
+        .filter-toggle {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .filter-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .action-buttons .btn {
+            padding: 4px 6px;
+            font-size: 0.75rem;
+        }
+    }
+    
+    @media (max-width: 575.98px) {
+        .content-wrap { 
+            padding: 70px 8px 8px; 
+        }
+        .table th, .table td { 
+            padding: 10px 6px; 
+            font-size: 0.85rem; 
+        }
+        .action-buttons { 
+            flex-direction: column; 
+        }
+    }
   </style>
 </head>
 <body>
@@ -620,7 +870,6 @@
                         <div class="user-role">
                             @if($employeeId)
                                  Admin
-                            
                             @endif
                         </div>
                     </div>
@@ -641,59 +890,61 @@
         <!-- Search and Filter Section -->
         <div class="filter-container">
           <div class="search-filter-section">
-            <div class="input-group search-input">
-              <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-              <input class="form-control" placeholder="Search..." id="searchInput" />
-            </div>
-            
-            <div class="filter-dropdown">
-              <button class="filter-toggle" id="filterToggle">
-                <i class="fas fa-filter"></i>
-                <span>Filter</span>
-                <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
-              </button>
+            <div class="search-filter-row">
+              <div class="input-group search-input">
+                <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+                <input class="form-control" placeholder="Search..." id="searchInput" />
+              </div>
               
-              <div class="filter-menu" id="filterMenu" style="display: none;">
-                <!-- Category Filter -->
-                <div class="filter-section">
-                  <div class="filter-section-title">Filter by Category</div>
-                  <div class="filter-options">
-                    <div class="filter-option">
-                      <input type="checkbox" id="cat-all" checked>
-                      <label for="cat-all">All Categories</label>
-                    </div>
-                    @foreach($categories as $cat)
-                    <div class="filter-option">
-                      <input type="checkbox" id="cat-{{ $cat->CategoryID }}">
-                      <label for="cat-{{ $cat->CategoryID }}">{{ $cat->CategoryName }}</label>
-                    </div>
-                    @endforeach
-                  </div>
-                </div>
+              <div class="filter-dropdown">
+                <button class="filter-toggle" id="filterToggle">
+                  <i class="fas fa-filter"></i>
+                  <span>Filter</span>
+                  <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                </button>
                 
-                <!-- Status Filter -->
-                <div class="filter-section">
-                  <div class="filter-section-title">Filter by Status</div>
-                  <div class="filter-options">
-                    <div class="filter-option">
-                      <input type="checkbox" id="status-all" checked>
-                      <label for="status-all">All Status</label>
-                    </div>
-                    <div class="filter-option">
-                      <input type="checkbox" id="status-active">
-                      <label for="status-active">Available</label>
-                    </div>
-                    <div class="filter-option">
-                      <input type="checkbox" id="status-inactive">
-                      <label for="status-inactive">Phase Out</label>
+                <div class="filter-menu" id="filterMenu" style="display: none;">
+                  <!-- Category Filter -->
+                  <div class="filter-section">
+                    <div class="filter-section-title">Filter by Category</div>
+                    <div class="filter-options">
+                      <div class="filter-option">
+                        <input type="checkbox" id="cat-all" checked>
+                        <label for="cat-all">All Categories</label>
+                      </div>
+                      @foreach($categories as $cat)
+                      <div class="filter-option">
+                        <input type="checkbox" id="cat-{{ $cat->CategoryID }}">
+                        <label for="cat-{{ $cat->CategoryID }}">{{ $cat->CategoryName }}</label>
+                      </div>
+                      @endforeach
                     </div>
                   </div>
-                </div>
-                
-                <!-- Action Buttons -->
-                <div class="filter-actions">
-                  <button class="btn-apply" id="applyFilters">Apply Filters</button>
-                  <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                  
+                  <!-- Status Filter -->
+                  <div class="filter-section">
+                    <div class="filter-section-title">Filter by Status</div>
+                    <div class="filter-options">
+                      <div class="filter-option">
+                        <input type="checkbox" id="status-all" checked>
+                        <label for="status-all">All Status</label>
+                      </div>
+                      <div class="filter-option">
+                        <input type="checkbox" id="status-active">
+                        <label for="status-active">Available</label>
+                      </div>
+                      <div class="filter-option">
+                        <input type="checkbox" id="status-inactive">
+                        <label for="status-inactive">Phase Out</label>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Action Buttons -->
+                  <div class="filter-actions">
+                    <button class="btn-apply" id="applyFilters">Apply Filters</button>
+                    <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -771,7 +1022,9 @@
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
             <h5 class="card-title mb-0">Product Categories</h5>
-            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal"><i class="fas fa-plus me-2"></i>Add New Category</button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                <i class="fas fa-plus me-2"></i>New Category
+            </button>
           </div>
           <div class="table-responsive">
             <table class="table table-hover">
@@ -783,10 +1036,22 @@
                   <td><div style="font-weight:600">{{ $category->CategoryName }}</div></td>
                   <td><span class="badge bg-primary">{{ $category->products_count ?? 0 }}</span></td>
                   <td>
-                    <button class="btn btn-sm btn-outline-primary edit-category" data-bs-toggle="modal" data-bs-target="#editCategoryModal"
-                      data-id="{{ $category->CategoryID }}" data-name="{{ $category->CategoryName }}"><i class="fas fa-pencil"></i></button>
-                    <button class="btn btn-sm btn-outline-danger delete-category" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
-                      data-id="{{ $category->CategoryID }}" data-name="{{ $category->CategoryName }}"><i class="fas fa-trash"></i></button>
+                    <div class="action-buttons">
+                        <button class="btn btn-sm btn-outline-warning edit-category" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#editCategoryModal"
+                                data-id="{{ $category->CategoryID }}" 
+                                data-name="{{ $category->CategoryName }}">
+                            <i class="fas fa-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger delete-category" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#deleteCategoryModal"
+                                data-id="{{ $category->CategoryID }}" 
+                                data-name="{{ $category->CategoryName }}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
                   </td>
                 </tr>
                 @endforeach
@@ -798,129 +1063,137 @@
     </div>
 
     {{-- Products Tab --}}
-<div class="tab-pane fade" id="products" role="tabpanel">
-  {{-- Products Table --}}
-  <div class="card table-card">
-    <div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h5 class="card-title mb-0">Product List</h5>
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
-          <i class="fas fa-plus me-2"></i>Add New Product
-        </button>
-      </div>
+    <div class="tab-pane fade" id="products" role="tabpanel">
+      {{-- Products Table --}}
+      <div class="card table-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="card-title mb-0">Product List</h5>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+              <i class="fas fa-plus me-2"></i>New Product
+            </button>
+          </div>
 
-      <div class="table-responsive">
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th>Product ID</th>
-              <th>Product Name</th>
-              <th>SKU Number</th>
-              <th>Category</th>
-              <th>Supplier</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-<tbody id="productsTableBody">
-    @foreach($products as $product)
-    {{-- Check if this is an actual product and not a summary/total object --}}
-    @if(!is_string($product) && !is_array($product))
-    <tr>
-        <td><strong>{{ $product->ProductID ?? $product->product_id ?? 'N/A' }}</strong></td>
-        <td>
-        <div>
-        <div style="font-weight:600">{{ $product->ProductName ?? $product->product_name ?? 'N/A' }}</div>
-        @if(isset($product->ProductDescription) || isset($product->product_description))
-            @php
-                $description = $product->ProductDescription ?? $product->product_description ?? '';
-                $shortDescription = strlen($description) > 100 ? substr($description, 0, 100) . '...' : $description;
-            @endphp
-            <div class="product-description text-muted small mt-1">
-                {{ $shortDescription }}
-            </div>
-        @endif
-    </div>
-</td>
-        <td><strong>{{ $product->SKUNumber ?? $product->sku_number ?? 'N/A' }}</strong></td>
-        <td>
-            <span class="badge bg-light text-dark">{{ $product->category->CategoryName ?? $product->category_name ?? 'Uncategorized' }}</span>
-        </td>
-        <td>
-            @php
-                $supplierId = $product->SupplierID ?? $product->supplier_id ?? null;
-                $supplierName = $product->supplier->SupplierName ?? $product->supplier_name ?? 'N/A';
-            @endphp
-            @if($supplierId)
-                <div><strong>{{ $supplierId }}</strong></div>
-                <small class="text-muted">{{ $supplierName }}</small>
-            @else
-                <small class="text-muted">{{ $supplierName }}</small>
-            @endif
-        </td>
-        <td>
-            @php
-                $status = $product->ProductStatus ?? $product->product_status ?? 'Available';
-            @endphp
-            @if(strtolower($status) === 'inactive')
-            <span class="status-badge status-inactive">Phase Out</span>
-            @else
-            <span class="status-badge status-active">Available</span>
-            @endif
-        </td>
-        <td>
-            <div class="btn-group">
-                @php
-                    $productId = $product->ProductID ?? $product->product_id ?? null;
-                    $productName = $product->ProductName ?? $product->product_name ?? '';
-                    $productDescription = $product->ProductDescription ?? $product->product_description ?? '';
-                    $categoryId = $product->CategoryID ?? $product->category_id ?? '';
-                    $supplierId = $product->SupplierID ?? $product->supplier_id ?? '';
-                    $skuNumber = $product->SKUNumber ?? $product->sku_number ?? '';
-                    $productStatus = $product->ProductStatus ?? $product->product_status ?? 'Available';
-                @endphp
-                
-                @if($productId)
-                <button class="btn btn-sm btn-outline-primary edit-product" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#editProductModal"
-                        data-product-id="{{ $productId }}"
-                        data-product-name="{{ $productName }}"
-                        data-product-description="{{ $productDescription }}"
-                        data-category-id="{{ $categoryId }}"
-                        data-supplier-id="{{ $supplierId }}"
-                        data-sku-number="{{ $skuNumber }}"
-                        data-product-status="{{ $productStatus }}">
-                    <i class="fas fa-pencil"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-danger delete-product" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#deleteProductModal"
-                        data-product-id="{{ $productId }}"
-                        data-product-name="{{ $productName }}">
-                    <i class="fas fa-trash"></i>
-                </button>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Product ID</th>
+                  <th>Product Name</th>
+                  <th>SKU Number</th>
+                  <th>Category</th>
+                  <th>Supplier</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                @foreach($products as $product)
+                {{-- Check if this is an actual product and not a summary/total object --}}
+                @if(!is_string($product) && !is_array($product))
+                <tr>
+                    <td><strong>{{ $product->ProductID ?? $product->product_id ?? 'N/A' }}</strong></td>
+                    <td>
+                    <div>
+                    <div style="font-weight:600">{{ $product->ProductName ?? $product->product_name ?? 'N/A' }}</div>
+                    @if(isset($product->ProductDescription) || isset($product->product_description))
+                        @php
+                            $description = $product->ProductDescription ?? $product->product_description ?? '';
+                            $shortDescription = strlen($description) > 100 ? substr($description, 0, 100) . '...' : $description;
+                        @endphp
+                        <div class="product-description text-muted small mt-1">
+                            {{ $shortDescription }}
+                        </div>
+                    @endif
+                </div>
+                </td>
+                    <td><strong>{{ $product->SKUNumber ?? $product->sku_number ?? 'N/A' }}</strong></td>
+                    <td>
+                        <span class="badge bg-light text-dark">{{ $product->category->CategoryName ?? $product->category_name ?? 'Uncategorized' }}</span>
+                    </td>
+                    <td>
+                        @php
+                            $supplierId = $product->SupplierID ?? $product->supplier_id ?? null;
+                            $supplierName = $product->supplier->SupplierName ?? $product->supplier_name ?? 'N/A';
+                        @endphp
+                        @if($supplierId)
+                            <div><strong>{{ $supplierId }}</strong></div>
+                            <small class="text-muted">{{ $supplierName }}</small>
+                        @else
+                            <small class="text-muted">{{ $supplierName }}</small>
+                        @endif
+                    </td>
+                    <td>
+                        @php
+                            $status = $product->ProductStatus ?? $product->product_status ?? 'Available';
+                        @endphp
+                        @if(strtolower($status) === 'phase out')
+                        <span class="status-badge status-inactive">Phase Out</span>
+                        @else
+                        <span class="status-badge status-active">Available</span>
+                        @endif
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            @php
+                                $productId = $product->ProductID ?? $product->product_id ?? null;
+                                $productName = $product->ProductName ?? $product->product_name ?? '';
+                                $productDescription = $product->ProductDescription ?? $product->product_description ?? '';
+                                $categoryId = $product->CategoryID ?? $product->category_id ?? '';
+                                $supplierId = $product->SupplierID ?? $product->supplier_id ?? '';
+                                $skuNumber = $product->SKUNumber ?? $product->sku_number ?? '';
+                                $productStatus = $product->ProductStatus ?? $product->product_status ?? 'Available';
+                            @endphp
+                            
+                            @if($productId)
+                            <button class="btn btn-sm btn-outline-warning edit-product" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#editProductModal"
+                                    data-product-id="{{ $productId }}"
+                                    data-product-name="{{ $productName }}"
+                                    data-product-description="{{ $productDescription }}"
+                                    data-category-id="{{ $categoryId }}"
+                                    data-supplier-id="{{ $supplierId }}"
+                                    data-sku-number="{{ $skuNumber }}"
+                                    data-product-status="{{ $productStatus }}">
+                                <i class="fas fa-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger delete-product" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#deleteProductModal"
+                                    data-product-id="{{ $productId }}"
+                                    data-product-name="{{ $productName }}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
                 @endif
-            </div>
-        </td>
-    </tr>
-    @endif
-    @endforeach
-</tbody>
-        </table>
-      </div>
+                @endforeach
+              </tbody>
+            </table>
+          </div>
 
-      {{-- Simple product count --}}
-      <div class="d-flex justify-content-between align-items-center mt-4">
-        <div class="text-muted">
-          Total: {{ $products->count() ?? count($products) }} product(s)
+          {{-- Pagination --}}
+          <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+            <div class="text-muted page-info">
+              Showing {{ $products->firstItem() ? $products->firstItem() : 0 }} to {{ $products->lastItem() ? $products->lastItem() : 0 }} of {{ $products->total() }} records
+              @if($products->lastPage() > 1)
+                (Page {{ $products->currentPage() }} of {{ $products->lastPage() }})
+              @endif
+            </div>
+            
+            @if($products->hasPages())
+              <nav aria-label="Page navigation">
+                {{ $products->withQueryString()->links('pagination::simple-bootstrap-5') }}
+              </nav>
+            @endif
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-  </div>
-
 </main>
 
 {{-- Add Product Modal --}}
@@ -1002,7 +1275,7 @@
             </div>
           </div>
 
-          <!-- Row 4: Status and Product ID Info -->
+          <!-- Row 4: Status -->
           <div class="row">
             <div class="col-md-6">
               <div class="mb-3">
@@ -1013,8 +1286,6 @@
                 </select>
               </div>
             </div>
-            
-           
           </div>
 
           <div class="modal-footer">
@@ -1132,19 +1403,17 @@
   </div>
 </div>
 
+{{-- Add Category Modal --}}
 <div class="modal fade" id="addCategoryModal" tabindex="-1">
   <div class="modal-dialog">
     <form action="{{ route('admin.categories.store') }}" method="POST">
       @csrf
       <div class="modal-content">
-        
         <div class="modal-header">
           <h5 class="modal-title">Add New Category</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
-          
-          
           <div class="mb-3">
             <label class="form-label required">Category Name</label>
             <input type="text" name="CategoryName" class="form-control" required 
@@ -1154,7 +1423,7 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-primary">
-            <i></i>Create Category
+            Create Category
           </button>
         </div>
       </div>
@@ -1174,10 +1443,11 @@
         @csrf
         @method('PUT')
         <div class="modal-body">
-        <div class="mb-3">
-    <label for="edit_CategoryID" class="form-label">Category ID</label>
-    <input type="text" class="form-control readonly-field" value="{{ $category->CategoryID }}" readonly>
-</div>
+          <div class="mb-3">
+            <label for="edit_CategoryID" class="form-label">Category ID</label>
+            <input type="text" class="form-control readonly-field" id="edit_CategoryID_display" readonly>
+            <input type="hidden" id="edit_CategoryID" name="CategoryID">
+          </div>
           <div class="mb-3">
             <label for="edit_CategoryName" class="form-label required">Category Name</label>
             <input type="text" class="form-control" id="edit_CategoryName" name="CategoryName" required>
@@ -1576,6 +1846,7 @@ document.addEventListener('DOMContentLoaded', function() {
             form.action = `/admin/categories/${this.dataset.id}`;
             
             document.getElementById('edit_CategoryID').value = this.dataset.id;
+            document.getElementById('edit_CategoryID_display').value = this.dataset.id;
             document.getElementById('edit_CategoryName').value = this.dataset.name;
         });
     });

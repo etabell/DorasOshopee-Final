@@ -17,516 +17,331 @@
       --light-bg: #f5f7fb;
       --card-shadow: 0 2px 4px rgba(0,0,0,0.04);
     }
-    body { font-family: 'Poppins', sans-serif; background: var(--light-bg); padding-top: 0; }
-
-    /* Sidebar */
-    .sidebar {
-      min-width: 220px; max-width: 220px; background: #fff;
-      border-right: 1px solid #eef2f7; height: 100vh; position: fixed;
-      top: 0; left: 0; padding: 22px; display: flex; flex-direction: column;
-      overflow: hidden; transition: all 0.3s ease; z-index: 1000;
+    
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      background: var(--light-bg); 
+      padding-top: 0; 
     }
-    .sidebar.mobile-open { transform: translateX(0); }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-shrink: 0; }
-    .brand img { width: 100px; height: auto; object-fit: contain; }
+
+    /* Sidebar - identical to Transaction */
+    .sidebar {
+      min-width: 220px; 
+      max-width: 220px; 
+      background: #fff;
+      border-right: 1px solid #eef2f7; 
+      height: 100vh; 
+      position: fixed;
+      top: 0; 
+      left: 0; 
+      padding: 22px; 
+      display: flex; 
+      flex-direction: column;
+      overflow: hidden; 
+      transition: all 0.3s ease; 
+      z-index: 1000;
+    }
+    
+    .sidebar.mobile-open { 
+      transform: translateX(0); 
+    }
+    
+    .brand { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      margin-bottom: 18px; 
+      flex-shrink: 0; 
+    }
+    
+    .brand img { 
+      width: 100px; 
+      height: 100px; 
+      object-fit: contain; 
+    }
+    
     .sidebar .nav-link {
-      color: #5b5f72; padding: 10px 8px; border-radius: 10px;
-      font-size: 0.95rem; display: flex; align-items: center;
+      color: #5b5f72; 
+      padding: 12px 8px; 
+      border-radius: 10px;
+      font-size: 0.95rem; 
+      display: flex; 
+      align-items: center;
       transition: all 0.2s ease;
     }
-    .sidebar .nav-link.active { background: #efeaff; color: var(--primary-color); font-weight: 600; }
-    .sidebar .nav-link:hover { background: #f8f9fa; }
-    .sidebar .nav-link i { width: 20px; margin-right: 10px; text-align: center; }
-    .sidebar-nav { flex: 1; overflow-y: auto; overflow-x: hidden; margin-top: 18px; }
-    .nav.flex-column.ms-3 { border-left: 2px solid #eef2f7; margin-left: 12px !important; padding-left: 8px; }
-    .nav.flex-column.ms-3 .nav-link { padding: 10px 12px; font-size: 0.9rem; border-radius: 6px; }
+    
+    .sidebar .nav-link.active { 
+      background: #efeaff; 
+      color: var(--primary-color); 
+      font-weight: 600; 
+    }
+    
+    .sidebar .nav-link:hover { 
+      background: #f8f9fa; 
+      transform: translateX(2px);
+    }
+    
+    .sidebar .nav-link i { 
+      width: 20px; 
+      margin-right: 10px; 
+      text-align: center; 
+    }
+    
+    .sidebar-nav { 
+      flex: 1; 
+      overflow-y: auto; 
+      margin-top: 18px; 
+    }
+    
+    .nav.flex-column.ms-3 { 
+      border-left: 2px solid #eef2f7; 
+      margin-left: 12px !important; 
+      padding-left: 8px; 
+    }
+    
+    .nav.flex-column.ms-3 .nav-link { 
+      padding: 10px 12px; 
+      font-size: 0.9rem; 
+      border-radius: 6px; 
+    }
 
     /* Mobile sidebar toggle */
-    .sidebar-toggle { display: none; position: fixed; top: 15px; left: 15px; z-index: 1001;
-      background: var(--primary-color); color: white; border: none; border-radius: 8px;
-      width: 40px; height: 40px; font-size: 1.2rem; }
-    .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.5); z-index: 999; }
-    .sidebar-overlay.active { display: block; }
-
-    /* Main content */
-    .content-wrap { margin-left: 240px; padding: 28px; transition: all 0.3s ease; }
-    .topbar { 
-      display: flex; 
-      justify-content: space-between; 
-      flex-wrap: wrap; 
-      gap: 16px; 
-      margin-bottom: 22px; 
-      align-items: flex-start;
+    .sidebar-toggle { 
+      display: none; 
+      position: fixed; 
+      top: 15px; 
+      left: 15px; 
+      z-index: 1001;
+      background: var(--primary-color); 
+      color: white; 
+      border: none; 
+      border-radius: 8px;
+      width: 40px; 
+      height: 40px; 
+      font-size: 1.2rem; 
     }
-    .page-title-section h4 { margin-bottom: 4px; }
-           
-    /* User section */
+    
+    .sidebar-overlay { 
+      display: none; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      background: rgba(0,0,0,0.5); 
+      z-index: 999; 
+    }
+    
+    .sidebar-overlay.active { 
+      display: block; 
+    }
+
+    /* Main content - identical sizing to Transaction */
+    .content-wrap { 
+      margin-left: 240px; 
+      padding: 28px; 
+      transition: all 0.3s ease; 
+    }
+    
+    .topbar { 
+      background: transparent; 
+      display: flex; 
+      gap: 16px; 
+      align-items: flex-start; 
+      justify-content: space-between; 
+      margin-bottom: 22px; 
+      flex-wrap: wrap;
+    }
+    
+    .page-title-section {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .page-title-section h4 { 
+      margin-bottom: 4px; 
+    }
+    
+    /* User section - identical to Transaction */
     .user-section {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 16px;
-        min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+      min-width: 300px;
     }
     
     .user-info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     
     .user-details {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
     
     .user-name {
-        font-weight: 600;
-        font-size: 1rem;
-        line-height: 1.2;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
     }
     
     .user-role {
-        color: var(--secondary-color);
-        font-size: 0.875rem;
-        line-height: 1.2;
+      color: var(--secondary-color);
+      font-size: 0.875rem;
+      line-height: 1.2;
     }
     
     .user-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        object-fit: cover;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
     }
     
     .user-dropdown {
-        position: relative;
+      position: relative;
     }
     
     .user-dropdown-toggle {
-        background: none;
-        border: none;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        cursor: pointer;
-        padding: 8px;
-        border-radius: 8px;
-        transition: background 0.2s;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
     }
     
     .user-dropdown-toggle:hover {
-        background: #f8f9fa;
+      background: #f8f9fa;
     }
     
     .user-dropdown-menu {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background: white;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 8px 0;
-        min-width: 150px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        z-index: 1000;
-        margin-top: 8px;
-        display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 8px 0;
+      min-width: 150px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 1000;
+      margin-top: 8px;
+      display: none;
     }
     
     .user-dropdown-item {
-        padding: 8px 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: #5b5f72;
-        text-decoration: none;
-        transition: background 0.2s;
-        border: none;
-        background: none;
-        width: 100%;
-        text-align: left;
-        cursor: pointer;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #5b5f72;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
     }
     
     .user-dropdown-item:hover {
-        background: #f8f9fa;
-        color: var(--primary-color);
+      background: #f8f9fa;
+      color: var(--primary-color);
     }
 
-    /* Search & filter section */
+    /* Search & filter section - identical to Transaction */
     .search-filter-section {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
     }
 
     .filter-container {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      width: 100%;
     }
 
     .search-filter-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-        flex-wrap: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      flex-wrap: nowrap;
     }
 
     .search-input {
-        flex: 1;
-        min-width: 250px;
-        max-width: 500px;
+      flex: 1;
+      min-width: 250px;
+      max-width: 500px;
     }
 
     .filter-dropdown {
-        position: relative;
-        flex-shrink: 0;
+      position: relative;
+      flex-shrink: 0;
     }
 
+    /* Filter toggle button - identical to Transaction */
     .filter-toggle {
-        background: #fff;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 10px 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: all 0.2s ease;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
     }
 
     .filter-toggle:hover {
-        background: #f8f9fa;
-        border-color: #adb5bd;
+      background: #f8f9fa;
+      border-color: #adb5bd;
     }
 
     .filter-toggle.active {
-        background: var(--primary-color);
-        color: white;
-        border-color: var(--primary-color);
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
     }
 
+    /* Filter menu - identical to Transaction */
     .filter-menu {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background: white;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 20px;
-        min-width: 300px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        margin-top: 8px;
-        display: none;
-        z-index: 1000;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+      min-width: 300px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      margin-top: 8px;
+      display: none;
+      z-index: 1000;
     }
 
     .filter-menu.show {
-        display: block;
+      display: block;
     }
 
-    .filter-section {
-        margin-bottom: 16px;
-    }
-    
-    .filter-section:last-child {
-        margin-bottom: 0;
-    }
-    
-    .filter-section-title {
-        font-weight: 600;
-        font-size: 0.875rem;
-        margin-bottom: 8px;
-        color: var(--primary-color);
-    }
-    
-    .filter-options {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-    }
-    
-    .filter-option {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 0;
-        cursor: pointer;
-    }
-    
-    .filter-option input[type="checkbox"],
-    .filter-option input[type="radio"] {
-        margin: 0;
-    }
-    
-    .filter-option label {
-        cursor: pointer;
-        font-size: 0.875rem;
-        margin: 0;
-    }
-    
-    .date-inputs {
-        display: flex;
-        gap: 8px;
-        margin-top: 8px;
-    }
-    
-    .date-input {
-        flex: 1;
-    }
-    
-    .date-input input {
-        width: 100%;
-        padding: 6px 8px;
-        border: 1px solid #dee2e6;
-        border-radius: 4px;
-        font-size: 0.875rem;
-    }
-    
-    .filter-actions {
-        display: flex;
-        gap: 8px;
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px solid #eef2f7;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-    }
-
-    .btn-apply, .btn-clear {
-        flex: 1;
-        min-width: 0;
-        white-space: nowrap;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 4px;
-        font-size: 0.875rem;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-
-    .btn-apply {
-        background: var(--primary-color);
-        color: white;
-    }
-
-    .btn-apply:hover {
-        background: #2a2265;
-    }
-
-    .btn-clear {
-        background: var(--secondary-color);
-        color: white;
-    }
-
-    .btn-clear:hover {
-        background: #5a6268;
-    }
-
-    /* Active filter indicator */
-    .active-filters {
-        display: none;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 16px;
-        flex-wrap: wrap;
-        width: 100%;
-        justify-content: flex-end;
-    }
-    
-    .active-filters.has-filters {
-        display: flex;
-    }
-    
-    .filter-tag {
-        background: #e9ecef;
-        border: 1px solid #dee2e6;
-        border-radius: 16px;
-        padding: 4px 12px;
-        font-size: 0.8rem;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-    
-    .filter-tag-remove {
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--secondary-color);
-        padding: 0;
-        width: 16px;
-        height: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .filter-container {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        margin-top: 20px;
-    }
-
-    /* Date picker */
-    .date-picker-container {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    /* Stats cards */
-    .stats-card { 
-        border-radius:12px; 
-        padding:20px; 
-        box-shadow: var(--card-shadow); 
-        background:#fff;
-        transition: transform 0.2s ease;
-    }
-    .stats-card:hover {
-        transform: translateY(-2px);
-    }
-    .stats-card h3 { font-size:1.75rem; font-weight:700; margin:0; }
-    .stats-card small { color:#6c757d; }
-    .stats-card .card-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        margin-bottom: 15px;
-    }
-    .stats-card .card-icon.primary { background: #efeaff; color: var(--primary-color); }
-    .stats-card .card-icon.success { background: #e8f5e8; color: var(--success-color); }
-    .stats-card .card-icon.warning { background: #fff3cd; color: var(--warning-color); }
-    .stats-card .card-icon.info { background: #e0f2fe; color: #0284c7; }
-
-    /* Table */
-    .table-card { 
-        border-radius: 12px; 
-        border: none; 
-        box-shadow: var(--card-shadow); 
-        overflow: hidden; 
-        background: white;
-        padding: 24px;
-    }
-    .table { border: none; }
-    .table th { 
-        font-weight: 600; 
-        color: #5b5f72; 
-        font-size: 0.85rem; 
-        text-transform: uppercase;
-        letter-spacing: 0.5px; 
-        padding: 12px 16px; 
-        white-space: nowrap; 
-        border-bottom: 2px solid #eef2f7;
-    }
-    .table td { 
-        padding: 16px; 
-        vertical-align: middle; 
-        border-color: #f1f3f4; 
-        border-bottom: 1px solid #f1f3f4;
-    }
-    .table tbody tr:hover { background-color: #f8f9fa; }
-    
-    /* Progress bars */
-    .progress { 
-        height: 20px; 
-        border-radius: 10px; 
-        background-color: #eef2f7; 
-        overflow: visible; 
-        position: relative;
-    }
-    .progress-bar { 
-        border-radius: 10px; 
-        position: relative; 
-        transition: width 1s ease-in-out;
-    }
-    .progress-bar::after {
-        content: attr(data-width) '%';
-        position: absolute;
-        right: 8px;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: white;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    }
-
-    /* Alert styles */
-    .alert {
-        border: none;
-        border-radius: 8px;
-        padding: 12px 16px;
-        margin-bottom: 16px;
-    }
-
-    .alert-success {
-        background: #d4edda;
-        color: #155724;
-        border-left: 4px solid #28a745;
-    }
-
-    .alert-danger {
-        background: #f8d7da;
-        color: #721c24;
-        border-left: 4px solid #dc3545;
-    }
-
-    .alert-warning {
-        background: #fff3cd;
-        color: #856404;
-        border-left: 4px solid #ffc107;
-    }
-    
-    .alert-info {
-        background: #d1ecf1;
-        color: #0c5460;
-        border-left: 4px solid #17a2b8;
-    }
-
-    /* Responsive design */
-    @media (max-width: 991.98px) {
-        .sidebar { 
-            transform: translateX(-100%); 
-            width: 280px; 
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
-        }
-        .sidebar.mobile-open { transform: translateX(0); }
-        .sidebar-toggle, .sidebar-overlay { display: block; }
-        .content-wrap { 
-            margin-left: 0; 
-            padding: 70px 16px 16px; 
-        }
-        .topbar { 
-            flex-direction: column; 
-            align-items: stretch; 
-        }
-        .user-section, .filter-container { 
-            align-items: stretch; 
-            min-width: 100%; 
-        }
-        .search-input { 
-            min-width: 100%; 
-            max-width: 100%; 
-        }
-        
+    @media (max-width: 768px) {
         .search-filter-row {
             flex-wrap: wrap;
         }
@@ -551,163 +366,425 @@
             max-height: 80vh;
             overflow-y: auto;
         }
-
-        .user-dropdown-toggle {
-            justify-content: space-between;
-        }
-
-        .user-details {
-            align-items: flex-start;
-            text-align: left;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .table th, .table td {
-            padding: 12px 10px;
-            font-size: 0.85rem;
-        }
-        
-        .row-cols-md-2 > * {
-            flex: 0 0 auto;
-            width: 50%;
-        }
     }
 
-    @media (max-width: 767.98px) {
-        .content-wrap { 
-            padding: 70px 12px 12px; 
-        }
-        
-        .table-card {
-            padding: 16px;
-        }
-        
-        .table th, .table td {
-            padding: 10px 8px;
-            font-size: 0.8rem;
-        }
-        
-        .stats-card {
-            padding: 16px;
-        }
-        
-        .stats-card h3 {
-            font-size: 1.5rem;
-        }
-        
-        .date-picker-container .input-group {
-            flex-direction: column;
-        }
-        
-        .date-picker-container .btn {
-            width: 100%;
-            margin-top: 8px;
-        }
-        
-        .search-filter-section {
-            flex-direction: column;
-            align-items: stretch;
-        }
-        
-        .date-picker-container,
-        .filter-dropdown {
-            width: 100%;
-        }
-        
-        .date-picker-container .input-group {
-            width: 100%;
-        }
-        
-        .user-dropdown-toggle {
-            padding: 12px;
-        }
-        
-        .row-cols-1 > * {
-            flex: 0 0 auto;
-            width: 100%;
-        }
+    /* Filter sections - identical to Transaction */
+    .filter-section { 
+      margin-bottom: 16px; 
+    }
+
+    .filter-section:last-child { 
+      margin-bottom: 0; 
+    }
+
+    .filter-section-title { 
+      font-weight: 600; 
+      font-size: 0.875rem; 
+      margin-bottom: 8px; 
+      color: var(--primary-color); 
+    }
+
+    .filter-option { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+      padding: 6px 0; 
+      cursor: pointer; 
+    }
+
+    .filter-option input[type="checkbox"],
+    .filter-option input[type="radio"] {
+        margin: 0;
+    }
+
+    .filter-option label { 
+      cursor: pointer; 
+      font-size: 0.875rem; 
+      margin: 0; 
+    }
+
+    .filter-actions { 
+      display: flex; 
+      gap: 8px; 
+      margin-top: 12px; 
+      padding-top: 12px; 
+      border-top: 1px solid #eef2f7; 
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+
+    .btn-apply, .btn-clear { 
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      border: none; 
+      padding: 8px 16px; 
+      border-radius: 4px; 
+      font-size: 0.875rem; 
+      cursor: pointer; 
+      transition: background 0.2s;
+    }
+
+    .btn-apply { 
+      background: var(--primary-color); 
+      color: white; 
+    }
+
+    .btn-apply:hover { 
+      background: #2a2265; 
+    }
+
+    .btn-clear { 
+      background: var(--secondary-color); 
+      color: white; 
+    }
+
+    .btn-clear:hover { 
+      background: #5a6268; 
+    }
+
+    /* Active filters - identical to Transaction */
+    .active-filters { 
+      display: none; 
+      align-items: center; 
+      gap: 8px; 
+      margin-bottom: 16px; 
+      flex-wrap: wrap; 
+      width: 100%; 
+      justify-content: flex-end; 
+    }
+
+    .active-filters.has-filters { 
+      display: flex; 
+    }
+
+    .filter-tag { 
+      background: #e9ecef; 
+      border: 1px solid #dee2e6; 
+      border-radius: 16px; 
+      padding: 4px 12px;
+      font-size: 0.8rem; 
+      display: flex; 
+      align-items: center; 
+      gap: 6px; 
+    }
+
+    .filter-tag-remove { 
+      background: none; 
+      border: none; 
+      cursor: pointer; 
+      color: var(--secondary-color);
+      padding: 0; 
+      width: 16px; 
+      height: 16px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+    }
+
+    /* Date picker */
+    .date-picker-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Table card - identical sizing to Transaction */
+    .table-card { 
+      border-radius: 12px; 
+      border: none; 
+      box-shadow: var(--card-shadow); 
+      overflow: hidden; 
+    }
+    
+    .table-card .card-body {
+      padding: 24px;
+    }
+    
+    .table { 
+      border: none; 
+    }
+    
+    .table th { 
+      border-top: none; 
+      font-weight: 600; 
+      color: #5b5f72; 
+      font-size: 0.85rem; 
+      text-transform: uppercase;
+      letter-spacing: 0.5px; 
+      padding: 12px 16px; 
+      white-space: nowrap; 
+    }
+    
+    .table td { 
+      padding: 16px; 
+      vertical-align: middle; 
+      border-color: #f1f3f4; 
+    }
+    
+    .table tbody tr:hover { 
+      background-color: #f8f9fa; 
+    }
+    
+    /* Progress bars - adjusted to match table sizing */
+    .progress { 
+      height: 20px; 
+      border-radius: 10px; 
+      background-color: #eef2f7; 
+      overflow: visible; 
+      position: relative;
+    }
+    
+    .progress-bar { 
+      border-radius: 10px; 
+      position: relative; 
+      transition: width 1s ease-in-out;
+    }
+    
+    .progress-bar::after {
+      content: attr(data-width) '%';
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* Alert styles - identical to Transaction */
+    .alert {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border-left: 4px solid #28a745;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border-left: 4px solid #dc3545;
+    }
+
+    .alert-warning {
+      background: #fff3cd;
+      color: #856404;
+      border-left: 4px solid #ffc107;
+    }
+    
+    .alert-info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border-left: 4px solid #17a2b8;
+    }
+
+    /* Button styles - identical to Transaction */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary {
+      color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color) !important;
+      color: white !important;
+    }
+
+    .btn-outline-warning {
+      color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover {
+      background-color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:hover i,
+    .btn-outline-warning:hover .fa-pencil {
+      color: white !important;
+    }
+
+    .btn-outline-danger {
+      color: var(--danger-color) !important;
+      border-color: var(--danger-color) !important;
+    }
+
+    .btn-outline-danger:hover {
+      background-color: var(--danger-color) !important;
+      border-color: var(--danger-color) !important;
+      color: white !important;
+    }
+
+    /* Export Date Range Modal - identical to Transaction */
+    .modal-header {
+        border-bottom: 1px solid #eef2f7;
+        padding: 20px 24px;
+    }
+    
+    .modal-footer {
+        border-top: 1px solid #eef2f7;
+        padding: 16px 24px;
+    }
+    
+    .modal-title {
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    /* Empty state - adjusted to match Transaction */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: #dee2e6;
+      margin-bottom: 16px;
+    }
+
+    .empty-state h5 {
+      color: #6c757d;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: #adb5bd;
+      margin-bottom: 0;
+    }
+
+    /* Pagination - identical to Transaction */
+    .pagination .page-link {
+      color: var(--primary-color);
+      border: 1px solid #dee2e6;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+
+    .pagination .page-item.active .page-link {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    .pagination .page-link:hover {
+      background-color: #f8f9fa;
+      color: var(--primary-color);
+    }
+
+    .pagination .page-item.disabled .page-link {
+      color: #6c757d;
+      background-color: #fff;
+    }
+
+    /* Responsive - identical to Transaction */
+    @media (max-width: 991.98px) {
+      .sidebar { 
+        transform: translateX(-100%); 
+        width: 280px; 
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
+      }
+      
+      .sidebar.mobile-open { 
+        transform: translateX(0); 
+      }
+      
+      .sidebar-toggle, .sidebar-overlay { 
+        display: flex !important; 
+      }
+      
+      .content-wrap { 
+        margin-left: 0; 
+        padding: 70px 16px 16px; 
+      }
+      
+      .topbar { 
+        flex-direction: column; 
+        align-items: stretch; 
+      }
+      
+      .user-section, .filter-container { 
+        align-items: stretch; 
+        min-width: 100%; 
+      }
+      
+      .search-input { 
+        min-width: 100%; 
+      }
+      
+      .filter-menu { 
+        right: auto; 
+        left: 0; 
+      }
+      
+      .user-dropdown {
+        width: 100%;
+      }
+
+      .user-dropdown-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Hide % of Sales column on tablets */
+      .table th:nth-child(4), .table td:nth-child(4) {
+        display: none;
+      }
     }
 
     @media (max-width: 575.98px) {
-        .content-wrap { 
-            padding: 70px 8px 8px; 
-        }
-        
-        .table th, .table td { 
-            padding: 8px 6px; 
-            font-size: 0.75rem; 
-        }
-        
-        /* Hide % of Sales column on small screens */
-        .table th:nth-child(4), .table td:nth-child(4) {
-            display: none;
-        }
-        
-        .progress {
-            height: 16px;
-        }
-        
-        .pagination .page-link {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.875rem;
-        }
-        
-        .page-title-section h4 {
-            font-size: 1.25rem;
-        }
-        
-        .user-name {
-            font-size: 0.9rem;
-        }
-        
-        .user-role {
-            font-size: 0.75rem;
-        }
-        
-        .user-avatar {
-            width: 36px;
-            height: 36px;
-        }
-        
-        .stats-card h3 {
-            font-size: 1.25rem;
-        }
-        
-        .stats-card .card-icon {
-            width: 40px;
-            height: 40px;
-            font-size: 1.25rem;
-        }
+      .content-wrap { 
+        padding: 70px 8px 8px; 
+      }
+      
+      .table th, .table td { 
+        padding: 8px 6px; 
+        font-size: 0.75rem; 
+      }
+      
+      .progress {
+        height: 16px;
+      }
+      
+      .export-btn-text {
+        display: none;
+      }
+      
+      .export-btn-icon {
+        display: inline-block;
+      }
+      
+      .brand img {
+        width: 60px;
+        height: 60px;
+      }
     }
 
     @media (max-width: 375px) {
-        .table th:nth-child(2), .table td:nth-child(2) {
-            display: none;
-        }
-        
-        .brand img {
-            width: 60px;
-        }
-        
-        .sidebar {
-            padding: 16px 12px;
-        }
-        
-        .export-btn-text {
-            display: none;
-        }
-        
-        .export-btn-icon {
-            display: inline-block;
-        }
+      .table th:nth-child(2), .table td:nth-child(2) {
+        display: none;
+      }
+      
+      .sidebar {
+        padding: 16px 12px;
+      }
     }
     
     .export-btn-icon {
-        display: none;
+      display: none;
     }
   </style>
 </head>
@@ -936,26 +1013,19 @@
                 </div>
                 
                 <!-- ACTIVE FILTERS DISPLAY -->
-                <div class="active-filters" id="activeFilters">
-                    @if(request()->hasAny(['date', 'method', 'range']))
-                        @if(request('date') && request('date') != Carbon::today()->format('Y-m-d'))
-                            <div class="filter-tag">
-                                <span>Date: {{ request('date') }}</span>
-                                <button class="filter-tag-remove" data-filter="date">×</button>
-                            </div>
-                        @endif
-                        @if(request('method') && request('method') != 'all')
-                            <div class="filter-tag">
-                                <span>Method: {{ ucfirst(request('method')) }}</span>
-                                <button class="filter-tag-remove" data-filter="method">×</button>
-                            </div>
-                        @endif
-                        @if(request('range') && request('range') != 'all')
-                            <div class="filter-tag">
-                                <span>Range: {{ ucfirst(request('range')) }}</span>
-                                <button class="filter-tag-remove" data-filter="range">×</button>
-                            </div>
-                        @endif
+                <div class="active-filters {{ request()->except('page') ? 'has-filters' : '' }}" id="activeFilters">
+                    @if(request()->except('page'))
+                        <span class="text-muted">Active filters:</span>
+                        @foreach(request()->except('page') as $key => $value)
+                            @if(!empty($value))
+                                <div class="filter-tag">
+                                    {{ $key }}: {{ is_array($value) ? implode(', ', $value) : $value }}
+                                    <button type="button" class="filter-tag-remove" data-filter="{{ $key }}">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            @endif
+                        @endforeach
                     @endif
                 </div>
             </div>
@@ -978,90 +1048,136 @@
     @endif
 
     <!-- BREAKDOWN TABLE -->
-    <div class="table-card">
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-            <h5 class="card-title mb-0">Sales by Payment Method</h5>
-            <div>
-            <button class="btn btn-danger btn-sm ms-2" onclick="exportPDF()" id="exportBtn">
-                    <i class="fas fa-download me-1"></i>
-                    <span class="export-btn-text">Export PDF</span>
-                </button>
-
+    <div class="card table-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <h5 class="card-title mb-0">Sales by Payment Method</h5>
+                <div class="d-flex gap-2">
+                    @if(request()->hasAny(['date', 'method', 'range']))
+                        <a href="{{ route('cashier.daily.sales') }}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-sync-alt"></i> Reset
+                        </a>
+                    @endif
+                    
+                    <!-- Export Button - FIXED SIZE to match transaction.blade.php -->
+                    <button class="btn btn-primary" id="exportPdfBtn">
+                        <i class="fas fa-file-pdf me-2"></i> Export PDF
+                    </button>
+                </div>
             </div>
-        </div>
 
-        <div class="table-responsive">
-            <table class="table table-hover" id="salesTable">
-                <thead>
-                    <tr>
-                        <th>Payment Method</th>
-                        <th>Transactions</th>
-                        <th>Total Amount</th>
-                        <th>% of Sales</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($breakdown as $method => $data)
-                        @php
-                            $methodName = ucfirst(str_replace('_', ' ', $method));
-                            $percentage = $data['percentage'] ?? 0;
-                            $amount = $data['sales'] ?? 0;
-                            $count = $data['orders'] ?? 0;
-                        @endphp
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="salesTable">
+                    <thead class="table-light">
                         <tr>
-                            <td>
-                                <strong>{{ $methodName }}</strong>
-                            </td>
-                            <td>
-                                {{ $count }}
-                            </td>
-                            <td>
-                                <strong class="text-success">₱{{ number_format($amount, 2) }}</strong>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="progress" style="flex: 1;">
-                                        <div class="progress-bar bg-success" 
-                                             data-width="{{ number_format($percentage, 1) }}"
-                                             style="width: 0%;">
-                                            {{ number_format($percentage, 1) }}%
+                            <th>Payment Method</th>
+                            <th>Transactions</th>
+                            <th>Total Amount</th>
+                            <th>% of Sales</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        @forelse($breakdown as $method => $data)
+                            @php
+                                $methodName = ucfirst(str_replace('_', ' ', $method));
+                                $percentage = $data['percentage'] ?? 0;
+                                $amount = $data['sales'] ?? 0;
+                                $count = $data['orders'] ?? 0;
+                            @endphp
+                            <tr>
+                                <td>
+                                    <strong>{{ $methodName }}</strong>
+                                </td>
+                                <td>
+                                    {{ $count }}
+                                </td>
+                                <td>
+                                    <strong class="text-success">₱{{ number_format($amount, 2) }}</strong>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="progress" style="flex: 1;">
+                                            <div class="progress-bar bg-success" 
+                                                 data-width="{{ number_format($percentage, 1) }}"
+                                                 style="width: 0%;">
+                                                {{ number_format($percentage, 1) }}%
+                                            </div>
                                         </div>
+                                        <small class="text-muted" style="min-width: 50px; text-align: right;">
+                                            {{ number_format($percentage, 1) }}%
+                                        </small>
                                     </div>
-                                    <small class="text-muted" style="min-width: 50px; text-align: right;">
-                                        {{ number_format($percentage, 1) }}%
-                                    </small>
-                                </div>
-                            </td>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <i class="fas fa-file-invoice-dollar fa-2x mb-3"></i>
+                                        <h5>No sales data available</h5>
+                                        <p class="mb-0">Sales data will appear here once transactions are made</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                    @if(!empty($breakdown))
+                    <tfoot>
+                        <tr class="table-light">
+                            <th>Total</th>
+                            <th>{{ $totalTransactions }}</th>
+                            <th class="text-success">₱{{ number_format($totalSales, 2) }}</th>
+                            <th>100%</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center py-4">
-                                <div class="text-muted">
-                                    <i class="fas fa-inbox fa-2x mb-3"></i><br>
-                                    No sales data available for the selected date
-                                </div>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-                @if(!empty($breakdown))
-                <tfoot>
-                    <tr class="table-light">
-                        <th>Total</th>
-                        <th>{{ $totalTransactions }}</th>
-                        <th class="text-success">₱{{ number_format($totalSales, 2) }}</th>
-                        <th>100%</th>
-                    </tr>
-                </tfoot>
-                @endif
-            </table>
-        </div>
+                    </tfoot>
+                    @endif
+                </table>
+            </div>
 
-        <div class="text-end mt-3">
-            <small class="text-muted">Report generated on {{ now()->format('M d, Y h:i A') }}</small>
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <div class="text-muted">
+                    Total Transactions: {{ $totalTransactions }} | 
+                    Total Sales: <strong>₱{{ number_format($totalSales, 2) }}</strong>
+                </div>
+                
+                <div class="text-end">
+                    <small class="text-muted">Report generated on {{ now()->format('M d, Y h:i A') }}</small>
+                </div>
+            </div>
         </div>
     </div>
 </main>
+
+<!-- Export Date Range Modal -->
+<div class="modal fade" id="exportDateRangeModal" tabindex="-1" aria-labelledby="exportDateRangeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exportDateRangeModalLabel">Select Date Range for Export</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="exportDateForm">
+          <div class="mb-3">
+            <label for="exportFromDate" class="form-label">From Date</label>
+            <input type="date" class="form-control" id="exportFromDate" name="start_date" value="{{ request('start_date', Carbon::today()->format('Y-m-d')) }}">
+          </div>
+          <div class="mb-3">
+            <label for="exportToDate" class="form-label">To Date</label>
+            <input type="date" class="form-control" id="exportToDate" name="end_date" value="{{ request('end_date', Carbon::today()->format('Y-m-d')) }}">
+          </div>
+          <div class="text-muted small">
+            Select the date range for the sales report you want to export.
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmExport">Export PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- EXTERNAL JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -1073,63 +1189,57 @@
         const sidebar = document.getElementById('sidebar');
         const sidebarToggle = document.getElementById('sidebarToggle');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
-        const contentWrap = document.getElementById('contentWrap');
-
-        function toggleSidebar() {
+        
+        sidebarToggle.addEventListener('click', () => {
             sidebar.classList.toggle('mobile-open');
             sidebarOverlay.classList.toggle('active');
-        }
-
-        function closeSidebar() {
+        });
+        
+        sidebarOverlay.addEventListener('click', () => {
             sidebar.classList.remove('mobile-open');
             sidebarOverlay.classList.remove('active');
-        }
-
-        sidebarToggle.addEventListener('click', toggleSidebar);
-        sidebarOverlay.addEventListener('click', closeSidebar);
-
-        // ========== USER DROPDOWN FUNCTIONALITY ==========
-        const userDropdownToggle = document.getElementById('userDropdownToggle');
-        const userDropdownMenu = document.getElementById('userDropdownMenu');
-
-        if (userDropdownToggle && userDropdownMenu) {
-            userDropdownToggle.addEventListener('click', function(e) {
-                e.stopPropagation();
-                userDropdownMenu.style.display = 
-                    userDropdownMenu.style.display === 'block' ? 'none' : 'block';
-            });
-
-            document.addEventListener('click', function(e) {
-                if (!userDropdownToggle.contains(e.target) && !userDropdownMenu.contains(e.target)) {
-                    userDropdownMenu.style.display = 'none';
-                }
-            });
-        }
-
-        // ========== FILTER TOGGLE FUNCTIONALITY ==========
+        });
+        
+        // ========== USER DROPDOWN ==========
+        document.getElementById('userDropdownToggle')?.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('userDropdownMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        document.addEventListener('click', function() {
+            const menu = document.getElementById('userDropdownMenu');
+            if (menu) menu.style.display = 'none';
+        });
+        
+        // ========== FILTER FUNCTIONALITY ==========
         const filterToggle = document.getElementById('filterToggle');
         const filterMenu = document.getElementById('filterMenu');
-
-        if (filterToggle && filterMenu) {
-            filterToggle.addEventListener('click', function(e) {
-                e.stopPropagation();
-                filterMenu.classList.toggle('show');
-                filterToggle.classList.toggle('active');
-            });
-
-            document.addEventListener('click', function(e) {
-                if (!filterToggle.contains(e.target) && !filterMenu.contains(e.target)) {
-                    filterMenu.classList.remove('show');
-                    filterToggle.classList.remove('active');
-                }
-            });
-        }
-
-        // ========== FILTER FUNCTIONALITY ==========
+        
+        filterToggle?.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const visible = filterMenu.style.display === 'block';
+            filterMenu.style.display = visible ? 'none' : 'block';
+            filterToggle.classList.toggle('active', !visible);
+        });
+        
+        document.addEventListener('click', function() {
+            if (filterMenu) {
+                filterMenu.style.display = 'none';
+            }
+            if (filterToggle) {
+                filterToggle.classList.remove('active');
+            }
+        });
+        
+        filterMenu?.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // ========== APPLY FILTERS ==========
         const applyFiltersBtn = document.getElementById('applyFilters');
         const clearFiltersBtn = document.getElementById('clearFilters');
         const dateFilter = document.getElementById('dateFilter');
-        const activeFilters = document.getElementById('activeFilters');
 
         function buildFilterUrl() {
             const baseUrl = "{{ route('cashier.daily.sales') }}";
@@ -1186,6 +1296,9 @@
 
         if (applyFiltersBtn) {
             applyFiltersBtn.addEventListener('click', function() {
+                // Hide filter menu after applying
+                filterMenu.style.display = 'none';
+                filterToggle.classList.remove('active');
                 window.location.href = buildFilterUrl();
             });
         }
@@ -1195,41 +1308,17 @@
                 window.location.href = "{{ route('cashier.daily.sales') }}";
             });
         }
-
+        
         // ========== ACTIVE FILTER TAG REMOVAL ==========
-        const filterTagRemoveButtons = document.querySelectorAll('.filter-tag-remove');
-        filterTagRemoveButtons.forEach(button => {
+        document.querySelectorAll('.filter-tag-remove').forEach(button => {
             button.addEventListener('click', function() {
-                const filter = this.getAttribute('data-filter');
-                let url = new URL(window.location.href);
-                
-                if (filter === 'date') {
-                    url.searchParams.delete('date');
-                } else if (filter === 'method') {
-                    url.searchParams.delete('method');
-                } else if (filter === 'range') {
-                    url.searchParams.delete('range');
-                } else if (filter === 'report_type') {
-                    url.searchParams.delete('period');
-                }
-                
+                const filterName = this.dataset.filter;
+                const url = new URL(window.location.href);
+                url.searchParams.delete(filterName);
                 window.location.href = url.toString();
             });
         });
-
-        function updateActiveFiltersDisplay() {
-            if (activeFilters) {
-                const hasFilters = activeFilters.querySelector('.filter-tag') !== null;
-                if (hasFilters) {
-                    activeFilters.classList.add('has-filters');
-                } else {
-                    activeFilters.classList.remove('has-filters');
-                }
-            }
-        }
-
-        updateActiveFiltersDisplay();
-
+        
         // ========== ANIMATE PROGRESS BARS ==========
         function animateProgressBars() {
             const progressBars = document.querySelectorAll('.progress-bar[data-width]');
@@ -1243,39 +1332,45 @@
         }
 
         setTimeout(animateProgressBars, 300);
-
-        // ========== PDF EXPORT FUNCTION ==========
-        window.exportPDF = function() {
-            const date = "{{ request('date', $selectedDate->format('Y-m-d')) }}";
-            const method = "{{ request('method', '') }}";
-            const range = "{{ request('range', '') }}";
-            
-            let url = "{{ route('cashier.daily.sales.export') }}?date=" + date;
-            if (method) url += "&method=" + method;
-            if (range) url += "&range=" + range;
-            
-            window.location.href = url;
-        };
-
-        // Initialize Bootstrap tooltips
-        if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
-            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            tooltipTriggerList.map(function (tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl);
-            });
-        }
-
-        // Close modals on escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                const openModals = document.querySelectorAll('.modal.show');
-                openModals.forEach(modal => {
-                    bootstrap.Modal.getInstance(modal)?.hide();
-                });
+        
+        // ========== EXPORT PDF ==========
+        document.getElementById('exportPdfBtn')?.addEventListener('click', function() {
+            const exportModal = document.getElementById('exportDateRangeModal');
+            if (exportModal) {
+                const modal = new bootstrap.Modal(exportModal);
+                modal.show();
             }
         });
+
+        // Confirm export with selected dates
+        document.getElementById('confirmExport')?.addEventListener('click', function() {
+            const startDate = document.getElementById('exportFromDate')?.value;
+            const endDate = document.getElementById('exportToDate')?.value;
+
+            const currentUrl = new URL(window.location.href);
+            const params = new URLSearchParams(currentUrl.search);
+
+            if (startDate) params.set('start_date', startDate);
+            if (endDate) params.set('end_date', endDate);
+
+            const exportUrl = '{{ route('cashier.daily.sales.export') }}?' + params.toString();
+            window.open(exportUrl, '_blank');
+
+            const exportModal = document.getElementById('exportDateRangeModal');
+            if (exportModal) {
+                const modal = bootstrap.Modal.getInstance(exportModal);
+                if (modal) modal.hide();
+            }
+        });
+        
+        // ========== AUTO-HIDE ALERTS ==========
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+                bsAlert.close();
+            });
+        }, 5000);
     });
 </script>
-
 </body>
 </html>

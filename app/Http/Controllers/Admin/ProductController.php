@@ -14,8 +14,8 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::with(['category', 'supplier'])
-            ->orderBy('ProductID')
-            ->get();
+            ->orderBy('ProductName')
+            ->paginate(3);
 
         $categories = Category::withCount('products')->get();
         $suppliers = Supplier::all();

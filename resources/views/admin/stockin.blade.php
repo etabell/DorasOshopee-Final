@@ -43,17 +43,9 @@
             z-index: 1000;
         }
 
-        .sidebar.collapsed { min-width: 70px; max-width: 70px; }
-        .sidebar.collapsed .brand-text,
-        .sidebar.collapsed .nav-link span:not(.fa),
-        .sidebar.collapsed .nav-link .fa-chevron-down { display: none; }
-        .sidebar.collapsed .brand { justify-content: center; }
-        .sidebar.collapsed .nav-link { justify-content: center; text-align: center; }
-        .sidebar.collapsed .nav-link i { margin-right: 0; }
-
-        .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-shrink: 0; }
+        .sidebar.mobile-open { transform: translateX(0); }
+        .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
         .brand img { width: 100px; height: 100px; object-fit: contain; }
-        .brand-text { flex: 1; }
 
         .sidebar .nav-link { 
             color: #5b5f72; padding: 12px 8px; border-radius: 10px; font-size: 0.95rem;
@@ -64,22 +56,56 @@
         .sidebar .nav-link i { width: 20px; margin-right: 10px; text-align: center; }
 
         .sidebar-nav { flex: 1; overflow-y: auto; margin-top: 18px; }
-        .nav .nav.flex-column.ms-3 { border-left: 2px solid #eef2f7; margin-left: 12px !important; padding-left: 8px; }
-        .nav .nav.flex-column.ms-3 .nav-link { padding: 10px 12px; font-size: 0.9rem; border-radius: 6px; }
+        .nav.flex-column.ms-3 { border-left: 2px solid #eef2f7; margin-left: 12px !important; padding-left: 8px; }
+        .nav.flex-column.ms-3 .nav-link { padding: 10px 12px; font-size: 0.9rem; border-radius: 6px; }
 
-        .sidebar-toggle { display: none; position: fixed; top: 15px; left: 15px; z-index: 1001;
-            background: var(--primary-color); color: white; border: none; border-radius: 8px;
-            width: 40px; height: 40px; align-items: center; justify-content: center; font-size: 1.2rem; }
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); z-index: 999; }
+        .sidebar-toggle { 
+            display: none; 
+            position: fixed; 
+            top: 15px; 
+            left: 15px; 
+            z-index: 1001;
+            background: var(--primary-color); 
+            color: white; 
+            border: none; 
+            border-radius: 8px;
+            width: 40px; 
+            height: 40px; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.2rem; 
+        }
+        .sidebar-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0,0,0,0.5); 
+            z-index: 999; 
+        }
+        .sidebar-overlay.active { display: block; }
 
         /* ========== CONTENT AREA ========== */
-        .content-wrap { margin-left: 240px; padding: 28px; transition: all 0.3s ease; }
-        .content-wrap.expanded { margin-left: 0; }
+        .content-wrap { 
+            margin-left: 240px; 
+            padding: 28px; 
+            transition: all 0.3s ease; 
+        }
 
-        .topbar { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between;
-            margin-bottom: 22px; flex-wrap: wrap; }
-        .page-title-section { flex: 1; min-width: 250px; }
+        .topbar { 
+            display: flex; 
+            gap: 16px; 
+            align-items: flex-start; 
+            justify-content: space-between;
+            margin-bottom: 22px; 
+            flex-wrap: wrap; 
+        }
+        .page-title-section { 
+            flex: 1; 
+            min-width: 250px; 
+        }
 
         /* ========== USER SECTION STYLES ========== */
         .user-section {
@@ -194,6 +220,7 @@
             align-items: flex-end;
             gap: 8px;
             width: 100%;
+            margin-top: 20px;
         }
 
         /* Search and filter in one line */
@@ -230,6 +257,8 @@
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s ease;
+            height: 38px;
+            box-sizing: border-box;
         }
 
         .filter-toggle:hover {
@@ -290,15 +319,20 @@
             margin-top: 12px; 
             padding-top: 12px; 
             border-top: 1px solid #eef2f7; 
+            flex-wrap: nowrap;
+            justify-content: space-between;
         }
         
         .btn-apply, .btn-clear { 
             flex: 1; 
+            min-width: 0;
+            white-space: nowrap;
             border: none; 
             padding: 8px 16px; 
             border-radius: 4px; 
             font-size: 0.875rem; 
             cursor: pointer; 
+            transition: background 0.2s;
         }
         
         .btn-apply { 
@@ -382,6 +416,7 @@
             border-color: #f1f3f4; 
         }
         
+        /* Updated status styles to match accounts.blade.php */
         .status-badge { 
             padding: 6px 12px; 
             border-radius: 20px; 
@@ -402,6 +437,7 @@
             color: var(--warning-color); 
         }
 
+        /* Action buttons styling to match accounts.blade.php */
         .action-buttons { 
             display: flex; 
             gap: 4px; 
@@ -411,6 +447,38 @@
         .action-buttons .btn { 
             padding: 6px 8px; 
             font-size: 0.8rem; 
+        }
+
+        /* Button styling to match accounts.blade.php */
+        .btn-primary, .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .btn-outline-warning {
+            color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover {
+            background-color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover,
+        .btn-outline-warning:hover i,
+        .btn-outline-warning:hover .fa-pencil {
+            color: white !important;
         }
 
         /* Low stock warning */
@@ -436,6 +504,10 @@
             background-color: #f8f9fa;
             color: #6c757d;
             cursor: not-allowed;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            width: 100%;
         }
         
         .supplier-info {
@@ -467,12 +539,20 @@
             padding: 20px 24px;
         }
         
+        .modal-footer {
+            border-top: 1px solid #eef2f7;
+            padding: 16px 24px;
+        }
+        
+        .modal-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
         /* ========== RESPONSIVE ========== */
         @media (max-width: 991.98px) {
             .sidebar { 
-                position: fixed; 
                 transform: translateX(-100%); 
-                z-index: 1000; 
                 width: 280px; 
                 max-width: 280px; 
                 box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
@@ -500,6 +580,41 @@
             .user-section, .search-filter-section { 
                 min-width: 100%; 
             }
+            
+            .search-filter-row {
+                flex-wrap: wrap;
+            }
+            
+            .search-input {
+                max-width: 100%;
+                min-width: 100%;
+            }
+            
+            .filter-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .filter-menu {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 400px;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .action-buttons .btn {
+                padding: 4px 6px;
+                font-size: 0.75rem;
+            }
         }
 
         @media (max-width: 575.98px) {
@@ -511,6 +626,39 @@
                 padding: 10px 6px; 
                 font-size: 0.85rem; 
             }
+            
+            .action-buttons { 
+                flex-direction: column; 
+            }
+        }
+
+        /* Pagination Styles */
+        .pagination .page-link {
+            color: var(--primary-color);
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #6c757d;
+            background-color: #fff;
+        }
+
+        .page-info {
+            font-size: 0.875rem;
+            color: var(--secondary-color);
         }
     </style>
 </head>
@@ -609,66 +757,69 @@
         </div>
 
         <div class="user-section">
-        <div class="user-dropdown">
-        <button class="user-dropdown-toggle" id="userDropdownToggle">
-          <img src="{{ asset('images/logo_.png') }}" alt="avatar" class="user-avatar">
-          <div class="user-details">
-            <div class="user-name">{{ $employeeName }}</div>
-            <div class="user-role">
-              @if($employeeId)
-                Admin
-              @endif
+            <div class="user-dropdown">
+                <button class="user-dropdown-toggle" id="userDropdownToggle">
+                    <img src="{{ asset('images/logo_.png') }}" alt="avatar" class="user-avatar">
+                    <div class="user-details">
+                        <div class="user-name">{{ $employeeName }}</div>
+                        <div class="user-role">
+                            @if($employeeId)
+                                Admin
+                            @endif
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                </button>
+                
+                <div class="user-dropdown-menu" id="userDropdownMenu">
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="user-dropdown-item">
+                            <i class="fas fa-sign-out-alt me-2"></i> Sign Out
+                        </button>
+                    </form>
+                </div>
             </div>
-          </div>
-          <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
-        </button>
-        
-        <div class="user-dropdown-menu" id="userDropdownMenu">
-          <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="user-dropdown-item">
-              <i class="fas fa-sign-out-alt me-2"></i> Sign Out
-            </button>
-          </form>
-        </div>
-      </div>
+            
             <div class="filter-container">
                 <div class="search-filter-section">
-                    <div class="input-group search-input">
-                        <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
-                    </div>
+                    <div class="search-filter-row">
+                        <div class="input-group search-input">
+                            <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" placeholder="Search..." id="searchInput">
+                        </div>
 
-                    <div class="filter-dropdown">
-                        <button class="filter-toggle" id="filterToggle">
-                            <i class="fas fa-filter"></i> <span>Filter</span>
-                            <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
-                        </button>
+                        <div class="filter-dropdown">
+                            <button class="filter-toggle" id="filterToggle">
+                                <i class="fas fa-filter"></i> <span>Filter</span>
+                                <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                            </button>
 
-                        <div class="filter-menu" id="filterMenu">
-                            <div class="filter-section">
-                                <div class="filter-section-title">Product Status</div>
-                                <div class="filter-options">
-                                    <div class="filter-option"><input type="checkbox" id="status-all" checked><label for="status-all">All Status</label></div>
-                                    <div class="filter-option"><input type="checkbox" id="status-received"><label for="status-received">Received</label></div>
-                                    <div class="filter-option"><input type="checkbox" id="status-defective"><label for="status-defective">Defective</label></div>
-                                    <div class="filter-option"><input type="checkbox" id="status-expired"><label for="status-expired">Expired</label></div>
+                            <div class="filter-menu" id="filterMenu" style="display: none;">
+                                <div class="filter-section">
+                                    <div class="filter-section-title">Product Status</div>
+                                    <div class="filter-options">
+                                        <div class="filter-option"><input type="checkbox" id="status-all" checked><label for="status-all">All Status</label></div>
+                                        <div class="filter-option"><input type="checkbox" id="status-received"><label for="status-received">Received</label></div>
+                                        <div class="filter-option"><input type="checkbox" id="status-defective"><label for="status-defective">Defective</label></div>
+                                        <div class="filter-option"><input type="checkbox" id="status-expired"><label for="status-expired">Expired</label></div>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="filter-section">
-                                <div class="filter-section-title">By Category</div>
-                                <div class="filter-options">
-                                    <div class="filter-option"><input type="checkbox" id="category-all" checked><label for="category-all">All Categories</label></div>
-                                    @foreach($categories as $cat)
-                                    <div class="filter-option"><input type="checkbox" id="category-{{ $cat->CategoryID }}"><label for="category-{{ $cat->CategoryID }}">{{ $cat->CategoryName }}</label></div>
-                                    @endforeach
+                                <div class="filter-section">
+                                    <div class="filter-section-title">By Category</div>
+                                    <div class="filter-options">
+                                        <div class="filter-option"><input type="checkbox" id="category-all" checked><label for="category-all">All Categories</label></div>
+                                        @foreach($categories as $cat)
+                                        <div class="filter-option"><input type="checkbox" id="category-{{ $cat->CategoryID }}"><label for="category-{{ $cat->CategoryID }}">{{ $cat->CategoryName }}</label></div>
+                                        @endforeach
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="filter-actions">
-                                <button class="btn-apply" id="applyFilters">Apply Filters</button>
-                                <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                                <div class="filter-actions">
+                                    <button class="btn-apply" id="applyFilters">Apply Filters</button>
+                                    <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -710,7 +861,7 @@
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
                 <h5 class="card-title mb-0">Stock In Records</h5>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStockModal">
-                    <i class="fas fa-plus me-2"></i>Add Stock
+                    <i class="fas fa-plus me-2"></i>New Stock In
                 </button>
             </div>
 
@@ -742,7 +893,7 @@
                                 
                                 @if($stock->product && $stock->product->supplier)
                                 <div class="supplier-info">
-                                    <i ></i>
+                                    <i class="fas fa-truck me-1"></i>
                                     {{ $stock->product->supplier->SupplierName }}
                                 </div>
                                 @endif
@@ -768,35 +919,42 @@
                             </td>
                             <td>{{ \Carbon\Carbon::parse($stock->DateRcvd)->format('M d, Y') }}</td>
                             <td>
-    <div class="action-buttons">
-        <button class="btn btn-sm btn-outline-primary view-stock" 
-                data-stock-id="{{ $stock->StockInID }}">
-            <i class="fas fa-eye"></i>
-        </button>
-        <button class="btn btn-sm btn-outline-warning edit-stock" 
-                data-stock-id="{{ $stock->StockInID }}"
-                data-product-name="{{ $stock->product->ProductName ?? 'N/A' }}"
-                data-current-qty="{{ $stock->Qty }}">
-            <i class="fas fa-edit"></i>
-        </button>
-        <button class="btn btn-sm btn-outline-danger delete-stock" 
-        data-stock-id="{{ $stock->StockInID }}">  
-    <i class="fas fa-trash"></i>
-</button>
-    </div>
-</td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-outline-primary view-stock" 
+                                            data-stock-id="{{ $stock->StockInID }}">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning edit-stock" 
+                                            data-stock-id="{{ $stock->StockInID }}"
+                                            data-product-name="{{ $stock->product->ProductName ?? 'N/A' }}"
+                                            data-current-qty="{{ $stock->Qty }}">
+                                        <i class="fas fa-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger delete-stock" 
+                                            data-stock-id="{{ $stock->StockInID }}">  
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                         @empty
                         <tr>
                             <td colspan="6" class="text-center py-5 text-muted">
                                 <i class="fas fa-box-open fa-2x mb-3"></i>
                                 <h5>No stock records found</h5>
-                                <p class="mb-0">Add your first stock record using the "Add Stock" button</p>
+                                <p class="mb-0">Add your first stock record using the "New Stock In" button</p>
                             </td>
                         </tr>
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            {{-- Record Count --}}
+            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+                <div class="text-muted page-info">
+                    Total: <span id="totalCount">{{ count($stocks ?? []) }}</span> record{{ (count($stocks ?? []) !== 1) ? 's' : '' }}
+                </div>
             </div>
         </div>
     </div>
@@ -819,27 +977,27 @@
                         <div class="col-md-8">
                             <label class="form-label required">Product</label>
                             <select class="form-select" name="ProductID" id="productSelect" required>
-    <option value="">Select Product</option>
-    @foreach($existingProducts as $product)
-    @php
-    $pricing = $product->pricing?->first();
-@endphp
-        <option value="{{ $product->ProductID }}"
-            data-sku="{{ $product->SKUNumber ?? 'N/A' }}"
-            data-supplier-name="{{ $product->supplier?->SupplierName ?? 'No Supplier' }}"
-            data-supplier-id="{{ $product->supplier?->SupplierID ?? '' }}"
-            data-category-id="{{ $product->category?->CategoryID ?? '' }}"
-            data-category-name="{{ $product->category?->CategoryName ?? '' }}"
-            data-size="{{ $product->Size ?? '' }}"
-            data-type="{{ $product->Type ?? '' }}"
-            data-current-stock="{{ $product->StockQty ?? 0 }}"
-            data-reorder-level="{{ $product->ReorderLevel ?? 10 }}"
-            data-cost-price="{{ $pricing?->OriginalPrice ?? 0 }}"
-            data-markup-rate="{{ $pricing?->MarkupRate ?? 30 }}">
-            {{ $product->ProductID }} - {{ $product->ProductName }}
-        </option>
-    @endforeach
-</select>
+                                <option value="">Select Product</option>
+                                @foreach($existingProducts as $product)
+                                @php
+                                    $pricing = $product->pricing?->first();
+                                @endphp
+                                <option value="{{ $product->ProductID }}"
+                                    data-sku="{{ $product->SKUNumber ?? 'N/A' }}"
+                                    data-supplier-name="{{ $product->supplier?->SupplierName ?? 'No Supplier' }}"
+                                    data-supplier-id="{{ $product->supplier?->SupplierID ?? '' }}"
+                                    data-category-id="{{ $product->category?->CategoryID ?? '' }}"
+                                    data-category-name="{{ $product->category?->CategoryName ?? '' }}"
+                                    data-size="{{ $product->Size ?? '' }}"
+                                    data-type="{{ $product->Type ?? '' }}"
+                                    data-current-stock="{{ $product->StockQty ?? 0 }}"
+                                    data-reorder-level="{{ $product->ReorderLevel ?? 10 }}"
+                                    data-cost-price="{{ $pricing?->OriginalPrice ?? 0 }}"
+                                    data-markup-rate="{{ $pricing?->MarkupRate ?? 30 }}">
+                                    {{ $product->ProductID }} - {{ $product->ProductName }}
+                                </option>
+                                @endforeach
+                            </select>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">SKU Number</label>
@@ -981,7 +1139,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-check me-2"></i> Add Stock
+                        <i class="fas fa-plus me-2"></i> Add Stock
                     </button>
                 </div>
             </form>
@@ -992,27 +1150,27 @@
 <!-- View Stock Modal -->
 <div class="modal fade" id="viewStockModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
-        <div class="modal-content rounded-3">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold"><i class="fas fa-eye me-2"></i>Stock Details</h5>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Stock Details</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="viewStockContent">
                 <!-- Content will be loaded dynamically -->
             </div>
-            <div class="modal-footer border-0">
+            <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Edit Stock Modal (with conditional fields) -->
+<!-- Edit Stock Modal -->
 <div class="modal fade" id="editStockModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i ></i>Edit Stock Record</h5>
+                <h5 class="modal-title">Edit Stock Record</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             
@@ -1024,13 +1182,13 @@
                     <div class="row mb-3">
                         <div class="col-md-8">
                             <label class="form-label">Product</label>
-                            <input type="text" class="form-control" id="editProductName" readonly>
+                            <input type="text" class="form-control readonly-field" id="editProductName" readonly>
                             <input type="hidden" id="editProductId" name="ProductID">
                             <input type="hidden" id="editCategoryId" name="CategoryID">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">SKU Number</label>
-                            <input type="text" class="form-control" id="editSkuDisplay" readonly>
+                            <input type="text" class="form-control readonly-field" id="editSkuDisplay" readonly>
                         </div>
                     </div>
 
@@ -1118,7 +1276,7 @@
                     <div class="row mb-4">
                         <div class="col-12">
                             <label class="form-label required">Product Status</label>
-                            <select class="form-control readonly-field" name="ProdStatus" required id="editProdStatusSelect">
+                            <select class="form-select" name="ProdStatus" required id="editProdStatusSelect">
                                 <option value="Received">Good Condition</option>
                                 <option value="Defective">Damaged/Defective</option>
                                 <option value="Expired">Expired</option>
@@ -1168,7 +1326,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">
-                        <i ></i>Update Stock
+                        Update Stock
                     </button>
                 </div>
             </form>
@@ -1180,17 +1338,16 @@
 <div class="modal fade" id="deleteStockModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header border-0">
-                <h5 class="modal-title text-danger"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Delete</h5>
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <p>Are you sure you want to delete this stock record?</p>
                 <p class="text-muted small">This action cannot be undone. The product stock quantity will be adjusted accordingly.</p>
             </div>
-            <div class="modal-footer border-0">
+            <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                <!-- Remove the form entirely - we'll handle it with JavaScript -->
                 <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
                     Delete Record
                 </button>
@@ -1231,81 +1388,267 @@ document.addEventListener('DOMContentLoaded', function() {
     // ========== FILTER FUNCTIONALITY ==========
     const filterToggle = document.getElementById('filterToggle');
     const filterMenu = document.getElementById('filterMenu');
+    const activeFilters = document.getElementById('activeFilters');
     const searchInput = document.getElementById('searchInput');
     const tableBody = document.getElementById('stockTableBody');
     const applyFiltersBtn = document.getElementById('applyFilters');
     const clearFiltersBtn = document.getElementById('clearFilters');
     
+    let currentFilters = {
+        status: [],
+        categories: [],
+        search: ''
+    };
+    
+    // Filter toggle
     filterToggle?.addEventListener('click', function(e) {
         e.stopPropagation();
-        filterMenu.classList.toggle('show');
-        filterToggle.classList.toggle('active', filterMenu.classList.contains('show'));
+        const isVisible = filterMenu.style.display === 'block';
+        filterMenu.style.display = isVisible ? 'none' : 'block';
+        filterToggle.classList.toggle('active', !isVisible);
     });
     
-    document.addEventListener('click', function(e) {
-        if (!filterMenu.contains(e.target) && !filterToggle.contains(e.target)) {
-            filterMenu.classList.remove('show');
-            filterToggle.classList.remove('active');
-        }
-    });
-    
-    applyFiltersBtn?.addEventListener('click', () => {
-        filterMenu.classList.remove('show');
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function() {
+        filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
-        applyFilters();
     });
     
-    clearFiltersBtn?.addEventListener('click', () => {
-        document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(cb => {
-            cb.checked = cb.id.includes('-all');
-        });
-        searchInput.value = '';
-        applyFilters();
+    // Prevent closing when clicking inside the filter menu
+    filterMenu?.addEventListener('click', function(e) {
+        e.stopPropagation();
     });
     
-    searchInput?.addEventListener('input', applyFilters);
+    // Search functionality
+    searchInput?.addEventListener('input', function() {
+        currentFilters.search = this.value.toLowerCase();
+        filterStocks();
+    });
     
-    function applyFilters() {
-        const searchTerm = searchInput.value.toLowerCase();
-        const statusFilters = [];
-        const categoryFilters = [];
+    // Apply filters
+    applyFiltersBtn?.addEventListener('click', function() {
+        filterMenu.style.display = 'none';
+        filterToggle.classList.remove('active');
         
-        if (!document.getElementById('status-all').checked) {
-            if (document.getElementById('status-received').checked) statusFilters.push('Received');
-            if (document.getElementById('status-defective').checked) statusFilters.push('Defective');
-            if (document.getElementById('status-expired').checked) statusFilters.push('Expired');
+        // Update current filters based on selections
+        updateCurrentFilters();
+        
+        // Update active filters display
+        updateActiveFilters();
+        
+        // Filter stocks
+        filterStocks();
+    });
+    
+    // Clear filters
+    clearFiltersBtn?.addEventListener('click', function() {
+        // Clear all checkboxes
+        document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        
+        // Set default values
+        document.getElementById('status-all').checked = true;
+        document.getElementById('category-all').checked = true;
+        
+        // Clear search
+        searchInput.value = '';
+        
+        // Update current filters to defaults
+        currentFilters = {
+            status: [],
+            categories: [],
+            search: ''
+        };
+        
+        // Update active filters
+        updateActiveFilters();
+        
+        // Reset stock display
+        filterStocks();
+    });
+    
+    function updateCurrentFilters() {
+        // Update status
+        currentFilters.status = [];
+        if (document.getElementById('status-all').checked) {
+            currentFilters.status = ['Received', 'Defective', 'Expired'];
+        } else {
+            if (document.getElementById('status-received').checked) {
+                currentFilters.status.push('Received');
+            }
+            if (document.getElementById('status-defective').checked) {
+                currentFilters.status.push('Defective');
+            }
+            if (document.getElementById('status-expired').checked) {
+                currentFilters.status.push('Expired');
+            }
         }
         
-        if (!document.getElementById('category-all').checked) {
+        // Update categories
+        currentFilters.categories = [];
+        if (document.getElementById('category-all').checked) {
+            // Collect all category IDs
+            @foreach($categories as $cat)
+            currentFilters.categories.push('{{ $cat->CategoryID }}');
+            @endforeach
+        } else {
+            // Collect selected categories
             @foreach($categories as $cat)
             if (document.getElementById('category-{{ $cat->CategoryID }}')?.checked) {
-                categoryFilters.push('{{ $cat->CategoryID }}');
+                currentFilters.categories.push('{{ $cat->CategoryID }}');
             }
             @endforeach
         }
+    }
+    
+    function updateActiveFilters() {
+        // Clear existing filter tags
+        activeFilters.innerHTML = '';
         
+        // Check if we have any non-default filters
+        const hasCustomFilters = 
+            currentFilters.status.length !== 3 ||
+            currentFilters.categories.length !== {{ count($categories) }} ||
+            currentFilters.search !== '';
+        
+        if (!hasCustomFilters) {
+            // No custom filters applied, hide the active filters section
+            activeFilters.classList.remove('has-filters');
+            return;
+        }
+        
+        // Show active filters section
+        activeFilters.classList.add('has-filters');
+        
+        // Add status filter tags if not all are selected
+        if (currentFilters.status.length !== 3) {
+            currentFilters.status.forEach(status => {
+                const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
+                activeFilters.appendChild(statusTag);
+            });
+        }
+        
+        // Add category filter tags if not all are selected
+        if (currentFilters.categories.length !== {{ count($categories) }}) {
+            currentFilters.categories.forEach(catId => {
+                @foreach($categories as $cat)
+                if ('{{ $cat->CategoryID }}' === catId) {
+                    const catTag = createFilterTag(`Category: {{ $cat->CategoryName }}`, `category-{{ $cat->CategoryID }}`);
+                    activeFilters.appendChild(catTag);
+                }
+                @endforeach
+            });
+        }
+        
+        // Add search filter tag if not empty
+        if (currentFilters.search !== '') {
+            const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
+            activeFilters.appendChild(searchTag);
+        }
+    }
+    
+    function createFilterTag(text, filterType) {
+        const tag = document.createElement('div');
+        tag.className = 'filter-tag';
+        
+        const span = document.createElement('span');
+        span.textContent = text;
+        
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'filter-tag-remove';
+        removeBtn.setAttribute('data-filter', filterType);
+        removeBtn.innerHTML = '×';
+        removeBtn.addEventListener('click', function() {
+            removeFilter(filterType);
+        });
+        
+        tag.appendChild(span);
+        tag.appendChild(removeBtn);
+        
+        return tag;
+    }
+    
+    function removeFilter(filterType) {
+        // Remove the specific filter and update the UI
+        if (filterType.startsWith('status-')) {
+            const filterName = filterType.replace('status-', '');
+            const statusName = filterName.charAt(0).toUpperCase() + filterName.slice(1);
+            const index = currentFilters.status.indexOf(statusName);
+            if (index > -1) {
+                currentFilters.status.splice(index, 1);
+            }
+        } else if (filterType.startsWith('category-')) {
+            const catId = filterType.replace('category-', '');
+            const index = currentFilters.categories.indexOf(catId);
+            if (index > -1) {
+                currentFilters.categories.splice(index, 1);
+            }
+        } else if (filterType === 'search') {
+            currentFilters.search = '';
+            searchInput.value = '';
+        }
+        
+        // Update the checkboxes to reflect the change
+        updateFilterInputs();
+        
+        // Update active filters display
+        updateActiveFilters();
+        
+        // Refresh stock display
+        filterStocks();
+    }
+    
+    function updateFilterInputs() {
+        // Update status checkboxes
+        document.getElementById('status-all').checked = currentFilters.status.length === 3;
+        document.getElementById('status-received').checked = currentFilters.status.includes('Received');
+        document.getElementById('status-defective').checked = currentFilters.status.includes('Defective');
+        document.getElementById('status-expired').checked = currentFilters.status.includes('Expired');
+        
+        // Update category checkboxes
+        document.getElementById('category-all').checked = currentFilters.categories.length === {{ count($categories) }};
+    }
+    
+    function filterStocks() {
         const rows = tableBody.querySelectorAll('tr');
         let visibleCount = 0;
         
-        rows.forEach(row => {
+        for (let row of rows) {
             if (row.cells.length < 2) {
                 row.style.display = '';
                 visibleCount++;
-                return;
+                continue;
             }
             
             const text = row.textContent.toLowerCase();
             const status = row.dataset.status;
             const category = row.dataset.category;
             
-            const searchMatch = searchTerm === '' || text.includes(searchTerm);
-            const statusMatch = statusFilters.length === 0 || statusFilters.includes(status);
-            const categoryMatch = categoryFilters.length === 0 || categoryFilters.includes(category);
+            // Check search filter
+            const searchMatch = currentFilters.search === '' || text.includes(currentFilters.search);
             
-            row.style.display = (searchMatch && statusMatch && categoryMatch) ? '' : 'none';
-            if (searchMatch && statusMatch && categoryMatch) visibleCount++;
-        });
+            // Check status filter
+            const statusMatch = currentFilters.status.length === 0 || currentFilters.status.includes(status);
+            
+            // Check category filter
+            const categoryMatch = currentFilters.categories.length === 0 || currentFilters.categories.includes(category);
+            
+            // Show/hide row based on filters
+            if (searchMatch && statusMatch && categoryMatch) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        }
+        
+        // Update total count
+        document.getElementById('totalCount').textContent = visibleCount;
     }
+    
+    // Initialize filtering
+    filterStocks();
     
     // ========== HELPER FUNCTIONS ==========
     function showAlert(type, message) {
@@ -1585,11 +1928,11 @@ document.addEventListener('DOMContentLoaded', function() {
         
         let statusBadge = '';
         if (stock.ProdStatus === 'Received') {
-            statusBadge = '<span class="badge bg-success">Received</span>';
+            statusBadge = '<span class="status-badge status-received">Received</span>';
         } else if (stock.ProdStatus === 'Defective') {
-            statusBadge = '<span class="badge bg-danger">Defective</span>';
+            statusBadge = '<span class="status-badge status-defective">Defective</span>';
         } else if (stock.ProdStatus === 'Expired') {
-            statusBadge = '<span class="badge bg-warning text-dark">Expired</span>';
+            statusBadge = '<span class="status-badge status-expired">Expired</span>';
         } else {
             statusBadge = `<span class="badge bg-secondary">${stock.ProdStatus}</span>`;
         }
@@ -1719,356 +2062,344 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
     }
     
-// ========== EDIT STOCK MODAL FUNCTIONALITY ==========
-let currentEditStockId = null;
-let originalEditQty = 0;
-let currentEditStatus = 'Received';
-
-// Edit button click handler
-document.addEventListener('click', e => {
-    if (e.target.closest('.edit-stock')) {
-        const btn = e.target.closest('.edit-stock');
-        currentEditStockId = btn.dataset.stockId;
-        
-        // Get product details from the row
-        const row = btn.closest('tr');
-        const productName = btn.dataset.productName;
-        const currentQty = btn.dataset.currentQty;
-        
-        // Store original values
-        originalEditQty = parseInt(currentQty);
-        
-        // Populate basic fields
-        document.getElementById('editProductName').value = productName;
-        document.getElementById('editQty').value = currentQty;
-        
-        // Fetch complete stock details via AJAX
-        fetchStockDetailsForEdit(currentEditStockId);
-    }
-});
-
-// Fetch stock details for editing
-function fetchStockDetailsForEdit(stockId) {
-    // Show loading state
-    const editModal = new bootstrap.Modal(document.getElementById('editStockModal'));
-    editModal.show();
+    // ========== EDIT STOCK MODAL FUNCTIONALITY ==========
+    let currentEditStockId = null;
+    let originalEditQty = 0;
+    let currentEditStatus = 'Received';
     
-    // Set loading message
-    document.getElementById('editProductName').value = 'Loading...';
-    
-    fetch(`/admin/stockin/${stockId}`, {
-        headers: { 
-            'X-Requested-With': 'XMLHttpRequest', 
-            'Accept': 'application/json' 
+    // Edit button click handler
+    document.addEventListener('click', e => {
+        if (e.target.closest('.edit-stock')) {
+            const btn = e.target.closest('.edit-stock');
+            currentEditStockId = btn.dataset.stockId;
+            
+            // Get product details from the row
+            const productName = btn.dataset.productName;
+            const currentQty = btn.dataset.currentQty;
+            
+            // Store original values
+            originalEditQty = parseInt(currentQty);
+            
+            // Populate basic fields
+            document.getElementById('editProductName').value = productName;
+            document.getElementById('editQty').value = currentQty;
+            
+            // Fetch complete stock details via AJAX
+            fetchStockDetailsForEdit(currentEditStockId);
         }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            populateEditForm(data);
-        } else {
-            showAlert('danger', data.error || 'Error loading stock details');
-            editModal.hide();
-        }
-    })
-    .catch(error => {
-        console.error('Error loading stock details:', error);
-        showAlert('danger', 'Failed to load stock details');
-        editModal.hide();
     });
-}
-
-// Populate the edit form with data
-function populateEditForm(data) {
-    const stock = data.stock_in;
-    const product = data.product;
-    const pricing = data.pricing;
-    const category = product?.category;
     
-    // Set form action
-    document.getElementById('editStockForm').action = `/admin/stockin/${currentEditStockId}`;
-    
-    // Populate product info
-    document.getElementById('editProductName').value = product?.ProductName || 'N/A';
-    document.getElementById('editProductId').value = product?.ProductID || '';
-    document.getElementById('editSkuDisplay').value = product?.SKUNumber || 'N/A';
-    document.getElementById('editSupplierDisplay').textContent = product?.supplier?.SupplierName || 'No Supplier';
-    document.getElementById('editSupplierId').value = product?.supplier?.SupplierID || '';
-    
-    // Store category info
-    const categoryId = category?.CategoryID || '';
-    const categoryName = category?.CategoryName || '';
-    document.getElementById('editCategoryId').value = categoryId;
-    
-    // Handle conditional fields based on category
-    handleEditConditionalFields(categoryId, categoryName, product);
-    
-    // Populate conditional fields if they exist
-    if (stock.ExpirationDate) {
-        document.getElementById('editExpirationDate').value = stock.ExpirationDate.split('T')[0];
-    }
-    if (product?.Size) {
-        document.getElementById('editSizeInput').value = product.Size;
-    }
-    if (product?.Type) {
-        document.getElementById('editTypeInput').value = product.Type;
+    // Fetch stock details for editing
+    function fetchStockDetailsForEdit(stockId) {
+        // Show loading state
+        const editModal = new bootstrap.Modal(document.getElementById('editStockModal'));
+        editModal.show();
+        
+        // Set loading message
+        document.getElementById('editProductName').value = 'Loading...';
+        
+        fetch(`/admin/stockin/${stockId}`, {
+            headers: { 
+                'X-Requested-With': 'XMLHttpRequest', 
+                'Accept': 'application/json' 
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                populateEditForm(data);
+            } else {
+                showAlert('danger', data.error || 'Error loading stock details');
+                editModal.hide();
+            }
+        })
+        .catch(error => {
+            console.error('Error loading stock details:', error);
+            showAlert('danger', 'Failed to load stock details');
+            editModal.hide();
+        });
     }
     
-    // Populate quantity and dates
-    document.getElementById('editQty').value = stock.Qty;
-    document.getElementById('editDateReceived').value = stock.DateRcvd ? stock.DateRcvd.replace(' ', 'T').substring(0, 16) : '';
+    // Populate the edit form with data
+    function populateEditForm(data) {
+        const stock = data.stock_in;
+        const product = data.product;
+        const pricing = data.pricing;
+        const category = product?.category;
+        
+        // Set form action
+        document.getElementById('editStockForm').action = `/admin/stockin/${currentEditStockId}`;
+        
+        // Populate product info
+        document.getElementById('editProductName').value = product?.ProductName || 'N/A';
+        document.getElementById('editProductId').value = product?.ProductID || '';
+        document.getElementById('editSkuDisplay').value = product?.SKUNumber || 'N/A';
+        document.getElementById('editSupplierDisplay').textContent = product?.supplier?.SupplierName || 'No Supplier';
+        document.getElementById('editSupplierId').value = product?.supplier?.SupplierID || '';
+        
+        // Store category info
+        const categoryId = category?.CategoryID || '';
+        const categoryName = category?.CategoryName || '';
+        document.getElementById('editCategoryId').value = categoryId;
+        
+        // Handle conditional fields based on category
+        handleEditConditionalFields(categoryId, categoryName, product);
+        
+        // Populate conditional fields if they exist
+        if (stock.ExpirationDate) {
+            document.getElementById('editExpirationDate').value = stock.ExpirationDate.split('T')[0];
+        }
+        if (product?.Size) {
+            document.getElementById('editSizeInput').value = product.Size;
+        }
+        if (product?.Type) {
+            document.getElementById('editTypeInput').value = product.Type;
+        }
+        
+        // Populate quantity and dates
+        document.getElementById('editQty').value = stock.Qty;
+        document.getElementById('editDateReceived').value = stock.DateRcvd ? stock.DateRcvd.replace(' ', 'T').substring(0, 16) : '';
+        
+        // Populate product stock info
+        document.getElementById('editProductStock').textContent = product?.StockQty || 0;
+        document.getElementById('editReorderLevel').value = product?.ReorderLevel || 10;
+        document.getElementById('editReorderLevelDisplay').textContent = product?.ReorderLevel || 10;
+        
+        // Populate status
+        document.getElementById('editProdStatusSelect').value = stock.ProdStatus;
+        currentEditStatus = stock.ProdStatus;
+        
+        // Populate pricing
+        document.getElementById('editCostPrice').value = pricing?.OriginalPrice || 0;
+        document.getElementById('editMarkupRate').value = pricing?.MarkupRate || 30;
+        calculateEditRetailPrice();
+        
+        // Calculate stock after update
+        calculateEditStockAfterUpdate();
+    }
     
-    // Populate product stock info
-    document.getElementById('editProductStock').textContent = product?.StockQty || 0;
-    document.getElementById('editReorderLevel').value = product?.ReorderLevel || 10;
-    document.getElementById('editReorderLevelDisplay').textContent = product?.ReorderLevel || 10;
+    // Handle conditional fields in edit modal
+    function handleEditConditionalFields(categoryId, categoryName, product) {
+        // Hide all conditional fields first
+        hideAllEditConditionalFields();
+        
+        if (!categoryName) return;
+        
+        const lowerName = categoryName.toLowerCase();
+        
+        // Beauty & Skincare category (show expiration date)
+        if (categoryId == '3' || lowerName.includes('beauty') || lowerName.includes('skincare')) {
+            document.getElementById('editExpirationField').style.display = 'block';
+        }
+        
+        // RTW/Clothing category (show size)
+        if (lowerName.includes('rtw') || lowerName.includes('clothing') || lowerName.includes('apparel')) {
+            document.getElementById('editSizeField').style.display = 'block';
+        }
+        
+        // Jewelry, Accessories, School Supplies, Bags category (show type)
+        const typeCategories = ['jewelry', 'accessories', 'school supplies', 'bags', 'stationery'];
+        if (typeCategories.some(cat => lowerName.includes(cat))) {
+            document.getElementById('editTypeField').style.display = 'block';
+        }
+    }
     
-    // Populate status
-    document.getElementById('editProdStatusSelect').value = stock.ProdStatus;
-    currentEditStatus = stock.ProdStatus;
+    function hideAllEditConditionalFields() {
+        document.getElementById('editExpirationField').style.display = 'none';
+        document.getElementById('editSizeField').style.display = 'none';
+        document.getElementById('editTypeField').style.display = 'none';
+    }
     
-    // Populate pricing
-    document.getElementById('editCostPrice').value = pricing?.OriginalPrice || 0;
-    document.getElementById('editMarkupRate').value = pricing?.MarkupRate || 30;
-    calculateEditRetailPrice();
+    // Calculate retail price for edit modal
+    function calculateEditRetailPrice() {
+        const cost = parseFloat(document.getElementById('editCostPrice').value) || 0;
+        const markup = parseFloat(document.getElementById('editMarkupRate').value) || 0;
+        
+        if (cost > 0 && markup >= 0) {
+            const retail = cost + (cost * markup / 100);
+            document.getElementById('editRetailPriceDisplay').value = '₱' + retail.toFixed(2);
+            document.getElementById('editRetailPriceHidden').value = retail.toFixed(2);
+            document.getElementById('editCostSummary').textContent = '₱' + cost.toFixed(2);
+            document.getElementById('editMarkupSummary').textContent = markup + '%';
+            document.getElementById('editRetailSummary').textContent = '₱' + retail.toFixed(2);
+        } else {
+            document.getElementById('editRetailPriceDisplay').value = '';
+            document.getElementById('editRetailPriceHidden').value = '';
+            document.getElementById('editCostSummary').textContent = '₱0.00';
+            document.getElementById('editMarkupSummary').textContent = '0%';
+            document.getElementById('editRetailSummary').textContent = '₱0.00';
+        }
+    }
     
     // Calculate stock after update
-    calculateEditStockAfterUpdate();
-}
-
-// Handle conditional fields in edit modal
-function handleEditConditionalFields(categoryId, categoryName, product) {
-    // Hide all conditional fields first
-    hideAllEditConditionalFields();
-    
-    if (!categoryName) return;
-    
-    const lowerName = categoryName.toLowerCase();
-    
-    // Beauty & Skincare category (show expiration date)
-    if (categoryId == '3' || lowerName.includes('beauty') || lowerName.includes('skincare')) {
-        document.getElementById('editExpirationField').style.display = 'block';
-    }
-    
-    // RTW/Clothing category (show size)
-    if (lowerName.includes('rtw') || lowerName.includes('clothing') || lowerName.includes('apparel')) {
-        document.getElementById('editSizeField').style.display = 'block';
-    }
-    
-    // Jewelry, Accessories, School Supplies, Bags category (show type)
-    const typeCategories = ['jewelry', 'accessories', 'school supplies', 'bags', 'stationery'];
-    if (typeCategories.some(cat => lowerName.includes(cat))) {
-        document.getElementById('editTypeField').style.display = 'block';
-    }
-}
-
-function hideAllEditConditionalFields() {
-    document.getElementById('editExpirationField').style.display = 'none';
-    document.getElementById('editSizeField').style.display = 'none';
-    document.getElementById('editTypeField').style.display = 'none';
-}
-
-// Calculate retail price for edit modal
-function calculateEditRetailPrice() {
-    const cost = parseFloat(document.getElementById('editCostPrice').value) || 0;
-    const markup = parseFloat(document.getElementById('editMarkupRate').value) || 0;
-    
-    if (cost > 0 && markup >= 0) {
-        const retail = cost + (cost * markup / 100);
-        document.getElementById('editRetailPriceDisplay').value = '₱' + retail.toFixed(2);
-        document.getElementById('editRetailPriceHidden').value = retail.toFixed(2);
-        document.getElementById('editCostSummary').textContent = '₱' + cost.toFixed(2);
-        document.getElementById('editMarkupSummary').textContent = markup + '%';
-        document.getElementById('editRetailSummary').textContent = '₱' + retail.toFixed(2);
-    } else {
-        document.getElementById('editRetailPriceDisplay').value = '';
-        document.getElementById('editRetailPriceHidden').value = '';
-        document.getElementById('editCostSummary').textContent = '₱0.00';
-        document.getElementById('editMarkupSummary').textContent = '0%';
-        document.getElementById('editRetailSummary').textContent = '₱0.00';
-    }
-}
-
-// Calculate stock after update
-function calculateEditStockAfterUpdate() {
-    const currentProductStock = parseInt(document.getElementById('editProductStock').textContent) || 0;
-    const newQty = parseInt(document.getElementById('editQty').value) || 0;
-    const reorderLevel = parseInt(document.getElementById('editReorderLevelDisplay').textContent) || 10;
-    const status = document.getElementById('editProdStatusSelect').value;
-    
-    // Calculate stock adjustment
-    let newProductStock = currentProductStock;
-    
-    if (status === 'Received') {
-        if (currentEditStatus === 'Received') {
-            // Both old and new are "Received" - adjust by difference
-            newProductStock = currentProductStock + (newQty - originalEditQty);
-        } else if (currentEditStatus !== 'Received') {
-            // Old was not Received, new is Received - add new quantity
-            newProductStock = currentProductStock + newQty;
-        }
-    } else {
-        if (currentEditStatus === 'Received') {
-            // Old was Received, new is not Received - subtract original quantity
-            newProductStock = currentProductStock - originalEditQty;
-        }
-        // If neither old nor new is Received, stock doesn't change
-    }
-    
-    // Update display
-    document.getElementById('editAfterUpdate').textContent = Math.max(0, newProductStock);
-    
-    // Check low stock warning
-    if (status === 'Received' && newProductStock <= reorderLevel) {
-        document.getElementById('editReorderAlert').style.display = 'flex';
-        if (newProductStock === 0) {
-            document.getElementById('editReorderText').textContent = 'Product will be OUT OF STOCK after this update!';
-        } else if (newProductStock < reorderLevel) {
-            document.getElementById('editReorderText').textContent = `Stock will be BELOW reorder level (${reorderLevel} units) after updating.`;
+    function calculateEditStockAfterUpdate() {
+        const currentProductStock = parseInt(document.getElementById('editProductStock').textContent) || 0;
+        const newQty = parseInt(document.getElementById('editQty').value) || 0;
+        const reorderLevel = parseInt(document.getElementById('editReorderLevelDisplay').textContent) || 10;
+        const status = document.getElementById('editProdStatusSelect').value;
+        
+        // Calculate stock adjustment
+        let newProductStock = currentProductStock;
+        
+        if (status === 'Received') {
+            if (currentEditStatus === 'Received') {
+                // Both old and new are "Received" - adjust by difference
+                newProductStock = currentProductStock + (newQty - originalEditQty);
+            } else if (currentEditStatus !== 'Received') {
+                // Old was not Received, new is Received - add new quantity
+                newProductStock = currentProductStock + newQty;
+            }
         } else {
-            document.getElementById('editReorderText').textContent = `Stock will be AT reorder level (${reorderLevel} units) after updating.`;
+            if (currentEditStatus === 'Received') {
+                // Old was Received, new is not Received - subtract original quantity
+                newProductStock = currentProductStock - originalEditQty;
+            }
+            // If neither old nor new is Received, stock doesn't change
         }
-        document.getElementById('editAfterUpdate').className = 'fs-5 text-danger';
-    } else {
-        document.getElementById('editReorderAlert').style.display = 'none';
-        document.getElementById('editAfterUpdate').className = 'fs-5 text-primary';
-    }
-}
-
-// Event listeners for edit modal calculations
-document.getElementById('editQty')?.addEventListener('input', calculateEditStockAfterUpdate);
-document.getElementById('editProdStatusSelect')?.addEventListener('change', function() {
-    currentEditStatus = this.value;
-    calculateEditStockAfterUpdate();
-});
-document.getElementById('editReorderLevel')?.addEventListener('input', function() {
-    const value = this.value || 10;
-    document.getElementById('editReorderLevelDisplay').textContent = value;
-    calculateEditStockAfterUpdate();
-});
-document.getElementById('editCostPrice')?.addEventListener('input', calculateEditRetailPrice);
-document.getElementById('editMarkupRate')?.addEventListener('input', calculateEditRetailPrice);
-
-// Edit form submission
-document.getElementById('editStockForm')?.addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const form = this;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
-    
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
-    submitBtn.disabled = true;
-    
-    // Get all form data
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
-    
-    // Include _method for Laravel
-    data._method = 'PUT';
-    
-    fetch(form.action, {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => {
-        if (!response.ok) {
-            return response.json().then(err => { throw err; });
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data.success) {
-            // Update the row in the table
-            updateStockRow(currentEditStockId, data.updatedStock || data.stock_in);
-            
-            showAlert('success', data.message || 'Stock updated successfully!');
-            
-            // Close modal
-            bootstrap.Modal.getInstance(document.getElementById('editStockModal')).hide();
-            
-            // Refresh page after 1.5 seconds to show updated data
-            setTimeout(() => {
-                window.location.reload();
-            }, 1500);
+        
+        // Update display
+        document.getElementById('editAfterUpdate').textContent = Math.max(0, newProductStock);
+        
+        // Check low stock warning
+        if (status === 'Received' && newProductStock <= reorderLevel) {
+            document.getElementById('editReorderAlert').style.display = 'flex';
+            if (newProductStock === 0) {
+                document.getElementById('editReorderText').textContent = 'Product will be OUT OF STOCK after this update!';
+            } else if (newProductStock < reorderLevel) {
+                document.getElementById('editReorderText').textContent = `Stock will be BELOW reorder level (${reorderLevel} units) after updating.`;
+            } else {
+                document.getElementById('editReorderText').textContent = `Stock will be AT reorder level (${reorderLevel} units) after updating.`;
+            }
+            document.getElementById('editAfterUpdate').className = 'fs-5 text-danger';
         } else {
-            showAlert('danger', data.error || 'Update failed');
+            document.getElementById('editReorderAlert').style.display = 'none';
+            document.getElementById('editAfterUpdate').className = 'fs-5 text-primary';
         }
-    })
-    .catch(error => {
-        console.error('Update error:', error);
-        showAlert('danger', error.error || error.message || 'Update failed');
-    })
-    .finally(() => {
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
+    }
+    
+    // Event listeners for edit modal calculations
+    document.getElementById('editQty')?.addEventListener('input', calculateEditStockAfterUpdate);
+    document.getElementById('editProdStatusSelect')?.addEventListener('change', function() {
+        currentEditStatus = this.value;
+        calculateEditStockAfterUpdate();
     });
-});
-
-// Function to update table row after edit
-function updateStockRow(stockId, updatedData) {
-    const row = document.getElementById(`stock-row-${stockId}`);
-    if (!row) return;
+    document.getElementById('editReorderLevel')?.addEventListener('input', function() {
+        const value = this.value || 10;
+        document.getElementById('editReorderLevelDisplay').textContent = value;
+        calculateEditStockAfterUpdate();
+    });
+    document.getElementById('editCostPrice')?.addEventListener('input', calculateEditRetailPrice);
+    document.getElementById('editMarkupRate')?.addEventListener('input', calculateEditRetailPrice);
     
-    // Update quantity cell
-    if (row.cells[2]) {
-        row.cells[2].innerHTML = `<span class="badge bg-primary fs-6">${updatedData.Qty}</span>`;
-    }
-    
-    // Update edit button data attribute
-    const editButton = row.querySelector('.edit-stock');
-    if (editButton) {
-        editButton.dataset.currentQty = updatedData.Qty;
-    }
-    
-    // Update status cell
-    if (row.cells[3]) {
-        let statusBadge = '';
-        if (updatedData.ProdStatus === 'Received') {
-            statusBadge = '<span class="status-badge status-received">Good</span>';
-        } else if (updatedData.ProdStatus === 'Defective') {
-            statusBadge = '<span class="status-badge status-defective">Damaged</span>';
-        } else if (updatedData.ProdStatus === 'Expired') {
-            statusBadge = '<span class="status-badge status-expired">Expired</span>';
-        } else {
-            statusBadge = `<span class="badge bg-secondary">${updatedData.ProdStatus}</span>`;
-        }
-        row.cells[3].innerHTML = statusBadge;
-        row.dataset.status = updatedData.ProdStatus;
-    }
-    
-    // Update date cell
-    if (row.cells[4] && updatedData.DateRcvd) {
-        const date = new Date(updatedData.DateRcvd);
-        row.cells[4].textContent = date.toLocaleDateString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            year: 'numeric' 
+    // Edit form submission
+    document.getElementById('editStockForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const form = this;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
+        submitBtn.disabled = true;
+        
+        // Get all form data
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Include _method for Laravel
+        data._method = 'PUT';
+        
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => { throw err; });
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Update the row in the table
+                updateStockRow(currentEditStockId, data.updatedStock || data.stock_in);
+                
+                showAlert('success', data.message || 'Stock updated successfully!');
+                
+                // Close modal
+                bootstrap.Modal.getInstance(document.getElementById('editStockModal')).hide();
+                
+                // Refresh page after 1.5 seconds to show updated data
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } else {
+                showAlert('danger', data.error || 'Update failed');
+            }
+        })
+        .catch(error => {
+            console.error('Update error:', error);
+            showAlert('danger', error.error || error.message || 'Update failed');
+        })
+        .finally(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
         });
+    });
+    
+    // Function to update table row after edit
+    function updateStockRow(stockId, updatedData) {
+        const row = document.getElementById(`stock-row-${stockId}`);
+        if (!row) return;
+        
+        // Update quantity cell
+        if (row.cells[2]) {
+            row.cells[2].innerHTML = `<span class="badge bg-primary fs-6">${updatedData.Qty}</span>`;
+        }
+        
+        // Update edit button data attribute
+        const editButton = row.querySelector('.edit-stock');
+        if (editButton) {
+            editButton.dataset.currentQty = updatedData.Qty;
+        }
+        
+        // Update status cell
+        if (row.cells[3]) {
+            let statusBadge = '';
+            if (updatedData.ProdStatus === 'Received') {
+                statusBadge = '<span class="status-badge status-received">Received</span>';
+            } else if (updatedData.ProdStatus === 'Defective') {
+                statusBadge = '<span class="status-badge status-defective">Defective</span>';
+            } else if (updatedData.ProdStatus === 'Expired') {
+                statusBadge = '<span class="status-badge status-expired">Expired</span>';
+            } else {
+                statusBadge = `<span class="badge bg-secondary">${updatedData.ProdStatus}</span>`;
+            }
+            row.cells[3].innerHTML = statusBadge;
+            row.dataset.status = updatedData.ProdStatus;
+        }
+        
+        // Update date cell
+        if (row.cells[4] && updatedData.DateRcvd) {
+            const date = new Date(updatedData.DateRcvd);
+            row.cells[4].textContent = date.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric' 
+            });
+        }
+        
+        // Re-apply filters
+        filterStocks();
     }
     
-    // Re-apply filters
-    applyFilters();
-}    
     // ========== DELETE STOCK FUNCTIONALITY ==========
     let currentStockIdToDelete = null;
-    
-    // Debug: Check all delete buttons on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        console.log('=== DEBUG: Checking delete buttons ===');
-        document.querySelectorAll('.delete-stock').forEach((btn, index) => {
-            console.log(`Delete button ${index}:`, {
-                dataset: btn.dataset,
-                hasDataStockId: !!btn.dataset.stockId,
-                hasDataId: !!btn.dataset.id
-            });
-        });
-    });
     
     // Add event listeners to delete buttons
     document.addEventListener('click', function(e) {
@@ -2085,19 +2416,10 @@ function updateStockRow(stockId, updatedData) {
                 button.getAttribute('data-stock-id') ||
                 button.getAttribute('data-id');
             
-            console.log('Delete clicked, Stock ID:', currentStockIdToDelete);
-            
             if (!currentStockIdToDelete) {
                 console.error('No stock ID found on delete button');
-                console.log('Button HTML:', button.outerHTML);
                 showAlert('danger', 'Error: Could not identify stock record');
                 return;
-            }
-            
-            // Update modal display with stock ID
-            const deleteIdDisplay = document.getElementById('deleteStockIdDisplay');
-            if (deleteIdDisplay) {
-                deleteIdDisplay.textContent = currentStockIdToDelete;
             }
             
             // Show the confirmation modal
@@ -2123,9 +2445,6 @@ function updateStockRow(stockId, updatedData) {
         // Get CSRF token
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         
-        console.log('Deleting stock ID:', currentStockIdToDelete);
-        console.log('URL:', `/admin/stockin/${currentStockIdToDelete}`);
-        
         // Send DELETE request using AJAX
         fetch(`/admin/stockin/${currentStockIdToDelete}`, {
             method: 'DELETE',
@@ -2136,15 +2455,12 @@ function updateStockRow(stockId, updatedData) {
             }
         })
         .then(response => {
-            console.log('Response status:', response.status);
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
             return response.json();
         })
         .then(data => {
-            console.log('Response data:', data);
-            
             if (data.success) {
                 // Remove the row from the table
                 const row = document.getElementById(`stock-row-${currentStockIdToDelete}`);
@@ -2179,20 +2495,17 @@ function updateStockRow(stockId, updatedData) {
                                 <td colspan="6" class="text-center py-5 text-muted">
                                     <i class="fas fa-box-open fa-2x mb-3"></i>
                                     <h5>No stock records found</h5>
-                                    <p class="mb-0">Add your first stock record using the "Add Stock" button</p>
+                                    <p class="mb-0">Add your first stock record using the "New Stock In" button</p>
                                 </td>
                             </tr>
                         `;
                     }
                 }, 100);
                 
-                // OPTION 1: Refresh the page after 2 seconds to get latest data
+                // Refresh the page after 2 seconds to get latest data
                 setTimeout(() => {
                     window.location.reload();
                 }, 2000);
-                
-                // OPTION 2: Or fetch latest stock data without page refresh (more advanced)
-                // fetchLatestStockData();
                 
             } else {
                 showAlert('danger', data.error || 'Failed to delete stock record');
@@ -2210,78 +2523,13 @@ function updateStockRow(stockId, updatedData) {
         });
     });
     
-    // OPTIONAL: Function to fetch latest stock data without page refresh
-    function fetchLatestStockData() {
-        fetch('/admin/stockin', {
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'text/html',
-            }
-        })
-        .then(response => response.text())
-        .then(html => {
-            // Parse the HTML to extract just the table body
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            const newTableBody = doc.getElementById('stockTableBody');
-            
-            if (newTableBody) {
-                // Replace the table body with fresh data
-                document.getElementById('stockTableBody').innerHTML = newTableBody.innerHTML;
-                
-                // Re-attach event listeners to new buttons
-                attachEventListenersToNewRows();
-            }
-        })
-        .catch(error => {
-            console.error('Error fetching latest data:', error);
-        });
-    }
-    
-    function attachEventListenersToNewRows() {
-        // Re-attach event listeners to new delete buttons
-        document.querySelectorAll('.delete-stock').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                const button = e.target.closest('.delete-stock');
-                currentStockIdToDelete = button.dataset.stockId || button.dataset.id;
-                
-                if (currentStockIdToDelete) {
-                    const deleteModal = new bootstrap.Modal(document.getElementById('deleteStockModal'));
-                    deleteModal.show();
-                }
-            });
-        });
-        
-        // Re-attach event listeners to edit buttons
-        document.querySelectorAll('.edit-stock').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                const button = e.target.closest('.edit-stock');
-                currentEditStockId = button.dataset.stockId;
-                document.getElementById('editProductName').value = button.dataset.productName;
-                document.getElementById('editCurrentQty').value = button.dataset.currentQty;
-                document.getElementById('editNewQty').value = button.dataset.currentQty;
-                document.getElementById('editStockForm').action = `/admin/stockin/${currentEditStockId}`;
-                new bootstrap.Modal(document.getElementById('editStockModal')).show();
-            });
-        });
-        
-        // Re-attach event listeners to view buttons
-        document.querySelectorAll('.view-stock').forEach(btn => {
-            btn.addEventListener('click', function() {
-                loadStockDetails(this.dataset.stockId);
-            });
-        });
-    }
-    
     // Auto-hide alerts after 5 seconds
     setTimeout(() => {
         document.querySelectorAll('.alert:not(.alert-warning):not(.alert-info)').forEach(alert => {
             bootstrap.Alert.getOrCreateInstance(alert).close();
         });
     }, 5000);
-});</script>
+});
+</script>
 </body>
 </html>

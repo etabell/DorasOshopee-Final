@@ -516,6 +516,18 @@
     .badge-info { background: rgba(23, 162, 184, 0.12); color: var(--info-color); }
     .badge-primary { background: rgba(59, 49, 131, 0.12); color: var(--primary-color); }
     
+    /* Unit Sold Badge - Updated to match theme color */
+    .unit-sold-badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+      background: rgba(59, 49, 131, 0.12);
+      color: var(--primary-color);
+      border: 1px solid rgba(59, 49, 131, 0.2);
+    }
+    
     /* ===== RESPONSIVE DESIGN ===== */
     @media (max-width: 1200px) {
       .stats-grid {
@@ -993,7 +1005,7 @@
                     </td>
                     <td>{{ $category }}</td>
                     <td class="text-end">
-                      <span class="badge bg-primary rounded-pill">{{ $totalSold }}</span>
+                      <span class="unit-sold-badge">{{ $totalSold }}</span>
                     </td>
                     <td class="text-end">
                       <span class="status-badge {{ $stockClass }}">{{ $stockQty }}</span>
@@ -1366,7 +1378,7 @@
           </td>
           <td>${product.category}</td>
           <td class="text-end">
-            <span class="badge bg-primary rounded-pill">${product.sold}</span>
+            <span class="unit-sold-badge">${product.sold}</span>
           </td>
           <td class="text-end">
             <span class="status-badge ${stockClass}">${product.stock}</span>
@@ -1484,12 +1496,12 @@
     
     toast.innerHTML = `
       <div class="toast show" role="alert" style="min-width: 250px;">
-        <div class="toast-header bg-primary text-white">
+        <div class="toast-header" style="background-color: #3b3183; color: white;">
           <strong class="me-auto">Dashboard Updated</strong>
           <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.remove()"></button>
         </div>
         <div class="toast-body">
-          <i class="fas fa-check-circle text-success me-2"></i>${message}
+          <i class="fas fa-check-circle me-2" style="color: #3b3183;"></i>${message}
         </div>
       </div>
     `;
@@ -1512,12 +1524,12 @@
     
     toast.innerHTML = `
       <div class="toast show" role="alert" style="min-width: 250px;">
-        <div class="toast-header bg-danger text-white">
+        <div class="toast-header" style="background-color: #e05252; color: white;">
           <strong class="me-auto">Error</strong>
           <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.remove()"></button>
         </div>
         <div class="toast-body">
-          <i class="fas fa-times-circle me-2"></i>${message}
+          <i class="fas fa-times-circle me-2" style="color: #e05252;"></i>${message}
         </div>
       </div>
     `;

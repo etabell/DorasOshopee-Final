@@ -17,37 +17,127 @@
       --light-bg: #f5f7fb;
       --card-shadow: 0 2px 4px rgba(0,0,0,0.04);
     }
-    body { font-family: 'Poppins', sans-serif; background: var(--light-bg); padding-top: 0; }
-    /* Sidebar */
-    .sidebar {
-      min-width: 220px; max-width: 220px; background: #fff;
-      border-right: 1px solid #eef2f7; height: 100vh; position: fixed;
-      top: 0; left: 0; padding: 22px; display: flex; flex-direction: column;
-      overflow: hidden; transition: all 0.3s ease; z-index: 1000;
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      background: var(--light-bg);
+      padding-top: 0;
     }
-    .sidebar.mobile-open { transform: translateX(0); }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-shrink: 0; }
-    .brand img { width: 100px; height: auto; object-fit: contain; }
-    .sidebar .nav-link {
-      color: #5b5f72; padding: 10px 8px; border-radius: 10px;
-      font-size: 0.95rem; display: flex; align-items: center;
+    
+    /* Sidebar */
+    .sidebar { 
+      min-width: 220px; 
+      max-width: 220px; 
+      background: #fff; 
+      border-right: 1px solid #eef2f7; 
+      height: 100vh; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .brand { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      margin-bottom: 18px; 
+      flex-shrink: 0; 
+    }
+    
+    .brand img { 
+      width: 100px; 
+      height: auto; 
+      object-fit: contain;
+    }
+    
+    .sidebar .nav-link { 
+      color: #5b5f72; 
+      padding: 10px 8px; 
+      border-radius: 10px; 
+      font-size: 0.95rem; 
+      display: flex; 
+      align-items: center;
       transition: all 0.2s ease;
     }
-    .sidebar .nav-link.active { background: #efeaff; color: var(--primary-color); font-weight: 600; }
-    .sidebar .nav-link:hover { background: #f8f9fa; }
-    .sidebar .nav-link i { width: 20px; margin-right: 10px; text-align: center; }
-    .sidebar-nav { flex: 1; overflow-y: auto; overflow-x: hidden; margin-top: 18px; }
-    .nav.flex-column.ms-3 { border-left: 2px solid #eef2f7; margin-left: 12px !important; padding-left: 8px; }
-    .nav.flex-column.ms-3 .nav-link { padding: 10px 12px; font-size: 0.9rem; border-radius: 6px; }
+    
+    .sidebar .nav-link.active { 
+      background: #efeaff; 
+      color: var(--primary-color); 
+      font-weight: 600; 
+    }
+    
+    .sidebar .nav-link:hover { 
+      background: #f8f9fa; 
+    }
+    
+    .sidebar .nav-link i { 
+      width: 20px; 
+      margin-right: 10px; 
+      text-align: center; 
+    }
+    
+    .sidebar-nav { 
+      flex: 1; 
+      overflow-y: auto; 
+      overflow-x: hidden; 
+      margin-top: 18px; 
+    }
+    
+    .nav.flex-column.ms-3 { 
+      border-left: 2px solid #eef2f7; 
+      margin-left: 12px !important; 
+      padding-left: 8px; 
+    }
+    
+    .nav.flex-column.ms-3 .nav-link { 
+      padding: 10px 12px; 
+      font-size: 0.9rem; 
+      border-radius: 6px; 
+    }
+    
     /* Mobile sidebar toggle */
-    .sidebar-toggle { display: none; position: fixed; top: 15px; left: 15px; z-index: 1001;
-      background: var(--primary-color); color: white; border: none; border-radius: 8px;
-      width: 40px; height: 40px; font-size: 1.2rem; }
-    .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.5); z-index: 999; }
-    .sidebar-overlay.active { display: block; }
+    .sidebar-toggle { 
+      display: none; 
+      position: fixed; 
+      top: 15px; 
+      left: 15px; 
+      z-index: 1001;
+      background: var(--primary-color); 
+      color: white; 
+      border: none; 
+      border-radius: 8px;
+      width: 40px; 
+      height: 40px; 
+      font-size: 1.2rem; 
+    }
+    
+    .sidebar-overlay { 
+      display: none; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      background: rgba(0,0,0,0.5); 
+      z-index: 999; 
+    }
+    
+    .sidebar-overlay.active { 
+      display: block; 
+    }
+    
     /* Main content */
-    .content-wrap { margin-left: 240px; padding: 28px; transition: all 0.3s ease; }
+    .content-wrap { 
+      margin-left: 240px; 
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+    
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -56,606 +146,748 @@
       margin-bottom: 22px;
       align-items: flex-start;
     }
-    .page-title-section h4 { margin-bottom: 4px; }
-          
-    /* User section */
-    .user-section {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 16px;
-        min-width: 300px;
-    }
-   
-    .user-info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-   
-    .user-details {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-   
-    .user-name {
-        font-weight: 600;
-        font-size: 1rem;
-        line-height: 1.2;
-    }
-   
-    .user-role {
-        color: var(--secondary-color);
-        font-size: 0.875rem;
-        line-height: 1.2;
-    }
-   
-    .user-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        object-fit: cover;
-    }
-   
-    .user-dropdown {
-        position: relative;
-    }
-   
-    .user-dropdown-toggle {
-        background: none;
-        border: none;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        cursor: pointer;
-        padding: 8px;
-        border-radius: 8px;
-        transition: background 0.2s;
-    }
-   
-    .user-dropdown-toggle:hover {
-        background: #f8f9fa;
-    }
-   
-    .user-dropdown-menu {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background: white;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 8px 0;
-        min-width: 150px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        z-index: 1000;
-        margin-top: 8px;
-        display: none;
-    }
-   
-    .user-dropdown-item {
-        padding: 8px 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: #5b5f72;
-        text-decoration: none;
-        transition: background 0.2s;
-        border: none;
-        background: none;
-        width: 100%;
-        text-align: left;
-        cursor: pointer;
-    }
-   
-    .user-dropdown-item:hover {
-        background: #f8f9fa;
-        color: var(--primary-color);
-    }
-    /* Search & filter section */
-    .search-filter-section {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        width: 100%;
-    }
-    .filter-container {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        width: 100%;
-    }
-    .search-filter-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-        flex-wrap: nowrap;
-    }
-    .search-input {
-        flex: 1;
-        min-width: 250px;
-        max-width: 500px;
-    }
-    .filter-dropdown {
-        position: relative;
-        flex-shrink: 0;
-    }
-    .filter-toggle {
-        background: #fff;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 10px 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: all 0.2s ease;
-    }
-    .filter-toggle:hover {
-        background: #f8f9fa;
-        border-color: #adb5bd;
-    }
-    .filter-toggle.active {
-        background: var(--primary-color);
-        color: white;
-        border-color: var(--primary-color);
-    }
-    .filter-menu {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background: white;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 20px;
-        min-width: 300px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        margin-top: 8px;
-        display: none;
-        z-index: 1000;
-    }
-    .filter-menu.show {
-        display: block;
-    }
-    .filter-section {
-        margin-bottom: 16px;
-    }
-   
-    .filter-section:last-child {
-        margin-bottom: 0;
-    }
-   
-    .filter-section-title {
-        font-weight: 600;
-        font-size: 0.875rem;
-        margin-bottom: 8px;
-        color: var(--primary-color);
-    }
-   
-    .filter-options {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-    }
-   
-    .filter-option {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 0;
-        cursor: pointer;
-    }
-   
-    .filter-option input[type="checkbox"],
-    .filter-option input[type="radio"] {
-        margin: 0;
-    }
-   
-    .filter-option label {
-        cursor: pointer;
-        font-size: 0.875rem;
-        margin: 0;
-    }
-   
-    .date-inputs {
-        display: flex;
-        gap: 8px;
-        margin-top: 8px;
-    }
-   
-    .date-input {
-        flex: 1;
-    }
-   
-    .date-input input {
-        width: 100%;
-        padding: 6px 8px;
-        border: 1px solid #dee2e6;
-        border-radius: 4px;
-        font-size: 0.875rem;
-    }
-   
-    .filter-actions {
-        display: flex;
-        gap: 8px;
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px solid #eef2f7;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-    }
-    .btn-apply, .btn-clear {
-        flex: 1;
-        min-width: 0;
-        white-space: nowrap;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 4px;
-        font-size: 0.875rem;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-    .btn-apply {
-        background: var(--primary-color);
-        color: white;
-    }
-    .btn-apply:hover {
-        background: #2a2265;
-    }
-    .btn-clear {
-        background: var(--secondary-color);
-        color: white;
-    }
-    .btn-clear:hover {
-        background: #5a6268;
-    }
-    /* Active filter indicator */
-    .active-filters {
-        display: none;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 16px;
-        flex-wrap: wrap;
-        width: 100%;
-        justify-content: flex-end;
-    }
-   
-    .active-filters.has-filters {
-        display: flex;
-    }
-   
-    .filter-tag {
-        background: #e9ecef;
-        border: 1px solid #dee2e6;
-        border-radius: 16px;
-        padding: 4px 12px;
-        font-size: 0.8rem;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-   
-    .filter-tag-remove {
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--secondary-color);
-        padding: 0;
-        width: 16px;
-        height: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .filter-container {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        margin-top: 20px;
-    }
-    /* Date picker */
-    .date-picker-container {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    /* Table */
-    .table-card {
-        border-radius: 12px;
-        border: none;
-        box-shadow: var(--card-shadow);
-        overflow: hidden;
-        background: white;
-        padding: 24px;
-    }
-    .table { border: none; }
-    .table th {
-        font-weight: 600;
-        color: #5b5f72;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        padding: 12px 16px;
-        white-space: nowrap;
-        border-bottom: 2px solid #eef2f7;
-    }
-    .table td {
-        padding: 16px;
-        vertical-align: middle;
-        border-color: #f1f3f4;
-        border-bottom: 1px solid #f1f3f4;
-    }
-    .table tbody tr:hover { background-color: #f8f9fa; }
-   
-    /* Status text colors */
-    .status-text {
-        font-weight: 600;
-    }
-   
-    /* Pagination */
-    .pagination-container {
-        display: flex;
-        justify-content: center;
-        margin-top: 30px;
-    }
-    /* Alert styles */
-    .alert {
-        border: none;
-        border-radius: 8px;
-        padding: 12px 16px;
-        margin-bottom: 16px;
-    }
-    .alert-success {
-        background: #d4edda;
-        color: #155724;
-        border-left: 4px solid #28a745;
-    }
-    .alert-danger {
-        background: #f8d7da;
-        color: #721c24;
-        border-left: 4px solid #dc3545;
-    }
-    .alert-warning {
-        background: #fff3cd;
-        color: #856404;
-        border-left: 4px solid #ffc107;
-    }
-   
-    .alert-info {
-        background: #d1ecf1;
-        color: #0c5460;
-        border-left: 4px solid #17a2b8;
+    
+    .page-title-section h4 { 
+      margin-bottom: 4px; 
     }
     
-    /* Records summary - MOVED TO BOTTOM */
+    /* User section */
+    .user-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+      min-width: 300px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .user-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .user-name {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    
+    .user-role {
+      color: var(--secondary-color);
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }
+    
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    
+    .user-dropdown {
+      position: relative;
+    }
+    
+    .user-dropdown-toggle {
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    
+    .user-dropdown-toggle:hover {
+      background: #f8f9fa;
+    }
+    
+    .user-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 8px 0;
+      min-width: 150px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 1000;
+      margin-top: 8px;
+      display: none;
+    }
+    
+    .user-dropdown-item {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #5b5f72;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+    
+    .user-dropdown-item:hover {
+      background: #f8f9fa;
+      color: var(--primary-color);
+    }
+    
+    /* Search & filter section */
+    .search-filter-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+    }
+    
+    .filter-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+    
+    .search-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+    
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      max-width: 500px;
+    }
+    
+    .filter-dropdown {
+      position: relative;
+      flex-shrink: 0;
+    }
+    
+    .filter-toggle {
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    
+    .filter-toggle:hover {
+      background: #f8f9fa;
+      border-color: #adb5bd;
+    }
+    
+    .filter-toggle.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+    
+    .filter-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+      min-width: 300px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      margin-top: 8px;
+      display: none;
+      z-index: 1000;
+    }
+    
+    .filter-menu.show {
+      display: block;
+    }
+    
+    .filter-section {
+      margin-bottom: 16px;
+    }
+    
+    .filter-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .filter-section-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      color: var(--primary-color);
+    }
+    
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+    
+    .filter-option input[type="checkbox"],
+    .filter-option input[type="radio"] {
+      margin: 0;
+    }
+    
+    .filter-option label {
+      cursor: pointer;
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #eef2f7;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+    
+    .btn-apply, .btn-clear {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .btn-apply {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-apply:hover {
+      background: #2a2265;
+    }
+    
+    .btn-clear {
+      background: var(--secondary-color);
+      color: white;
+    }
+    
+    .btn-clear:hover {
+      background: #5a6268;
+    }
+    
+    /* Active filter indicator */
+    .active-filters {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: flex-end;
+    }
+    
+    .active-filters.has-filters {
+      display: flex;
+    }
+    
+    .filter-tag {
+      background: #e9ecef;
+      border: 1px solid #dee2e6;
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .filter-tag-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--secondary-color);
+      padding: 0;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Date picker */
+    .date-picker-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    /* Table */
+    .table-card {
+      border-radius: 12px;
+      border: none;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      background: white;
+      padding: 24px;
+    }
+    
+    .table { 
+      border: none; 
+    }
+    
+    .table th {
+      font-weight: 600;
+      color: #5b5f72;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px 16px;
+      white-space: nowrap;
+      border-bottom: 2px solid #eef2f7;
+    }
+    
+    .table td {
+      padding: 16px;
+      vertical-align: middle;
+      border-color: #f1f3f4;
+      border-bottom: 1px solid #f1f3f4;
+    }
+    
+    .table tbody tr:hover { 
+      background-color: #f8f9fa; 
+    }
+    
+    /* Status text colors - UPDATED for consistency with accounts.blade.php */
+    .status-active {
+      color: var(--success-color) !important;
+      font-weight: 600;
+    }
+    
+    .status-inactive {
+      color: var(--danger-color) !important;
+      font-weight: 600;
+    }
+    
+    .status-pending {
+      color: var(--warning-color) !important;
+      font-weight: 600;
+    }
+    
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    
+    .payment-status-paid {
+      color: var(--success-color) !important;
+      font-weight: 600;
+    }
+    
+    .payment-status-unpaid {
+      color: var(--danger-color) !important;
+      font-weight: 600;
+    }
+    
+    .payment-method-cash {
+      color: var(--success-color) !important;
+      font-weight: 600;
+    }
+    
+    .payment-method-gcash {
+      color: #1a73e8 !important;
+      font-weight: 600;
+    }
+    
+    .payment-method-card {
+      color: var(--primary-color) !important;
+      font-weight: 600;
+    }
+    
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    
+    .action-buttons .btn {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+    
+    /* Button styles matching accounts.blade.php */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+    
+    .btn-outline-primary {
+      color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+    
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color) !important;
+      color: white !important;
+    }
+    
+    .btn-outline-warning {
+      color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+    
+    .btn-outline-warning:hover {
+      background-color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+      color: white !important;
+    }
+    
+    .btn-outline-danger {
+      color: var(--danger-color) !important;
+      border-color: var(--danger-color) !important;
+    }
+    
+    .btn-outline-danger:hover {
+      background-color: var(--danger-color) !important;
+      border-color: var(--danger-color) !important;
+      color: white !important;
+    }
+    
+    .btn-outline-info {
+      color: #17a2b8 !important;
+      border-color: #17a2b8 !important;
+    }
+    
+    .btn-outline-info:hover {
+      background-color: #17a2b8 !important;
+      border-color: #17a2b8 !important;
+      color: white !important;
+    }
+    
+    /* Pagination */
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    
+    /* Alert styles */
+    .alert {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border-left: 4px solid #28a745;
+    }
+    
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border-left: 4px solid #dc3545;
+    }
+    
+    .alert-warning {
+      background: #fff3cd;
+      color: #856404;
+      border-left: 4px solid #ffc107;
+    }
+    
+    .alert-info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border-left: 4px solid #17a2b8;
+    }
+    
+    /* Records summary */
     .records-summary {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 24px;
-        padding-top: 16px;
-        border-top: 1px solid #eef2f7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #eef2f7;
     }
     
     .summary-text {
-        color: var(--secondary-color);
-        font-size: 0.875rem;
+      color: var(--secondary-color);
+      font-size: 0.875rem;
     }
     
     .summary-text i {
-        margin-right: 6px;
+      margin-right: 6px;
     }
     
     .summary-stats {
-        display: flex;
-        gap: 16px;
-        align-items: center;
+      display: flex;
+      gap: 16px;
+      align-items: center;
     }
     
     .stat-item {
-        font-size: 0.875rem;
-        color: var(--secondary-color);
+      font-size: 0.875rem;
+      color: var(--secondary-color);
     }
     
     .stat-item i {
-        margin-right: 4px;
+      margin-right: 4px;
     }
     
     .badge {
-        font-size: 0.75rem;
-        font-weight: 500;
+      font-size: 0.75rem;
+      font-weight: 500;
     }
     
     /* Responsive design */
     @media (max-width: 991.98px) {
-        .sidebar {
-            transform: translateX(-100%);
-            width: 280px;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-        }
-        .sidebar.mobile-open { transform: translateX(0); }
-        .sidebar-toggle, .sidebar-overlay { display: block; }
-        .content-wrap {
-            margin-left: 0;
-            padding: 70px 16px 16px;
-        }
-        .topbar {
-            flex-direction: column;
-            align-items: stretch;
-        }
-        .user-section, .filter-container {
-            align-items: stretch;
-            min-width: 100%;
-        }
-        .search-input {
-            min-width: 100%;
-            max-width: 100%;
-        }
-       
-        .search-filter-row {
-            flex-wrap: wrap;
-        }
-       
-        .search-input {
-            max-width: 100%;
-            min-width: 100%;
-        }
-       
-        .filter-toggle {
-            width: 100%;
-            justify-content: center;
-        }
-       
-        .filter-menu {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
-            max-width: 400px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        .user-dropdown-toggle {
-            justify-content: space-between;
-        }
-        .user-details {
-            align-items: flex-start;
-            text-align: left;
-        }
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-       
-        .table th, .table td {
-            padding: 12px 10px;
-            font-size: 0.85rem;
-        }
-        
-        .records-summary {
-            flex-direction: column;
-            gap: 12px;
-            align-items: flex-start;
-        }
-        
-        .summary-stats {
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+      .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      }
+      
+      .sidebar.mobile-open { 
+        transform: translateX(0); 
+      }
+      
+      .sidebar-toggle, .sidebar-overlay { 
+        display: block; 
+      }
+      
+      .content-wrap {
+        margin-left: 0;
+        padding: 70px 16px 16px;
+      }
+      
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .user-section, .filter-container {
+        align-items: stretch;
+        min-width: 100%;
+      }
+      
+      .search-input {
+        min-width: 100%;
+        max-width: 100%;
+      }
+      
+      .search-filter-row {
+        flex-wrap: wrap;
+      }
+      
+      .search-input {
+        max-width: 100%;
+        min-width: 100%;
+      }
+      
+      .filter-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .filter-menu {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 400px;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+      
+      .user-dropdown-toggle {
+        justify-content: space-between;
+      }
+      
+      .user-details {
+        align-items: flex-start;
+        text-align: left;
+      }
+      
+      .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      .table th, .table td {
+        padding: 12px 10px;
+        font-size: 0.85rem;
+      }
+      
+      .records-summary {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      
+      .summary-stats {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        gap: 4px;
+      }
+      
+      .action-buttons .btn {
+        padding: 4px 6px;
+        font-size: 0.75rem;
+      }
     }
+    
     @media (max-width: 767.98px) {
-        .content-wrap {
-            padding: 70px 12px 12px;
-        }
-       
-        .table-card {
-            padding: 16px;
-        }
-       
-        .table th, .table td {
-            padding: 10px 8px;
-            font-size: 0.8rem;
-        }
-       
-        .date-picker-container .input-group {
-            flex-direction: column;
-        }
-       
-        .date-picker-container .btn {
-            width: 100%;
-            margin-top: 8px;
-        }
-       
-        .search-filter-section {
-            flex-direction: column;
-            align-items: stretch;
-        }
-       
-        .date-picker-container,
-        .filter-dropdown {
-            width: 100%;
-        }
-       
-        .date-picker-container .input-group {
-            width: 100%;
-        }
-       
-        .user-dropdown-toggle {
-            padding: 12px;
-        }
-        
-        .records-summary {
-            margin-top: 20px;
-            padding-top: 12px;
-        }
+      .content-wrap {
+        padding: 70px 12px 12px;
+      }
+      
+      .table-card {
+        padding: 16px;
+      }
+      
+      .table th, .table td {
+        padding: 10px 8px;
+        font-size: 0.8rem;
+      }
+      
+      .date-picker-container .input-group {
+        flex-direction: column;
+      }
+      
+      .date-picker-container .btn {
+        width: 100%;
+        margin-top: 8px;
+      }
+      
+      .search-filter-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .date-picker-container,
+      .filter-dropdown {
+        width: 100%;
+      }
+      
+      .date-picker-container .input-group {
+        width: 100%;
+      }
+      
+      .user-dropdown-toggle {
+        padding: 12px;
+      }
+      
+      .records-summary {
+        margin-top: 20px;
+        padding-top: 12px;
+      }
     }
+    
     @media (max-width: 575.98px) {
-        .content-wrap {
-            padding: 70px 8px 8px;
-        }
-       
-        .table th, .table td {
-            padding: 8px 6px;
-            font-size: 0.75rem;
-        }
-       
-        /* Hide less important columns on small screens */
-        .table th:nth-child(5), .table td:nth-child(5),
-        .table th:nth-child(6), .table td:nth-child(6) {
-            display: none;
-        }
-       
-        .pagination .page-link {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.875rem;
-        }
-       
-        .page-title-section h4 {
-            font-size: 1.25rem;
-        }
-       
-        .user-name {
-            font-size: 0.9rem;
-        }
-       
-        .user-role {
-            font-size: 0.75rem;
-        }
-       
-        .user-avatar {
-            width: 36px;
-            height: 36px;
-        }
-        
-        .records-summary {
-            font-size: 0.8rem;
-        }
-        
-        .summary-stats {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 8px;
-        }
+      .content-wrap {
+        padding: 70px 8px 8px;
+      }
+      
+      .table th, .table td {
+        padding: 8px 6px;
+        font-size: 0.75rem;
+      }
+      
+      /* Hide less important columns on small screens */
+      .table th:nth-child(5), .table td:nth-child(5),
+      .table th:nth-child(6), .table td:nth-child(6) {
+        display: none;
+      }
+      
+      .pagination .page-link {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+      }
+      
+      .page-title-section h4 {
+        font-size: 1.25rem;
+      }
+      
+      .user-name {
+        font-size: 0.9rem;
+      }
+      
+      .user-role {
+        font-size: 0.75rem;
+      }
+      
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+      }
+      
+      .records-summary {
+        font-size: 0.8rem;
+      }
+      
+      .summary-stats {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
     }
+    
     @media (max-width: 375px) {
-        .table th:nth-child(3), .table td:nth-child(3) {
-            display: none;
-        }
-       
-        .brand img {
-            width: 60px;
-        }
-       
-        .sidebar {
-            padding: 16px 12px;
-        }
+      .table th:nth-child(3), .table td:nth-child(3) {
+        display: none;
+      }
+      
+      .brand img {
+        width: 60px;
+      }
+      
+      .sidebar {
+        padding: 16px 12px;
+      }
     }
   </style>
 </head>
@@ -665,7 +897,7 @@
     $user = Auth::user() ?? null;
     $employeeName = 'Cashier';
     $employeeId = null;
-   
+    
     if ($user) {
         if (isset($user->employee) && $user->employee) {
             $employeeName = $user->employee->EmployeeName ??
@@ -705,9 +937,11 @@
         }
     }
 @endphp
+
 <!-- MOBILE SIDEBAR TOGGLE -->
 <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -717,16 +951,19 @@
             <small class="text-muted">Gift Shop</small>
         </div>
     </div>
+    
     <div class="sidebar-nav">
         <nav class="nav flex-column">
             <!-- DASHBOARD LINK -->
             <a class="nav-link " href="{{ route('cashier.dashboard') }}">
                 <i class="fas fa-home me-2"></i> Dashboard
             </a>
+            
             <!-- TRANSACTIONS DROPDOWN -->
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#salesSubmenu">
                 <i class="fas fa-cash-register me-2"></i> Transactions
             </a>
+            
             <div class="collapse show" id="salesSubmenu">
                 <div class="nav flex-column ms-3">
                     <a class="nav-link" href="{{ route('cashier.sales') }}">
@@ -737,10 +974,12 @@
                     </a>
                 </div>
             </div>
+            
             <!-- REPORTS DROPDOWN -->
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#reportsSubmenu">
                 <i class="fas fa-chart-bar me-2"></i> Reports
             </a>
+            
             <div class="collapse" id="reportsSubmenu">
                 <div class="nav flex-column ms-3">
                     <a class="nav-link" href="{{ route('cashier.daily.sales') }}">
@@ -751,6 +990,7 @@
         </nav>
     </div>
 </aside>
+
 <!-- MAIN CONTENT -->
 <main class="content-wrap" id="contentWrap">
     <!-- TOP HEADER: TITLE + USER -->
@@ -758,6 +998,7 @@
         <div class="page-title-section">
             <h4 class="mb-1">Transaction History</h4>
         </div>
+        
         <div class="user-section">
             <!-- USER INFO SECTION -->
             <div class="user-dropdown">
@@ -773,7 +1014,7 @@
                     </div>
                     <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
                 </button>
-               
+                
                 <div class="user-dropdown-menu" id="userDropdownMenu">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -783,7 +1024,7 @@
                     </form>
                 </div>
             </div>
-           
+            
             <!-- FILTER CONTAINER -->
             <div class="filter-container">
                 <!-- SEARCH AND FILTER SECTION -->
@@ -797,7 +1038,7 @@
                                value="{{ request('search') }}"
                                id="searchInput">
                     </div>
-                   
+                    
                     <!-- DATE PICKER -->
                     <div class="date-picker-container">
                         <form method="GET" action="{{ route('cashier.transaction.history') }}" id="dateFilterForm">
@@ -813,15 +1054,15 @@
                             </div>
                         </form>
                     </div>
-                   
-                    <!-- FILTER DROPDOWN -->
+                    
+                    <!-- FILTER DROPDOWN (UPDATED to match accounts.blade.php style) -->
                     <div class="filter-dropdown">
                         <button class="filter-toggle" id="filterToggle">
                             <i class="fas fa-filter"></i>
                             <span>Filter</span>
                             <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
                         </button>
-                       
+                        
                         <div class="filter-menu" id="filterMenu" style="display: none;">
                             <!-- TIME PERIOD FILTER -->
                             <div class="filter-section">
@@ -845,7 +1086,7 @@
                                     </div>
                                 </div>
                             </div>
-                           
+                            
                             <!-- ORDER STATUS FILTERS -->
                             <div class="filter-section">
                                 <div class="filter-section-title">Order Status</div>
@@ -871,7 +1112,7 @@
                                     </div>
                                 </div>
                             </div>
-                           
+                            
                             <!-- PAYMENT METHOD FILTERS -->
                             <div class="filter-section">
                                 <div class="filter-section-title">Payment Methods</div>
@@ -897,7 +1138,7 @@
                                     </div>
                                 </div>
                             </div>
-                           
+                            
                             <!-- PAYMENT STATUS FILTERS -->
                             <div class="filter-section">
                                 <div class="filter-section-title">Payment Status</div>
@@ -919,7 +1160,7 @@
                                     </div>
                                 </div>
                             </div>
-                           
+                            
                             <!-- FILTER ACTION BUTTONS -->
                             <div class="filter-actions">
                                 <button type="button" class="btn-apply" id="applyFilters">Apply Filters</button>
@@ -928,7 +1169,7 @@
                         </div>
                     </div>
                 </div>
-               
+                
                 <!-- ACTIVE FILTERS DISPLAY -->
                 <div class="active-filters" id="activeFilters">
                     @if(request()->hasAny(['search', 'date', 'period', 'order_status', 'payment_method', 'payment_status']))
@@ -979,6 +1220,7 @@
             </div>
         </div>
     </div>
+    
     <!-- SUCCESS/ERROR MESSAGES -->
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">
@@ -986,12 +1228,14 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
+    
     @if(session('error'))
         <div class="alert alert-danger alert-dismissible fade show">
             <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
+    
     <!-- TRANSACTION HISTORY TABLE -->
     <div class="table-card">
         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
@@ -1004,6 +1248,7 @@
                 @endif
             </div>
         </div>
+        
         <div class="table-responsive">
             <table class="table table-hover">
                 <thead>
@@ -1025,35 +1270,41 @@
                             $orderStatus = $order->OrderStatus ?? 'Pending';
                             $orderStatusClass = '';
                             if ($orderStatus == 'Completed') {
-                                $orderStatusClass = 'text-success';
+                                $orderStatusClass = 'status-active';
                             } elseif ($orderStatus == 'Cancelled') {
-                                $orderStatusClass = 'text-danger';
+                                $orderStatusClass = 'status-inactive';
                             } else {
-                                $orderStatusClass = 'text-warning';
+                                $orderStatusClass = 'status-pending';
                             }
+                            
                             $paymentStatus = $order->payment ? ($order->payment->PaymentStatus ?? 'Unpaid') : 'Unpaid';
-                            $paymentStatusClass = $paymentStatus == 'Paid' ? 'text-success' : 'text-danger';
+                            $paymentStatusClass = $paymentStatus == 'Paid' ? 'payment-status-paid' : 'payment-status-unpaid';
+                            
                             $paymentMethod = $order->payment ? ($order->payment->PaymentType ?? 'Cash') : 'Cash';
                             $paymentMethodClass = '';
                             if ($paymentMethod == 'Cash') {
-                                $paymentMethodClass = 'text-success';
+                                $paymentMethodClass = 'payment-method-cash';
                             } elseif ($paymentMethod == 'GCash') {
-                                $paymentMethodClass = 'text-primary';
+                                $paymentMethodClass = 'payment-method-gcash';
                             } else {
-                                $paymentMethodClass = 'text-info';
+                                $paymentMethodClass = 'payment-method-card';
                             }
+                            
                             $orderDate = $order->OrderDateTime ?? $order->created_at ?? now();
                             if ($orderDate instanceof \Carbon\Carbon) {
                                 $formattedDate = $orderDate->format('M d, Y h:i A');
                             } else {
                                 $formattedDate = \Carbon\Carbon::parse($orderDate)->format('M d, Y h:i A');
                             }
+                            
                             $totalAmount = $order->GrandTotal ?? $order->SubTotal ?? 0;
                             $formattedAmount = '₱' . number_format($totalAmount, 2);
+                            
                             $itemsCount = $order->items_count ?? ($order->orderItems->count() ?? 0);
                             if ($itemsCount == 0) {
                                 $itemsCount = $order->order_items_count ?? 0;
                             }
+                            
                             $cashierName = $order->employee->EmployeeFName ?? '';
                             $cashierLastName = $order->employee->EmployeeLName ?? '';
                             if ($cashierName && $cashierLastName) {
@@ -1064,6 +1315,7 @@
                                 $cashierName = 'Unknown';
                             }
                         @endphp
+                        
                         <tr>
                             <td>
                                 <strong>{{ $order->OrderID ?? $order->id ?? 'N/A' }}</strong>
@@ -1096,29 +1348,43 @@
                                 <small>{{ $cashierName }}</small>
                             </td>
                             <td>
-                                <div class="btn-group btn-group-sm">
+                                <!-- ACTION BUTTONS MATCHING accounts.blade.php STYLE -->
+                                <div class="action-buttons">
                                     <button type="button"
                                             class="btn btn-outline-primary view-order-btn"
                                             data-order-id="{{ $order->OrderID ?? $order->id }}"
                                             data-bs-toggle="modal"
-                                            data-bs-target="#orderDetailsModal">
+                                            data-bs-target="#orderDetailsModal"
+                                            title="View Details">
                                         <i class="fas fa-eye"></i>
                                     </button>
+                                    
                                     @if($order->payment)
                                         <button type="button"
                                                 class="btn btn-outline-info view-payment-btn"
                                                 data-payment-id="{{ $order->payment->PaymentID }}"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#viewPaymentModal">
+                                                data-bs-target="#viewPaymentModal"
+                                                title="View Payment">
                                             <i class="fas fa-credit-card"></i>
                                         </button>
                                     @endif
+                                    
                                     @if($orderStatus != 'Completed')
                                         <a href="{{ route('cashier.sales.edit', $order->OrderID ?? $order->id) }}"
-                                           class="btn btn-outline-warning">
+                                           class="btn btn-outline-warning"
+                                           title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
                                     @endif
+                                    
+                                    <!-- Print Receipt Button -->
+                                    <button type="button"
+                                            class="btn btn-outline-success print-receipt-btn"
+                                            data-order-id="{{ $order->OrderID ?? $order->id }}"
+                                            title="Print Receipt">
+                                        <i class="fas fa-print"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -1136,7 +1402,7 @@
             </table>
         </div>
         
-        <!-- RECORDS SUMMARY - MOVED HERE (BELOW TABLE) -->
+        <!-- RECORDS SUMMARY -->
         <div class="records-summary">
             <div class="summary-text">
                 <i class="fas fa-list"></i>Total: <span id="totalRecords">{{ $totalOrders }}</span> record{{ $totalOrders !== 1 ? 's' : '' }}
@@ -1156,7 +1422,6 @@
                 @endif
             </div>
         </div>
-                
         
         <!-- PAGINATION -->
         @if(isset($orders) && $orders instanceof \Illuminate\Pagination\LengthAwarePaginator && $orders->hasPages())
@@ -1175,6 +1440,7 @@
                                 </a>
                             </li>
                         @endif
+                        
                         <!-- PAGINATION ELEMENTS -->
                         @foreach($orders->getUrlRange(1, $orders->lastPage()) as $page => $url)
                             @if($page == $orders->currentPage())
@@ -1187,6 +1453,7 @@
                                 </li>
                             @endif
                         @endforeach
+                        
                         <!-- NEXT PAGE LINK -->
                         @if($orders->hasMorePages())
                             <li class="page-item">
@@ -1204,6 +1471,7 @@
             </div>
         @endif
     </div>
+    
     <!-- ORDER DETAILS MODAL -->
     <div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -1227,8 +1495,9 @@
                 </div>
             </div>
         </div>
-</div>
+    </div>
 </main>
+
 <!-- VIEW PAYMENT MODAL -->
 <div class="modal fade" id="viewPaymentModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
@@ -1283,8 +1552,10 @@
         </div>
     </div>
 </div>
+
 <!-- EXTERNAL JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 <!-- INTERNAL JAVASCRIPT -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -1293,65 +1564,81 @@
         const sidebarToggle = document.getElementById('sidebarToggle');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
         const contentWrap = document.getElementById('contentWrap');
+        
         function toggleSidebar() {
             sidebar.classList.toggle('mobile-open');
             sidebarOverlay.classList.toggle('active');
         }
+        
         function closeSidebar() {
             sidebar.classList.remove('mobile-open');
             sidebarOverlay.classList.remove('active');
         }
+        
         sidebarToggle.addEventListener('click', toggleSidebar);
         sidebarOverlay.addEventListener('click', closeSidebar);
+        
         // ========== USER DROPDOWN FUNCTIONALITY ==========
         const userDropdownToggle = document.getElementById('userDropdownToggle');
         const userDropdownMenu = document.getElementById('userDropdownMenu');
+        
         if (userDropdownToggle && userDropdownMenu) {
             userDropdownToggle.addEventListener('click', function(e) {
                 e.stopPropagation();
                 userDropdownMenu.style.display =
                     userDropdownMenu.style.display === 'block' ? 'none' : 'block';
             });
+            
             document.addEventListener('click', function(e) {
                 if (!userDropdownToggle.contains(e.target) && !userDropdownMenu.contains(e.target)) {
                     userDropdownMenu.style.display = 'none';
                 }
             });
         }
-        // ========== FILTER TOGGLE FUNCTIONALITY ==========
+        
+        // ========== FILTER TOGGLE FUNCTIONALITY (UPDATED to match accounts.blade.php) ==========
         const filterToggle = document.getElementById('filterToggle');
         const filterMenu = document.getElementById('filterMenu');
+        
         if (filterToggle && filterMenu) {
             filterToggle.addEventListener('click', function(e) {
                 e.stopPropagation();
-                filterMenu.classList.toggle('show');
-                filterToggle.classList.toggle('active');
+                const isVisible = filterMenu.style.display === 'block';
+                filterMenu.style.display = isVisible ? 'none' : 'block';
+                filterToggle.classList.toggle('active', !isVisible);
             });
+            
             document.addEventListener('click', function(e) {
                 if (!filterToggle.contains(e.target) && !filterMenu.contains(e.target)) {
-                    filterMenu.classList.remove('show');
+                    filterMenu.style.display = 'none';
                     filterToggle.classList.remove('active');
                 }
             });
+            
+            filterMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
         }
+        
         // ========== FILTER FUNCTIONALITY ==========
         const applyFiltersBtn = document.getElementById('applyFilters');
         const clearFiltersBtn = document.getElementById('clearFilters');
         const searchInput = document.getElementById('searchInput');
         const dateFilter = document.getElementById('dateFilter');
         const activeFilters = document.getElementById('activeFilters');
+        
         function buildFilterUrl() {
             const baseUrl = "{{ route('cashier.transaction.history') }}";
             const params = new URLSearchParams();
-           
+            
             if (searchInput.value) {
                 params.append('search', searchInput.value);
             }
-           
+            
             if (dateFilter.value) {
                 params.append('date', dateFilter.value);
             }
-           
+            
             const timePeriod = document.querySelector('input[name="timePeriod"]:checked');
             if (timePeriod && timePeriod.id !== 'period-week') {
                 const periodMap = {
@@ -1362,7 +1649,7 @@
                 };
                 params.append('period', periodMap[timePeriod.id]);
             }
-           
+            
             const orderStatusFilters = [];
             const orderStatusCheckboxes = ['status-completed', 'status-pending', 'status-cancelled'];
             orderStatusCheckboxes.forEach(id => {
@@ -1381,7 +1668,7 @@
                     params.append('order_status[]', status);
                 });
             }
-           
+            
             const paymentMethodFilters = [];
             const methodCheckboxes = ['method-cash', 'method-gcash', 'method-card'];
             methodCheckboxes.forEach(id => {
@@ -1400,7 +1687,7 @@
                     params.append('payment_method[]', method);
                 });
             }
-           
+            
             const paymentStatusFilters = [];
             const paymentCheckboxes = ['payment-paid', 'payment-unpaid'];
             paymentCheckboxes.forEach(id => {
@@ -1418,27 +1705,33 @@
                     params.append('payment_status[]', status);
                 });
             }
-           
+            
             const queryString = params.toString();
             return queryString ? `${baseUrl}?${queryString}` : baseUrl;
         }
+        
         if (applyFiltersBtn) {
             applyFiltersBtn.addEventListener('click', function() {
+                // Hide filter menu after applying
+                filterMenu.style.display = 'none';
+                filterToggle.classList.remove('active');
                 window.location.href = buildFilterUrl();
             });
         }
+        
         if (clearFiltersBtn) {
             clearFiltersBtn.addEventListener('click', function() {
                 window.location.href = "{{ route('cashier.transaction.history') }}";
             });
         }
+        
         // ========== ACTIVE FILTER TAG REMOVAL ==========
         const filterTagRemoveButtons = document.querySelectorAll('.filter-tag-remove');
         filterTagRemoveButtons.forEach(button => {
             button.addEventListener('click', function() {
                 const filter = this.getAttribute('data-filter');
                 let url = new URL(window.location.href);
-               
+                
                 if (filter === 'search') {
                     url.searchParams.delete('search');
                 } else if (filter === 'date') {
@@ -1464,10 +1757,11 @@
                     url.searchParams.delete('payment_status[]');
                     statuses.forEach(s => url.searchParams.append('payment_status[]', s));
                 }
-               
+                
                 window.location.href = url.toString();
             });
         });
+        
         function updateActiveFiltersDisplay() {
             if (activeFilters) {
                 const hasFilters = activeFilters.querySelector('.filter-tag') !== null;
@@ -1479,18 +1773,21 @@
             }
         }
         updateActiveFiltersDisplay();
+        
         // ========== VIEW ORDER DETAILS FUNCTIONALITY ==========
         const viewOrderButtons = document.querySelectorAll('.view-order-btn');
         const orderDetailsModal = document.getElementById('orderDetailsModal');
         const orderDetailsContent = document.getElementById('orderDetailsContent');
         const printReceiptBtn = document.getElementById('printReceiptBtn');
         let currentOrderId = null;
+        
         viewOrderButtons.forEach(button => {
             button.addEventListener('click', function() {
                 currentOrderId = this.getAttribute('data-order-id');
                 loadOrderDetails(currentOrderId);
             });
         });
+        
         function loadOrderDetails(orderId) {
             orderDetailsContent.innerHTML = `
                 <div class="text-center py-4">
@@ -1499,6 +1796,7 @@
                     </div>
                 </div>
             `;
+            
             fetch(`/cashier/sales/${orderId}`)
                 .then(response => {
                     if (!response.ok) {
@@ -1530,10 +1828,10 @@
                             Quantity: detail.Quantity
                         }))
                     };
-                   
+                    
                     const orderDetailsHTML = formatOrderDetails(transformedData);
                     orderDetailsContent.innerHTML = orderDetailsHTML;
-                   
+                    
                     printReceiptBtn.onclick = function() {
                         printOrderReceipt(transformedData);
                     };
@@ -1548,6 +1846,7 @@
                     `;
                 });
         }
+        
         function formatOrderDetails(orderData) {
             const orderDate = new Date(orderData.created_at || orderData.OrderDate);
             const formattedDate = orderDate.toLocaleDateString('en-US', {
@@ -1557,11 +1856,13 @@
                 hour: '2-digit',
                 minute: '2-digit'
             });
+            
             const subtotal = orderData.items?.reduce((sum, item) => {
                 return sum + (item.price * item.quantity);
             }, 0) || orderData.TotalAmount || 0;
             const tax = subtotal * 0.12;
             const total = subtotal + tax;
+            
             let itemsTable = '';
             if (orderData.items && orderData.items.length > 0) {
                 itemsTable = `
@@ -1587,6 +1888,16 @@
                     </table>
                 `;
             }
+            
+            // Get status classes for consistent styling
+            const orderStatusClass = orderData.OrderStatus === 'Completed' ? 'status-active' : 
+                                   orderData.OrderStatus === 'Cancelled' ? 'status-inactive' : 'status-pending';
+            
+            const paymentStatusClass = orderData.PaymentStatus === 'Paid' ? 'payment-status-paid' : 'payment-status-unpaid';
+            
+            const paymentMethodClass = orderData.PaymentType === 'Cash' ? 'payment-method-cash' :
+                                     orderData.PaymentType === 'GCash' ? 'payment-method-gcash' : 'payment-method-card';
+            
             return `
                 <div class="order-details">
                     <div class="row mb-4">
@@ -1599,17 +1910,17 @@
                         <div class="col-md-6">
                             <h6>Status</h6>
                             <p><strong>Order Status:</strong>
-                                <span class="${getOrderStatusClass(orderData.OrderStatus)}">
+                                <span class="${orderStatusClass}">
                                     ${orderData.OrderStatus || 'Pending'}
                                 </span>
                             </p>
                             <p><strong>Payment Status:</strong>
-                                <span class="${getPaymentStatusClass(orderData.PaymentStatus)}">
+                                <span class="${paymentStatusClass}">
                                     ${orderData.PaymentStatus || 'Unpaid'}
                                 </span>
                             </p>
                             <p><strong>Payment Method:</strong>
-                                <span class="${getPaymentMethodClass(orderData.PaymentType)}">
+                                <span class="${paymentMethodClass}">
                                     ${orderData.PaymentType || 'Cash'}
                                 </span>
                             </p>
@@ -1643,14 +1954,17 @@
                 </div>
             `;
         }
+        
         // ========== VIEW PAYMENT DETAILS FUNCTIONALITY ==========
         const viewPaymentButtons = document.querySelectorAll('.view-payment-btn');
+        
         viewPaymentButtons.forEach(button => {
             button.addEventListener('click', function() {
                 const paymentId = this.getAttribute('data-payment-id');
                 loadPaymentDetails(paymentId);
             });
         });
+        
         function loadPaymentDetails(paymentId) {
             fetch(`/cashier/payments/${paymentId}`)
                 .then(response => {
@@ -1661,21 +1975,21 @@
                 })
                 .then(data => {
                     console.log('Payment details loaded:', data);
-                   
+                    
                     // Update modal title
                     document.getElementById('viewPaymentId').textContent = '#' + (data.payment.PaymentID || data.payment.id || 'N/A');
-                   
+                    
                     // Update payment information
                     document.getElementById('viewPaymentNo').textContent = data.payment.PaymentID || data.payment.id || 'N/A';
                     document.getElementById('viewPaymentOrderId').textContent = '#' + (data.payment.OrderID || data.payment.order_id || 'N/A');
                     document.getElementById('viewPaymentDate').textContent = data.payment.PaymentDate ? new Date(data.payment.PaymentDate).toLocaleString() : 'N/A';
                     document.getElementById('viewPaymentStatus').textContent = data.payment.PaymentStatus || 'Unpaid';
-                   
+                    
                     // Update payment details
                     document.getElementById('paymentMethodType').textContent = data.payment.PaymentType || 'Cash';
                     document.getElementById('viewPaymentReference').textContent = data.payment.ReferenceNumber || 'N/A';
                     document.getElementById('viewPaymentAmount').textContent = '₱' + (parseFloat(data.payment.Amount || 0).toFixed(2));
-                   
+                    
                     // Update order items
                     const itemsContainer = document.getElementById('viewPaymentItems');
                     if (data.payment.order && data.payment.order.details) {
@@ -1691,16 +2005,16 @@
                     } else {
                         itemsContainer.innerHTML = '<tr><td colspan="4" class="text-center">No items found</td></tr>';
                     }
-                   
+                    
                     // Update payment summary
                     const subtotal = data.payment.order ? data.payment.order.SubTotal : 0;
                     const discount = parseFloat(data.payment.order ? data.payment.order.DiscountAmount : 0);
                     const grandTotal = parseFloat(data.payment.Amount || 0);
-                   
+                    
                     document.getElementById('viewPaymentSubtotal').textContent = '₱' + subtotal.toFixed(2);
                     document.getElementById('viewPaymentDiscount').textContent = '-₱' + discount.toFixed(2);
                     document.getElementById('viewPaymentGrandTotal').textContent = '₱' + grandTotal.toFixed(2);
-                   
+                    
                     // Show modal
                     const modal = new bootstrap.Modal(document.getElementById('viewPaymentModal'));
                     modal.show();
@@ -1710,51 +2024,32 @@
                     alert('Failed to load payment details. Please try again.');
                 });
         }
-        function getOrderStatusClass(status) {
-            switch(status) {
-                case 'Completed': return 'text-success';
-                case 'Cancelled': return 'text-danger';
-                default: return 'text-warning';
-            }
-        }
-        function getPaymentStatusClass(status) {
-            return status === 'Paid' ? 'text-success' : 'text-danger';
-        }
-        function getPaymentMethodClass(method) {
-            switch(method) {
-                case 'Cash': return 'text-success';
-                case 'GCash': return 'text-primary';
-                case 'Card': return 'text-info';
-                default: return 'text-secondary';
-            }
-        }
-        // Print receipt function (used by both table buttons and modal)
+        
+        // ========== PRINT RECEIPT FUNCTIONALITY ==========
+        const printReceiptButtons = document.querySelectorAll('.print-receipt-btn');
+        
+        printReceiptButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const orderId = this.getAttribute('data-order-id');
+                printOrderReceipt(orderId);
+            });
+        });
+        
         function printOrderReceipt(orderId) {
-            const url = `/cashier/transaction/${orderId}/receipt`; // New route to load receipt view
+            const url = `/cashier/transaction/${orderId}/receipt`;
             const printWindow = window.open(url, '_blank');
-           
+            
             if (printWindow) {
                 printWindow.onload = function() {
                     setTimeout(() => {
                         printWindow.print();
-                        // Optional: printWindow.close(); // Uncomment to auto-close after printing
                     }, 500);
                 };
             } else {
                 alert('Please allow pop-ups to print receipts');
             }
         }
-        // Update your existing print buttons to use this function
-        document.querySelectorAll('.print-receipt').forEach(button => {
-            button.addEventListener('click', function() {
-                const orderId = this.dataset.orderId;
-                printReceipt(orderId);
-            });
-        });
-        document.querySelector('.print-receipt-modal')?.addEventListener('click', function() {
-            const orderId = this.dataset.orderId;
-            if (orderId) printReceipt(orderId);
-        });
+        
         // ========== SEARCH FUNCTIONALITY WITH DEBOUNCE ==========
         let searchTimeout;
         searchInput.addEventListener('input', function() {
@@ -1765,13 +2060,7 @@
                 }
             }, 500);
         });
-        // Initialize Bootstrap tooltips
-        if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
-            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            tooltipTriggerList.map(function (tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl);
-            });
-        }
+        
         // Close modals on escape key
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {

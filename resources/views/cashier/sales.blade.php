@@ -137,15 +137,20 @@
             padding: 28px; 
             transition: all 0.3s ease; 
         }
+        
         .topbar { 
+            background: transparent; 
             display: flex; 
-            justify-content: space-between; 
-            flex-wrap: wrap; 
             gap: 16px; 
+            align-items: flex-start; 
+            justify-content: space-between; 
             margin-bottom: 22px; 
+            flex-wrap: wrap;
         }
-        .page-title-section h4 { 
-            margin-bottom: 4px; 
+        
+        .page-title-section {
+            flex: 1;
+            min-width: 250px;
         }
                 
         /* User section */
@@ -284,15 +289,16 @@
         .filter-toggle {
             background: #fff;
             border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 10px 16px;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            height: 38px;
             display: flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s ease;
-            height: 38px;
+            box-sizing: border-box;
         }
 
         .filter-toggle:hover {
@@ -325,6 +331,33 @@
             display: block;
         }
 
+        @media (max-width: 768px) {
+            .search-filter-row {
+                flex-wrap: wrap;
+            }
+            
+            .search-input {
+                max-width: 100%;
+                min-width: 100%;
+            }
+            
+            .filter-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .filter-menu {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 400px;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+        }
+
         .filter-section {
             margin-bottom: 16px;
         }
@@ -354,7 +387,8 @@
             cursor: pointer;
         }
         
-        .filter-option input[type="checkbox"] {
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
             margin: 0;
         }
         
@@ -450,7 +484,9 @@
             box-shadow: var(--card-shadow); 
             overflow: hidden; 
         }
+        
         .table th { 
+            border-top: none; 
             font-weight: 600; 
             color: #5b5f72; 
             font-size: 0.85rem; 
@@ -459,10 +495,52 @@
             padding: 12px 16px; 
             white-space: nowrap; 
         }
+        
+        .table th.sortable {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 30px;
+            transition: background-color 0.2s;
+        }
+
+        .table th.sortable:hover {
+            background-color: #f8f9fa;
+        }
+
+        .table th.sortable .sort-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            font-size: 0.75rem;
+        }
+
+        .table th.sortable.active .sort-icon {
+            color: var(--primary-color);
+        }
+
+        .table th.sortable .sort-icon i {
+            display: block;
+        }
+        
         .table td { 
             padding: 16px; 
             vertical-align: middle; 
             border-color: #f1f3f4; 
+        }
+        
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 4px;
+            flex-wrap: nowrap;
+        }
+
+        .action-buttons .btn {
+            padding: 6px 8px;
+            font-size: 0.8rem;
         }
         
         /* Status badges */
@@ -579,20 +657,19 @@
         }
 
         /* Modal styles */
-        .modal-lg .modal-content { 
-            border-radius: 12px; 
-            border: none; 
+        .modal-header {
+            border-bottom: 1px solid #eef2f7;
+            padding: 20px 24px;
         }
-        .modal-header { 
-            border-bottom: 1px solid #eef2f7; 
-            padding: 20px 24px; 
+        
+        .modal-footer {
+            border-top: 1px solid #eef2f7;
+            padding: 16px 24px;
         }
-        .modal-body { 
-            padding: 24px; 
-        }
-        .modal-footer { 
-            border-top: 1px solid #eef2f7; 
-            padding: 20px 24px; 
+        
+        .modal-title {
+            font-weight: 600;
+            color: var(--primary-color);
         }
 
         /* Read-only form fields */
@@ -661,6 +738,73 @@
         .view-payment-order:hover {
             color: var(--primary-color) !important;
             text-decoration: underline !important;
+        }
+
+        /* Button Styles */
+        .btn-primary, .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .btn-outline-warning {
+            color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover {
+            background-color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover,
+        .btn-outline-warning:hover i,
+        .btn-outline-warning:hover .fa-pencil {
+            color: white !important;
+        }
+
+        .btn-outline-danger {
+            color: var(--danger-color) !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        .btn-outline-danger:hover {
+            background-color: var(--danger-color) !important;
+            border-color: var(--danger-color) !important;
+            color: white !important;
+        }
+
+        /* Pagination */
+        .pagination .page-link {
+            color: var(--primary-color);
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #6c757d;
+            background-color: #fff;
         }
 
         /* Responsive design */
@@ -763,7 +907,7 @@
         <img src="{{ asset('images/logo_.png') }}" alt="Logo">
         <div>
             <div style="font-weight:600">Dora's Oshoppe</div>
-            <small class="text-muted">Gift Shop</small> <!-- Fixed: Changed from "Showing 2 of 2 orders" to "Gift Shop" -->
+            <small class="text-muted">Gift Shop</small>
         </div>
     </div>
 
@@ -813,7 +957,6 @@
     <div class="topbar">
         <div class="page-title-section">
             <h4 class="mb-1">Sales Management</h4>
-            
         </div>
 
         <div class="user-section">
@@ -974,13 +1117,65 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>ORDER ID</th>
-                                    <th>EMPLOYEE</th>
-                                    <th>DATE</th>
+                                    <?php
+                                    // Define sort functions once at the top of the PHP section
+                                    function getSortUrl($column, $currentSort, $currentDirection, $routeName = 'cashier.sales', $additionalParams = []) {
+                                        $params = request()->except(['sort', 'direction', 'page']);
+                                        $params['sort'] = $column;
+                                        
+                                        // Toggle direction if clicking the same column
+                                        if ($currentSort === $column && $currentDirection === 'asc') {
+                                            $params['direction'] = 'desc';
+                                        } else {
+                                            $params['direction'] = 'asc';
+                                        }
+                                        
+                                        // Merge additional parameters
+                                        $params = array_merge($params, $additionalParams);
+                                        
+                                        return route($routeName, $params);
+                                    }
+                                    
+                                    function getSortIcon($column, $currentSort, $currentDirection) {
+                                        if ($currentSort !== $column) {
+                                            return '<i class="fas fa-sort"></i>';
+                                        }
+                                        return $currentDirection === 'asc' 
+                                            ? '<i class="fas fa-sort-up"></i>' 
+                                            : '<i class="fas fa-sort-down"></i>';
+                                    }
+                                    
+                                    $currentSort = request('sort', 'OrderID');
+                                    $currentDirection = request('direction', 'asc');
+                                    ?>
+                                    
+                                    <th class="sortable {{ $currentSort === 'OrderID' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('OrderID', $currentSort, $currentDirection) }}'">
+                                        ORDER ID
+                                        <span class="sort-icon">{!! getSortIcon('OrderID', $currentSort, $currentDirection) !!}</span>
+                                    </th>
+                                    <th class="sortable {{ $currentSort === 'employee' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('employee', $currentSort, $currentDirection) }}'">
+                                        EMPLOYEE
+                                        <span class="sort-icon">{!! getSortIcon('employee', $currentSort, $currentDirection) !!}</span>
+                                    </th>
+                                    <th class="sortable {{ $currentSort === 'OrderDateTime' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('OrderDateTime', $currentSort, $currentDirection) }}'">
+                                        DATE
+                                        <span class="sort-icon">{!! getSortIcon('OrderDateTime', $currentSort, $currentDirection) !!}</span>
+                                    </th>
                                     <th>ITEMS</th>
-                                    <th>GRAND TOTAL</th>
+                                    <th class="sortable {{ $currentSort === 'GrandTotal' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('GrandTotal', $currentSort, $currentDirection) }}'">
+                                        GRAND TOTAL
+                                        <span class="sort-icon">{!! getSortIcon('GrandTotal', $currentSort, $currentDirection) !!}</span>
+                                    </th>
                                     <th>PAYMENT</th>
-                                    <th>STATUS</th>
+                                    <th class="sortable {{ $currentSort === 'OrderStatus' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('OrderStatus', $currentSort, $currentDirection) }}'">
+                                        STATUS
+                                        <span class="sort-icon">{!! getSortIcon('OrderStatus', $currentSort, $currentDirection) !!}</span>
+                                    </th>
                                     <th>ACTIONS</th>
                                 </tr>
                             </thead>
@@ -1024,16 +1219,18 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <div class="btn-group btn-group-sm">
-                                                <button class="btn btn-outline-primary view-order" 
-                                                        data-order-id="{{ $order->OrderID }}">
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline-primary view-order" 
+                                                        data-order-id="{{ $order->OrderID }}"
+                                                        title="View Order">
                                                     <i class="fas fa-eye"></i>
                                                 </button>
-                                                <button class="btn btn-outline-warning archive-order" 
+                                                <button class="btn btn-sm btn-outline-warning archive-order" 
                                                         data-order-id="{{ $order->OrderID }}"
                                                         data-order-code="{{ $order->OrderID }}"
                                                         data-bs-toggle="modal" 
-                                                        data-bs-target="#archiveOrderModal">
+                                                        data-bs-target="#archiveOrderModal"
+                                                        title="Archive Order">
                                                     <i class="fas fa-archive"></i>
                                                 </button>
                                             </div>
@@ -1083,13 +1280,35 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>PAYMENT ID</th>
+                                    <?php
+                                    // Reuse the same functions, no need to redeclare
+                                    $currentSortPayments = request('sort', 'PaymentID');
+                                    $currentDirectionPayments = request('direction', 'asc');
+                                    ?>
+                                    
+                                    <th class="sortable {{ $currentSortPayments === 'PaymentID' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('PaymentID', $currentSortPayments, $currentDirectionPayments, 'cashier.sales', ['tab' => 'payments']) }}'">
+                                        PAYMENT ID
+                                        <span class="sort-icon">{!! getSortIcon('PaymentID', $currentSortPayments, $currentDirectionPayments) !!}</span>
+                                    </th>
                                     <th>ORDER</th>
                                     <th>EMPLOYEE</th>
-                                    <th>AMOUNT</th>
+                                    <th class="sortable {{ $currentSortPayments === 'Amount' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('Amount', $currentSortPayments, $currentDirectionPayments, 'cashier.sales', ['tab' => 'payments']) }}'">
+                                        AMOUNT
+                                        <span class="sort-icon">{!! getSortIcon('Amount', $currentSortPayments, $currentDirectionPayments) !!}</span>
+                                    </th>
                                     <th>METHOD</th>
-                                    <th>DATE</th>
-                                    <th>STATUS</th>
+                                    <th class="sortable {{ $currentSortPayments === 'PaymentDate' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('PaymentDate', $currentSortPayments, $currentDirectionPayments, 'cashier.sales', ['tab' => 'payments']) }}'">
+                                        DATE
+                                        <span class="sort-icon">{!! getSortIcon('PaymentDate', $currentSortPayments, $currentDirectionPayments) !!}</span>
+                                    </th>
+                                    <th class="sortable {{ $currentSortPayments === 'PaymentStatus' ? 'active' : '' }}" 
+                                        onclick="window.location.href='{{ getSortUrl('PaymentStatus', $currentSortPayments, $currentDirectionPayments, 'cashier.sales', ['tab' => 'payments']) }}'">
+                                        STATUS
+                                        <span class="sort-icon">{!! getSortIcon('PaymentStatus', $currentSortPayments, $currentDirectionPayments) !!}</span>
+                                    </th>
                                     <th>ACTIONS</th>
                                 </tr>
                             </thead>
@@ -1134,13 +1353,15 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <div class="btn-group btn-group-sm">
-                                                <button class="btn btn-outline-primary view-payment" 
-                                                        data-payment-id="{{ $payment->PaymentID }}">
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline-primary view-payment" 
+                                                        data-payment-id="{{ $payment->PaymentID }}"
+                                                        title="View Payment">
                                                     <i class="fas fa-eye"></i>
                                                 </button>
-                                                <button class="btn btn-outline-success print-receipt" 
-                                                        data-payment-id="{{ $payment->PaymentID }}">
+                                                <button class="btn btn-sm btn-outline-success print-receipt" 
+                                                        data-payment-id="{{ $payment->PaymentID }}"
+                                                        title="Print Receipt">
                                                     <i class="fas fa-print"></i>
                                                 </button>
                                             </div>
@@ -1545,7 +1766,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.addEventListener('click', function() {
-        document.getElementById('userDropdownMenu').style.display = 'none';
+        const menu = document.getElementById('userDropdownMenu');
+        if (menu) menu.style.display = 'none';
     });
 
     // ========== FILTER DROPDOWN FUNCTIONALITY ==========
@@ -1575,8 +1797,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     document.addEventListener('click', function() {
-        filterMenu.style.display = 'none';
-        filterToggle.classList.remove('active');
+        if (filterMenu) {
+            filterMenu.style.display = 'none';
+        }
+        if (filterToggle) {
+            filterToggle.classList.remove('active');
+        }
     });
     
     filterMenu?.addEventListener('click', function(e) {

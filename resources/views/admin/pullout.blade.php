@@ -43,46 +43,17 @@
       z-index: 1000;
     }
 
-    .sidebar.collapsed {
-      min-width: 70px;
-      max-width: 70px;
-    }
-
-    .sidebar.collapsed .brand-text,
-    .sidebar.collapsed .nav-link span:not(.fa),
-    .sidebar.collapsed .nav-link .fa-chevron-down {
-      display: none;
-    }
-
-    .sidebar.collapsed .brand {
-      justify-content: center;
-    }
-
-    .sidebar.collapsed .nav-link {
-      justify-content: center;
-      text-align: center;
-    }
-
-    .sidebar.collapsed .nav-link i {
-      margin-right: 0;
-    }
-
+    .sidebar.mobile-open { transform: translateX(0); }
     .brand { 
       display: flex; 
       align-items: center; 
       gap: 10px; 
       margin-bottom: 18px; 
-      flex-shrink: 0; 
     }
-
     .brand img { 
       width: 100px; 
       height: 100px;
       object-fit: contain;
-    }
-
-    .brand-text {
-      flex: 1;
     }
 
     .sidebar .nav-link { 
@@ -115,32 +86,7 @@
     .sidebar-nav {
       flex: 1;
       overflow-y: auto;
-      overflow-x: hidden;
       margin-top: 18px;
-    }
-    
-    .sidebar-nav::-webkit-scrollbar {
-      width: 4px;
-    }
-    
-    .sidebar-nav::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 10px;
-    }
-    
-    .sidebar-nav::-webkit-scrollbar-thumb {
-      background: #c1c1c1;
-      border-radius: 10px;
-    }
-    
-    .sidebar-nav::-webkit-scrollbar-thumb:hover {
-      background: #a8a8a8;
-    }
-    
-    .nav .nav-link.dropdown-toggle::after {
-      float: right;
-      margin-top: 6px;
-      margin-left: auto;
     }
     
     .nav .nav.flex-column.ms-3 {
@@ -178,12 +124,7 @@
       transition: all 0.3s ease;
     }
 
-    .content-wrap.expanded {
-      margin-left: 0;
-    }
-
     .topbar { 
-      background: transparent; 
       display: flex; 
       gap: 16px; 
       align-items: flex-start; 
@@ -291,6 +232,7 @@
       color: var(--primary-color);
     }
     
+    /* ========== SEARCH & FILTER STYLES ========== */
     .search-filter-section {
       display: flex;
       align-items: center;
@@ -306,6 +248,7 @@
       align-items: flex-end;
       gap: 8px;
       width: 100%;
+      margin-top: 20px;
     }
 
     .search-filter-row {
@@ -338,6 +281,8 @@
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
+      height: 38px;
+      box-sizing: border-box;
     }
 
     .filter-toggle:hover {
@@ -449,6 +394,45 @@
       background: #5a6268;
     }
 
+    /* Active Filters */
+    .active-filters {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: flex-end;
+    }
+    
+    .active-filters.has-filters {
+      display: flex;
+    }
+    
+    .filter-tag {
+      background: #e9ecef;
+      border: 1px solid #dee2e6;
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .filter-tag-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--secondary-color);
+      padding: 0;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .table-card {
       border-radius: 12px;
       border: none;
@@ -473,6 +457,7 @@
       border-color: #f1f3f4;
     }
     
+    /* Updated status styles to match accounts.blade.php */
     .status-badge {
       padding: 6px 12px;
       border-radius: 20px;
@@ -493,6 +478,7 @@
       color: var(--success-color);
     }
 
+    /* Action buttons styling to match accounts.blade.php */
     .action-buttons {
       display: flex;
       gap: 4px;
@@ -502,6 +488,38 @@
     .action-buttons .btn {
       padding: 6px 8px;
       font-size: 0.8rem;
+    }
+
+    /* Button styling to match accounts.blade.php */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary {
+      color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color) !important;
+      color: white !important;
+    }
+
+    .btn-outline-warning {
+      color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover {
+      background-color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:hover i,
+    .btn-outline-warning:hover .fa-pencil {
+      color: white !important;
     }
 
     .modal-header {
@@ -526,9 +544,7 @@
 
     @media (max-width: 991.98px) {
       .sidebar { 
-        position: fixed;
         transform: translateX(-100%);
-        z-index: 1000;
         width: 280px;
         max-width: 280px;
         box-shadow: 2px 0 10px rgba(0,0,0,0.1);
@@ -620,42 +636,30 @@
         padding: 4px 6px;
         font-size: 0.75rem;
       }
-    }
 
-    @media (max-width: 767.98px) {
-      .content-wrap {
-        padding: 70px 12px 12px;
+      .search-filter-row {
+        flex-wrap: wrap;
       }
-
-      .topbar {
-        margin-bottom: 16px;
+      
+      .search-input {
+        max-width: 100%;
+        min-width: 100%;
       }
-
-      .table-card .card-body {
-        padding: 16px;
-      }
-
-      .table th,
-      .table td {
-        padding: 10px 6px;
-        font-size: 0.85rem;
-      }
-
-      .modal-dialog {
-        margin: 20px auto;
-      }
-
-      .filter-menu {
-        min-width: 250px;
-      }
-
-      .search-filter-section {
-        flex-direction: column;
-      }
-
-      .search-input,
+      
       .filter-toggle {
         width: 100%;
+        justify-content: center;
+      }
+      
+      .filter-menu {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 400px;
+        max-height: 80vh;
+        overflow-y: auto;
       }
     }
 
@@ -664,32 +668,13 @@
         padding: 70px 8px 8px;
       }
 
-      .sidebar {
-        width: 100%;
-        max-width: 100%;
-      }
-
-      .table-responsive {
-        font-size: 0.8rem;
-      }
-
       .table th,
       .table td {
         padding: 8px 4px;
       }
 
-      .modal-dialog {
-        margin: 10px auto;
-      }
-
-      .modal-body .row {
-        margin-left: -8px;
-        margin-right: -8px;
-      }
-
-      .modal-body .col-md-6 {
-        padding-left: 8px;
-        padding-right: 8px;
+      .action-buttons {
+        flex-direction: column;
       }
     }
 
@@ -788,6 +773,35 @@
       color: var(--danger-color);
       font-size: 0.875rem;
       margin-top: 4px;
+    }
+
+    /* Pagination Styles */
+    .pagination .page-link {
+        color: var(--primary-color);
+        border: 1px solid #dee2e6;
+        padding: 8px 12px;
+        font-size: 0.875rem;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+
+    .pagination .page-link:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        background-color: #fff;
+    }
+
+    .page-info {
+        font-size: 0.875rem;
+        color: var(--secondary-color);
     }
   </style>
 </head>
@@ -943,73 +957,78 @@
       
       <div class="filter-container">
         <div class="search-filter-section">
-          <div class="input-group search-input">
-            <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-            <input class="form-control" placeholder="Search..." id="searchInput" />
-          </div>
-          
-          <div class="filter-dropdown">
-            <button class="filter-toggle" id="filterToggle">
-              <i class="fas fa-filter"></i>
-              <span>Filter</span>
-              <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
-            </button>
+          <div class="search-filter-row">
+            <div class="input-group search-input">
+              <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+              <input class="form-control" placeholder="Search..." id="searchInput" />
+            </div>
             
-            <div class="filter-menu" id="filterMenu" style="display: none;">
-              <div class="filter-section">
-                <div class="filter-section-title">Pullout Type</div>
-                <div class="filter-options">
-                  <div class="filter-option">
-                    <input type="checkbox" id="type-damaged" checked>
-                    <label for="type-damaged">Damaged</label>
-                  </div>
-                  <div class="filter-option">
-                    <input type="checkbox" id="type-expired" checked>
-                    <label for="type-expired">Expired</label>
-                  </div>
-                  <div class="filter-option">
-                    <input type="checkbox" id="type-return" checked>
-                    <label for="type-return">Return to Supplier</label>
-                  </div>
-                </div>
-              </div>
+            <div class="filter-dropdown">
+              <button class="filter-toggle" id="filterToggle">
+                <i class="fas fa-filter"></i>
+                <span>Filter</span>
+                <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+              </button>
               
-              <div class="filter-section">
-                <div class="filter-section-title">Time Period</div>
-                <div class="filter-options">
-                  <div class="filter-option">
-                    <input type="radio" name="timePeriod" id="period-today">
-                    <label for="period-today">Today</label>
-                  </div>
-                  <div class="filter-option">
-                    <input type="radio" name="timePeriod" id="period-week" checked>
-                    <label for="period-week">This Week</label>
-                  </div>
-                  <div class="filter-option">
-                    <input type="radio" name="timePeriod" id="period-month">
-                    <label for="period-month">This Month</label>
-                  </div>
-                  <div class="filter-option">
-                    <input type="radio" name="timePeriod" id="period-custom">
-                    <label for="period-custom">Custom Range</label>
+              <div class="filter-menu" id="filterMenu" style="display: none;">
+                <div class="filter-section">
+                  <div class="filter-section-title">Pullout Type</div>
+                  <div class="filter-options">
+                    <div class="filter-option">
+                      <input type="checkbox" id="type-damaged" checked>
+                      <label for="type-damaged">Damaged</label>
+                    </div>
+                    <div class="filter-option">
+                      <input type="checkbox" id="type-expired" checked>
+                      <label for="type-expired">Expired</label>
+                    </div>
+                    <div class="filter-option">
+                      <input type="checkbox" id="type-return" checked>
+                      <label for="type-return">Return to Supplier</label>
+                    </div>
                   </div>
                 </div>
-                <div class="date-inputs mt-2" id="customDateRange" style="display: none;">
-                  <div class="mb-2">
-                    <input type="date" class="form-control form-control-sm" id="dateFrom" placeholder="From Date">
+                
+                <div class="filter-section">
+                  <div class="filter-section-title">Time Period</div>
+                  <div class="filter-options">
+                    <div class="filter-option">
+                      <input type="radio" name="timePeriod" id="period-today">
+                      <label for="period-today">Today</label>
+                    </div>
+                    <div class="filter-option">
+                      <input type="radio" name="timePeriod" id="period-week" checked>
+                      <label for="period-week">This Week</label>
+                    </div>
+                    <div class="filter-option">
+                      <input type="radio" name="timePeriod" id="period-month">
+                      <label for="period-month">This Month</label>
+                    </div>
+                    <div class="filter-option">
+                      <input type="radio" name="timePeriod" id="period-custom">
+                      <label for="period-custom">Custom Range</label>
+                    </div>
                   </div>
-                  <div>
-                    <input type="date" class="form-control form-control-sm" id="dateTo" placeholder="To Date">
+                  <div class="date-inputs mt-2" id="customDateRange" style="display: none;">
+                    <div class="mb-2">
+                      <input type="date" class="form-control form-control-sm" id="dateFrom" placeholder="From Date">
+                    </div>
+                    <div>
+                      <input type="date" class="form-control form-control-sm" id="dateTo" placeholder="To Date">
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              <div class="filter-actions">
-                <button class="btn-apply" id="applyFilters">Apply Filters</button>
-                <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                
+                <div class="filter-actions">
+                  <button class="btn-apply" id="applyFilters">Apply Filters</button>
+                  <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters">
         </div>
       </div>
     </div>
@@ -1149,9 +1168,10 @@
         </table>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center mt-4">
-        <div class="text-muted">
-          <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ count($pullOuts) }}</span> record{{ count($pullOuts) !== 1 ? 's' : '' }}
+      {{-- Record Count --}}
+      <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+        <div class="text-muted page-info">
+          Total: <span id="totalCount">{{ count($pullOuts) }}</span> record{{ count($pullOuts) !== 1 ? 's' : '' }}
         </div>
       </div>
     </div>
@@ -1201,14 +1221,14 @@
             
             <div class="col-md-6">
               <div class="mb-3">
-              <label class="form-label">Employee</label>
-                            <div class="form-control readonly-field">
-                                <strong>{{ $employeeName ?? 'Cashier' }}</strong> 
-                                @if($employeeId)
-                                <br><small>ID: {{ $employeeId }}</small>
-                                @endif
-                            </div>
-                            <input type="hidden" name="EmployeeID" value="{{ $employeeId }}">
+                <label class="form-label">Employee</label>
+                <div class="form-control readonly-field">
+                  <strong>{{ $employeeName ?? 'Cashier' }}</strong> 
+                  @if($employeeId)
+                  <br><small>ID: {{ $employeeId }}</small>
+                  @endif
+                </div>
+                <input type="hidden" name="EmployeeID" value="{{ $employeeId }}">
               </div>
             </div>
           </div>
@@ -1313,7 +1333,9 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="submitPulloutBtn">Pullout</button>
+          <button type="submit" class="btn btn-primary" id="submitPulloutBtn">
+            <i class="fas fa-plus me-2"></i> Pullout
+          </button>
         </div>
       </form>
     </div>
@@ -1396,7 +1418,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
@@ -1406,7 +1428,7 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title text-danger">Confirm Delete</h5>
+        <h5 class="modal-title">Confirm Delete</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -1476,83 +1498,10 @@
     });
   });
 
-  // Update stock info when product is selected
-  function updateStockInfo() {
-    const skuSelect = document.getElementById('SKUNumber');
-    const selectedOption = skuSelect.options[skuSelect.selectedIndex];
-    const stockInfoCard = document.getElementById('stockInfoCard');
-    const stockWarning = document.getElementById('stockWarning');
-    const availableQtyInfo = document.getElementById('availableQtyInfo');
-    
-    if (selectedOption.value) {
-      stockInfoCard.style.display = 'block';
-      availableQtyInfo.style.display = 'block';
-      
-      document.getElementById('displayProductName').textContent = selectedOption.dataset.productName || '-';
-      document.getElementById('displaySKU').textContent = selectedOption.dataset.sku || '-';
-      document.getElementById('displayCategory').textContent = selectedOption.dataset.category || '-';
-      
-      const availableQty = parseInt(selectedOption.dataset.availableQty) || 0;
-      const currentStock = parseInt(selectedOption.dataset.currentStock) || 0;
-      
-      document.getElementById('displayAvailableQty').textContent = availableQty;
-      document.getElementById('displayCurrentStock').textContent = currentStock;
-      document.getElementById('displaySupplier').textContent = selectedOption.dataset.supplier || '-';
-      document.getElementById('maxAvailableQty').textContent = availableQty;
-      
-      const costPrice = parseFloat(selectedOption.dataset.originalPrice) || 0;
-      const retailPrice = parseFloat(selectedOption.dataset.retailPrice) || 0;
-      document.getElementById('displayCostPrice').textContent = '₱' + costPrice.toFixed(2);
-      document.getElementById('displayRetailPrice').textContent = '₱' + retailPrice.toFixed(2);
-      
-      document.getElementById('PullOutQty').value = '';
-      document.getElementById('quantityError').style.display = 'none';
-      document.getElementById('submitPulloutBtn').disabled = false;
-      
-      if (availableQty < 10) {
-        stockWarning.style.display = 'block';
-        document.getElementById('stockWarningText').textContent = `Low stock warning! Only ${availableQty} units available.`;
-      } else {
-        stockWarning.style.display = 'none';
-      }
-      
-      if (availableQty === 0) {
-        stockWarning.style.display = 'block';
-        document.getElementById('stockWarningText').textContent = 'Out of stock! Cannot pull out this product.';
-        document.getElementById('submitPulloutBtn').disabled = true;
-      }
-    } else {
-      stockInfoCard.style.display = 'none';
-      stockWarning.style.display = 'none';
-      availableQtyInfo.style.display = 'none';
-      document.getElementById('maxAvailableQty').textContent = '0';
-    }
-  }
-
-  // Validate quantity input
-  function validateQuantity() {
-    const quantityInput = document.getElementById('PullOutQty');
-    const quantity = parseInt(quantityInput.value) || 0;
-    const maxQty = parseInt(document.getElementById('maxAvailableQty').textContent) || 0;
-    const quantityError = document.getElementById('quantityError');
-    const submitBtn = document.getElementById('submitPulloutBtn');
-    
-    if (quantity > maxQty) {
-      quantityError.style.display = 'block';
-      submitBtn.disabled = true;
-    } else if (quantity <= 0) {
-      quantityError.style.display = 'block';
-      quantityError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Quantity must be greater than 0';
-      submitBtn.disabled = true;
-    } else {
-      quantityError.style.display = 'none';
-      submitBtn.disabled = false;
-    }
-  }
-
-  // Filter functionality
+  // ========== FILTER FUNCTIONALITY ==========
   const filterToggle = document.getElementById('filterToggle');
   const filterMenu = document.getElementById('filterMenu');
+  const activeFilters = document.getElementById('activeFilters');
   const searchInput = document.getElementById('searchInput');
   const pulloutTableBody = document.getElementById('pulloutTableBody');
   const totalCount = document.getElementById('totalCount');
@@ -1638,6 +1587,9 @@
       currentFilters.dateTo = null;
     }
     
+    // Update active filters display
+    updateActiveFilters();
+    
     filterPullouts();
   });
   
@@ -1659,8 +1611,108 @@
       search: ''
     };
     
+    // Update active filters display
+    updateActiveFilters();
+    
     filterPullouts();
   });
+  
+  function updateActiveFilters() {
+    // Clear existing filter tags
+    activeFilters.innerHTML = '';
+    
+    // Check if we have any non-default filters
+    const hasCustomFilters = 
+      currentFilters.types.length !== 3 ||
+      currentFilters.search !== '' ||
+      (currentFilters.dateFrom && currentFilters.dateTo);
+    
+    if (!hasCustomFilters) {
+      // No custom filters applied, hide the active filters section
+      activeFilters.classList.remove('has-filters');
+      return;
+    }
+    
+    // Show active filters section
+    activeFilters.classList.add('has-filters');
+    
+    // Add type filter tags if not all are selected
+    if (currentFilters.types.length !== 3) {
+      currentFilters.types.forEach(type => {
+        const typeTag = createFilterTag(`Type: ${type}`, `type-${type.toLowerCase()}`);
+        activeFilters.appendChild(typeTag);
+      });
+    }
+    
+    // Add date filter tags if custom range is selected
+    if (currentFilters.dateFrom && currentFilters.dateTo) {
+      const dateTag = createFilterTag(`Date: ${currentFilters.dateFrom} to ${currentFilters.dateTo}`, 'date-range');
+      activeFilters.appendChild(dateTag);
+    }
+    
+    // Add search filter tag if not empty
+    if (currentFilters.search !== '') {
+      const searchTag = createFilterTag(`Search: "${currentFilters.search}"`, 'search');
+      activeFilters.appendChild(searchTag);
+    }
+  }
+  
+  function createFilterTag(text, filterType) {
+    const tag = document.createElement('div');
+    tag.className = 'filter-tag';
+    
+    const span = document.createElement('span');
+    span.textContent = text;
+    
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'filter-tag-remove';
+    removeBtn.setAttribute('data-filter', filterType);
+    removeBtn.innerHTML = '×';
+    removeBtn.addEventListener('click', function() {
+      removeFilter(filterType);
+    });
+    
+    tag.appendChild(span);
+    tag.appendChild(removeBtn);
+    
+    return tag;
+  }
+  
+  function removeFilter(filterType) {
+    // Remove the specific filter and update the UI
+    if (filterType.startsWith('type-')) {
+      const filterName = filterType.replace('type-', '');
+      const typeName = filterName.charAt(0).toUpperCase() + filterName.slice(1);
+      const index = currentFilters.types.indexOf(typeName);
+      if (index > -1) {
+        currentFilters.types.splice(index, 1);
+      }
+    } else if (filterType === 'date-range') {
+      currentFilters.dateFrom = null;
+      currentFilters.dateTo = null;
+      document.getElementById('customDateRange').style.display = 'none';
+      document.getElementById('period-week').checked = true;
+    } else if (filterType === 'search') {
+      currentFilters.search = '';
+      searchInput.value = '';
+    }
+    
+    // Update the checkboxes to reflect the change
+    updateFilterInputs();
+    
+    // Update active filters display
+    updateActiveFilters();
+    
+    // Refresh pullout display
+    filterPullouts();
+  }
+  
+  function updateFilterInputs() {
+    // Update type checkboxes
+    document.getElementById('type-damaged').checked = currentFilters.types.includes('Damaged');
+    document.getElementById('type-expired').checked = currentFilters.types.includes('Expired');
+    document.getElementById('type-return').checked = currentFilters.types.includes('Return');
+  }
   
   // Filter pullouts function
   function filterPullouts() {
@@ -1708,6 +1760,9 @@
     document.getElementById('type-return').checked = true;
     document.getElementById('period-week').checked = true;
     
+    // Initialize active filters
+    updateActiveFilters();
+    
     filterPullouts();
   });
 
@@ -1727,6 +1782,80 @@
       bsAlert.close();
     }, 5000);
   });
+
+  // Update stock info when product is selected
+  function updateStockInfo() {
+    const skuSelect = document.getElementById('SKUNumber');
+    const selectedOption = skuSelect.options[skuSelect.selectedIndex];
+    const stockInfoCard = document.getElementById('stockInfoCard');
+    const stockWarning = document.getElementById('stockWarning');
+    const availableQtyInfo = document.getElementById('availableQtyInfo');
+    
+    if (selectedOption.value) {
+      stockInfoCard.style.display = 'block';
+      availableQtyInfo.style.display = 'block';
+      
+      document.getElementById('displayProductName').textContent = selectedOption.dataset.productName || '-';
+      document.getElementById('displaySKU').textContent = selectedOption.dataset.sku || '-';
+      document.getElementById('displayCategory').textContent = selectedOption.dataset.category || '-';
+      
+      const availableQty = parseInt(selectedOption.dataset.availableQty) || 0;
+      const currentStock = parseInt(selectedOption.dataset.currentStock) || 0;
+      
+      document.getElementById('displayAvailableQty').textContent = availableQty;
+      document.getElementById('displayCurrentStock').textContent = currentStock;
+      document.getElementById('displaySupplier').textContent = selectedOption.dataset.supplier || '-';
+      document.getElementById('maxAvailableQty').textContent = availableQty;
+      
+      const costPrice = parseFloat(selectedOption.dataset.originalPrice) || 0;
+      const retailPrice = parseFloat(selectedOption.dataset.retailPrice) || 0;
+      document.getElementById('displayCostPrice').textContent = '₱' + costPrice.toFixed(2);
+      document.getElementById('displayRetailPrice').textContent = '₱' + retailPrice.toFixed(2);
+      
+      document.getElementById('PullOutQty').value = '';
+      document.getElementById('quantityError').style.display = 'none';
+      document.getElementById('submitPulloutBtn').disabled = false;
+      
+      if (availableQty < 10) {
+        stockWarning.style.display = 'block';
+        document.getElementById('stockWarningText').textContent = `Low stock warning! Only ${availableQty} units available.`;
+      } else {
+        stockWarning.style.display = 'none';
+      }
+      
+      if (availableQty === 0) {
+        stockWarning.style.display = 'block';
+        document.getElementById('stockWarningText').textContent = 'Out of stock! Cannot pull out this product.';
+        document.getElementById('submitPulloutBtn').disabled = true;
+      }
+    } else {
+      stockInfoCard.style.display = 'none';
+      stockWarning.style.display = 'none';
+      availableQtyInfo.style.display = 'none';
+      document.getElementById('maxAvailableQty').textContent = '0';
+    }
+  }
+
+  // Validate quantity input
+  function validateQuantity() {
+    const quantityInput = document.getElementById('PullOutQty');
+    const quantity = parseInt(quantityInput.value) || 0;
+    const maxQty = parseInt(document.getElementById('maxAvailableQty').textContent) || 0;
+    const quantityError = document.getElementById('quantityError');
+    const submitBtn = document.getElementById('submitPulloutBtn');
+    
+    if (quantity > maxQty) {
+      quantityError.style.display = 'block';
+      submitBtn.disabled = true;
+    } else if (quantity <= 0) {
+      quantityError.style.display = 'block';
+      quantityError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Quantity must be greater than 0';
+      submitBtn.disabled = true;
+    } else {
+      quantityError.style.display = 'none';
+      submitBtn.disabled = false;
+    }
+  }
 
   // View pullout details
   document.addEventListener('click', function(e) {

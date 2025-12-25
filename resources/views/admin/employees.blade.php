@@ -288,14 +288,16 @@
     .filter-toggle {
       background: #fff;
       border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 10px 16px;
+      border-radius: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      height: 38px;
       display: flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
+      box-sizing: border-box;
     }
     .filter-toggle:hover {
       background: #f8f9fa;
@@ -322,6 +324,29 @@
     }
     .filter-menu.show {
       display: block;
+    }
+    @media (max-width: 768px) {
+      .search-filter-row {
+        flex-wrap: wrap;
+      }
+      .search-input {
+        max-width: 100%;
+        min-width: 100%;
+      }
+      .filter-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+      .filter-menu {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 400px;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
     }
     .filter-section {
       margin-bottom: 16px;
@@ -460,14 +485,15 @@
       font-weight: 500;
       white-space: nowrap;
     }
+    /* Consistent color for active status - matches accounts.blade.php */
     .status-active {
-      color: #155724;
+      color: var(--success-color);
     }
     .status-inactive {
-      color: #721c24;
+      color: var(--danger-color);
     }
     .status-on-leave {
-      color: #856404;
+      color: var(--warning-color);
     }
     .role-badge {
       padding: 6px 12px;
@@ -548,6 +574,108 @@
       background: #d1ecf1;
       color: #0c5460;
     }
+    
+    /* Consistent button styles with accounts.blade.php */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary {
+      color: var(--primary-color) !important;
+      border-color: var(--primary-color) !important;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color) !important;
+      color: white !important;
+    }
+
+    .btn-outline-warning {
+      color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover {
+      background-color: var(--warning-color) !important;
+      border-color: var(--warning-color) !important;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:hover i,
+    .btn-outline-warning:hover .fa-pencil {
+      color: white !important;
+    }
+
+    /* Readonly field style from accounts.blade.php */
+    .readonly-field {
+      background-color: #f8f9fa;
+      color: #6c757d;
+      cursor: not-allowed;
+      border: 1px solid #dee2e6;
+      border-radius: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      width: 100%;
+    }
+
+    /* Modal dialog sizes */
+    .modal-dialog.modal-lg {
+      max-width: 600px;
+    }
+
+    .modal-dialog.modal-xl {
+      max-width: 900px;
+    }
+
+    /* Pagination Styles - matches accounts.blade.php */
+    .pagination-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .pagination-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      width: 100%;
+    }
+
+    .pagination-info {
+      align-self: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .pagination .page-link {
+      color: var(--primary-color);
+      border: 1px solid #dee2e6;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+
+    .pagination .page-item.active .page-link {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    .pagination .page-link:hover {
+      background-color: #f8f9fa;
+      color: var(--primary-color);
+    }
+
+    .pagination .page-item.disabled .page-link {
+      color: #6c757d;
+      background-color: #fff;
+    }
+
+    .page-info {
+      font-size: 0.875rem;
+      color: var(--secondary-color);
+    }
+
     @media (max-width: 1199.98px) {
       .sidebar {
         min-width: 200px;
@@ -709,6 +837,7 @@
         margin-bottom: 4px;
       }
     }
+    
     @media print {
       .sidebar,
       .topbar .user-section,
@@ -799,7 +928,7 @@
         <span>Accounts</span>
       </a>
 
-      <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#recordsSubmenu">
+      <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="collapse" data-bs-target="#recordsSubmenu">
         <i class="fas fa-archive"></i>
         <span>Records</span>
       </a>
@@ -1152,22 +1281,27 @@
         </table>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center mt-4">
-        <div class="text-muted">
-          <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ count($employees) }}</span> record{{ count($employees) !== 1 ? 's' : '' }}
-        </div>
-        @php
-          $inactiveEmployees = $employees->whereIn('Role', ['Cashier', 'Sales Person'])->where('EmployeeStatus', 'Inactive');
-        @endphp
-        @if($inactiveEmployees->count() > 0)
+      {{-- Pagination --}}
+      @if($employees instanceof \Illuminate\Pagination\LengthAwarePaginator && $employees->hasPages())
+        <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
           <div class="text-muted">
-            <i class="fas fa-user-slash me-1"></i> Inactive Employees: {{ $inactiveEmployees->count() }}
-            @if($eligibleForRemoval > 0)
-              <span class="badge bg-danger ms-2">{{ $eligibleForRemoval }} ready for removal</span>
+            Showing {{ $employees->firstItem() ?: 0 }} to {{ $employees->lastItem() ?: 0 }} of {{ $employees->total() }} records
+            @if($employees->lastPage() > 1)
+              (Page {{ $employees->currentPage() }} of {{ $employees->lastPage() }})
             @endif
           </div>
-        @endif
-      </div>
+          
+          <nav aria-label="Page navigation">
+            {{ $employees->withQueryString()->links('pagination::simple-bootstrap-5') }}
+          </nav>
+        </div>
+      @else
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <div class="text-muted">
+            <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ $employees->count() }}</span> employee{{ $employees->count() != 1 ? 's' : '' }}
+          </div>
+        </div>
+      @endif
     </div>
   </div>
 </main>
@@ -1223,7 +1357,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-primary">Create Employee</button>
         </div>
       </div>
@@ -1241,35 +1375,76 @@
       </div>
       <div class="modal-body">
         <div class="row g-3">
-          <div class="col-12 col-md-6"><strong>Employee ID:</strong> {{ str_pad($employee->EmployeeID, 3, '0', STR_PAD_LEFT) }}</div>
-          <div class="col-12 col-md-6"><strong>Name:</strong> {{ $employee->EmployeeFName }} {{ $employee->EmployeeMName ? $employee->EmployeeMName . '.' : '' }} {{ $employee->EmployeeLName }}</div>
-          <div class="col-12 col-md-6"><strong>Contact:</strong> {{ $employee->EmployeeContactNum ?? '—' }}</div>
-          <div class="col-12 col-md-6">
-            <strong>Email:</strong> 
-            @if($employee->EmployeeEmail)
-              {{ $employee->EmployeeEmail }}
-            @else
-              <span class="text-muted">No email linked</span>
-            @endif
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Employee ID</label>
+              <input type="text" class="form-control readonly-field" value="{{ str_pad($employee->EmployeeID, 3, '0', STR_PAD_LEFT) }}" readonly>
+            </div>
           </div>
-          <div class="col-12 col-md-6"><strong>Role:</strong> 
-            <span class="role-badge {{ $employee->Role === 'Admin' ? 'role-admin' : ($employee->Role === 'Cashier' ? 'role-cashier' : ($employee->Role === 'Sales Person' ? 'role-sales-person' :  '')) }}">{{ $employee->Role }}</span>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Employee Name</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->EmployeeFName }} {{ $employee->EmployeeMName ? $employee->EmployeeMName . '.' : '' }} {{ $employee->EmployeeLName }}" readonly>
+            </div>
           </div>
-          <div class="col-12 col-md-6"><strong>Status:</strong> 
-            <span class="status-badge {{ $employee->EmployeeStatus === 'Active' ? 'status-active' : ($employee->EmployeeStatus === 'Inactive' ? 'status-inactive' : 'status-on-leave') }}">
-              {{ $employee->EmployeeStatus }}
-            </span>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Contact Number</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->EmployeeContactNum ?? '—' }}" readonly>
+            </div>
           </div>
-          <div class="col-12 col-md-6"><strong>Date Added:</strong> {{ $employee->created_at ? $employee->created_at->format('M d, Y H:i') : '—' }}</div>
-          <div class="col-12 col-md-6"><strong>Last Updated:</strong> {{ $employee->updated_at ? $employee->updated_at->format('M d, Y H:i') : '—' }}</div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->EmployeeEmail ?? 'No email linked' }}" readonly>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Role</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->Role }}" readonly>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->EmployeeStatus }}" readonly>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Date Added</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->created_at ? $employee->created_at->format('M d, Y H:i') : '—' }}" readonly>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Last Updated</label>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->updated_at ? $employee->updated_at->format('M d, Y H:i') : '—' }}" readonly>
+            </div>
+          </div>
+          
           @if($employee->removed_at)
-            <div class="col-12 col-md-6"><strong>Removed Date:</strong> {{ $employee->removed_at->format('M d, Y H:i') }}</div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Removed Date</label>
+                <input type="text" class="form-control readonly-field" value="{{ $employee->removed_at->format('M d, Y H:i') }}" readonly>
+              </div>
+            </div>
+            
             @if(in_array($employee->Role, ['Cashier', 'Sales Person']) && $employee->EmployeeStatus === 'Inactive')
-              <div class="col-12 col-md-6">
-                <strong>Days Inactive:</strong> 
-                <span class="badge bg-warning text-dark">
-                  {{ \Carbon\Carbon::now()->diffInDays($employee->removed_at) }}/30 days
-                </span>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Days Inactive</label>
+                  <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::now()->diffInDays($employee->removed_at) }}/30 days" readonly>
+                </div>
               </div>
             @endif
           @endif
@@ -1310,7 +1485,7 @@
       @csrf @method('PUT')
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title"><i></i>Edit Employee</h5>
+          <h5 class="modal-title"><i class="fas fa-user-edit me-2"></i>Edit Employee</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
@@ -1346,12 +1521,12 @@
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label">Status <span class="text-danger">*</span></label>
-              <select name="EmployeeStatus" id="editEmployeeStatus" class="form-select" required>
+              <select name="EmployeeStatus" id="editEmployeeStatus{{ $employee->EmployeeID }}" class="form-select" required>
                 <option value="Active" {{ old('EmployeeStatus', $employee->EmployeeStatus) == 'Active' ? 'selected' : '' }}>Active</option>
                 <option value="Inactive" {{ old('EmployeeStatus', $employee->EmployeeStatus) == 'Inactive' ? 'selected' : '' }}>Inactive</option>
                 <option value="On Leave" {{ old('EmployeeStatus', $employee->EmployeeStatus) == 'On Leave' ? 'selected' : '' }}>On Leave</option>
               </select>
-              <div id="inactiveWarning" class="alert alert-warning mt-2" style="display: none;">
+              <div id="inactiveWarning{{ $employee->EmployeeID }}" class="alert alert-warning mt-2" style="display: none;">
                 <i class="fas fa-exclamation-triangle me-2"></i>
                 <strong>Warning:</strong> Setting this employee to Inactive will:
                 <ul class="mb-0 mt-2">
@@ -1441,7 +1616,6 @@
   const activeFilters = document.getElementById('activeFilters');
   const searchInput = document.getElementById('searchInput');
   const employeesTableBody = document.getElementById('employeesTableBody');
-  const totalCount = document.getElementById('totalCount');
   
   const userDropdownToggle = document.getElementById('userDropdownToggle');
   const userDropdownMenu = document.getElementById('userDropdownMenu');
@@ -1663,8 +1837,6 @@
         row.style.display = 'none';
       }
     }
-    
-    totalCount.textContent = visibleCount;
   }
   
   document.addEventListener('DOMContentLoaded', function() {
@@ -1695,24 +1867,26 @@
       }
     }
     
-    // Show warning when Inactive status is selected in edit modal
-    const editEmployeeStatus = document.getElementById('editEmployeeStatus');
-    const inactiveWarning = document.getElementById('inactiveWarning');
-    
-    if (editEmployeeStatus && inactiveWarning) {
-      editEmployeeStatus.addEventListener('change', function() {
-        if (this.value === 'Inactive') {
-          inactiveWarning.style.display = 'block';
-        } else {
-          inactiveWarning.style.display = 'none';
-        }
-      });
+    // Show warning when Inactive status is selected in edit modals
+    document.querySelectorAll('[id^="editEmployeeStatus"]').forEach(select => {
+      const employeeId = select.id.replace('editEmployeeStatus', '');
+      const warning = document.getElementById('inactiveWarning' + employeeId);
       
-      // Show warning on page load if already set to Inactive
-      if (editEmployeeStatus.value === 'Inactive') {
-        inactiveWarning.style.display = 'block';
+      if (warning) {
+        select.addEventListener('change', function() {
+          if (this.value === 'Inactive') {
+            warning.style.display = 'block';
+          } else {
+            warning.style.display = 'none';
+          }
+        });
+        
+        // Show warning on page load if already set to Inactive
+        if (select.value === 'Inactive') {
+          warning.style.display = 'block';
+        }
       }
-    }
+    });
     
     // Show warning when Inactive status is selected in create modal
     const createEmployeeStatus = document.getElementById('createEmployeeStatus');

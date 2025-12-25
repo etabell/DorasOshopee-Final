@@ -14,7 +14,7 @@ class SupplierController extends Controller
     {
         $suppliers = Supplier::withCount('products')
             ->orderBy('SupplierName')
-            ->get();
+            ->paginate(3); // 3 records per page
 
         return view('admin.supplier', compact('suppliers'));
     }

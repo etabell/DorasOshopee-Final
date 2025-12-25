@@ -110,7 +110,6 @@
             text-align: center;
         }
 
-        /* Scrollable sidebar navigation */
         .sidebar-nav {
             flex: 1;
             overflow-y: auto;
@@ -118,7 +117,6 @@
             margin-top: 18px;
         }
         
-        /* Custom scrollbar for sidebar */
         .sidebar-nav::-webkit-scrollbar {
             width: 4px;
         }
@@ -172,7 +170,6 @@
             font-size: 1.2rem;
         }
 
-        /* ========== CONTENT AREA ========== */
         .content-wrap { 
             margin-left: 240px; 
             padding: 28px;
@@ -298,111 +295,114 @@
             color: var(--primary-color);
         }
 
-.search-filter-section {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    width: 100%;
-}
+        .search-filter-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            width: 100%;
+        }
 
-.filter-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    width: 100%;
-}
+        .filter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            width: 100%;
+        }
 
-.search-filter-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    flex-wrap: nowrap;
-}
+        .search-filter-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
 
-.search-input {
-    flex: 1;
-    min-width: 250px;
-    max-width: 500px;
-}
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            max-width: 500px;
+        }
 
-.filter-dropdown {
-    position: relative;
-    flex-shrink: 0;
-}
+        .filter-dropdown {
+            position: relative;
+            flex-shrink: 0;
+        }
 
-.filter-toggle {
-    background: #fff;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-}
+        .filter-toggle {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
 
-.filter-toggle:hover {
-    background: #f8f9fa;
-    border-color: #adb5bd;
-}
+        .filter-toggle:hover {
+            background: #f8f9fa;
+            border-color: #adb5bd;
+        }
 
-.filter-toggle.active {
-    background: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
-}
+        .filter-toggle.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
 
-.filter-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 20px;
-    min-width: 300px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    margin-top: 8px;
-    display: none;
-    z-index: 1000;
-}
+        .filter-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            min-width: 300px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin-top: 8px;
+            display: none;
+            z-index: 1000;
+        }
 
-.filter-menu.show {
-    display: block;
-}
+        .filter-menu.show {
+            display: block;
+        }
 
-@media (max-width: 768px) {
-    .search-filter-row {
-        flex-wrap: wrap;
-    }
-    
-    .search-input {
-        max-width: 100%;
-        min-width: 100%;
-    }
-    
-    .filter-toggle {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .filter-menu {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 90%;
-        max-width: 400px;
-        max-height: 80vh;
-        overflow-y: auto;
-    }
-}a
+        @media (max-width: 768px) {
+            .search-filter-row {
+                flex-wrap: wrap;
+            }
+            
+            .search-input {
+                max-width: 100%;
+                min-width: 100%;
+            }
+            
+            .filter-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .filter-menu {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 400px;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+        }
+
         .filter-section {
             margin-bottom: 16px;
         }
@@ -594,6 +594,141 @@
         .modal-title {
             font-weight: 600;
             color: var(--primary-color);
+        }
+
+        .modal-dialog.modal-lg {
+            max-width: 600px;
+        }
+
+        .modal-dialog.modal-xl {
+            max-width: 900px;
+        }
+
+        .btn-primary, .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .btn-outline-warning {
+            color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover {
+            background-color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+        }
+
+        .btn-outline-warning:hover,
+        .btn-outline-warning:hover i,
+        .btn-outline-warning:hover .fa-pencil {
+            color: white !important;
+        }
+
+        .readonly-field {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            width: 100%;
+        }
+
+        /* Pagination Styles */
+        .pagination-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .pagination-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .pagination-info {
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .pagination .page-link {
+            color: var(--primary-color);
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #6c757d;
+            background-color: #fff;
+        }
+
+        .page-info {
+            font-size: 0.875rem;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 991.98px) {
+            .pagination-container {
+                align-items: center;
+            }
+            
+            .pagination-info {
+                align-self: center;
+                text-align: center;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .pagination {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .pagination-container {
+                align-items: center;
+            }
+            
+            .pagination-info {
+                text-align: center;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .pagination .page-link {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+            }
         }
 
         @media (max-width: 1199.98px) {
@@ -885,7 +1020,7 @@
             <div style="font-weight:600">Dora's Oshoppe</div>
             <small class="text-muted">Gift Shop</small>
         </div>
-    </div>
+</div>
 
     <div class="sidebar-nav">
         <nav class="nav flex-column">
@@ -965,7 +1100,7 @@
         </div>
 
         <div class="user-section">
-        <div class="user-dropdown">
+            <div class="user-dropdown">
                 <button class="user-dropdown-toggle" id="userDropdownToggle">
                     <img src="{{ asset('images/logo_.png') }}" alt="avatar" class="user-avatar">
                     <div class="user-details">
@@ -973,7 +1108,6 @@
                         <div class="user-role">
                             @if($employeeId)
                                  Admin
-                            
                             @endif
                         </div>
                     </div>
@@ -989,7 +1123,6 @@
                     </form>
                 </div>
             </div>
-            
             
             <div class="filter-container">
                 <div class="search-filter-section">
@@ -1061,17 +1194,14 @@
         </div>
     </div>
 
-    {{-- Success Alert --}}
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show">
-            <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
     {{-- Warning Alert for Inactive Suppliers with Products --}}
     @php
-        $inactiveSuppliersWithProducts = collect($suppliers)->filter(function($supplier) {
+        // Get the actual supplier items from the paginator
+        $supplierItems = $suppliers instanceof \Illuminate\Pagination\AbstractPaginator 
+            ? $suppliers->items() 
+            : $suppliers;
+        
+        $inactiveSuppliersWithProducts = collect($supplierItems)->filter(function($supplier) {
             return $supplier->Status === 'Inactive' && ($supplier->products_count ?? 0) > 0;
         });
     @endphp
@@ -1144,30 +1274,49 @@
                                         <i class="fas fa-eye"></i>
                                     </button>
                                     <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $supplier->id }}" title="Edit">
-                                        <i class="fas fa-edit"></i>
+                                        <i class="fas fa-pencil"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $supplier->id }}" title="Delete">
+                                    <button class="btn btn-sm btn-outline-danger delete-supplier-btn" 
+                                            data-supplier-id="{{ $supplier->SupplierID }}"
+                                            data-supplier-name="{{ $supplier->SupplierName }}"
+                                            title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
                             </td>
                         </tr>
                         @empty
-                        <tr>
+                        <tr id="noSuppliersRow">
                             <td colspan="7" class="text-center text-muted py-5">
                                 <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
                                 No suppliers found.
                             </td>
                         </tr>
                         @endforelse
+                        <tr id="noFilteredSuppliersRow" style="display: none;">
+                            <td colspan="7" class="text-center text-muted py-5">
+                                <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
+                                No suppliers found matching the selected filters.
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="d-flex justify-content-between align-items-center mt-4">
-                <div class="text-muted">
-                    <i class="fas fa-list me-2"></i>Total: <span id="totalCount">{{ $suppliers->count() }}</span> supplier{{ $suppliers->count() != 1 ? 's' : '' }}
+            {{-- Pagination --}}
+            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+                <div class="text-muted page-info">
+                    Showing {{ $suppliers->firstItem() ? $suppliers->firstItem() : 0 }} to {{ $suppliers->lastItem() ? $suppliers->lastItem() : 0 }} of {{ $suppliers->total() }} records
+                    @if($suppliers->lastPage() > 1)
+                        (Page {{ $suppliers->currentPage() }} of {{ $suppliers->lastPage() }})
+                    @endif
                 </div>
+                
+                @if($suppliers->hasPages())
+                    <nav aria-label="Page navigation">
+                        {{ $suppliers->withQueryString()->links('pagination::simple-bootstrap-5') }}
+                    </nav>
+                @endif
             </div>
         </div>
     </div>
@@ -1180,7 +1329,7 @@
             @csrf
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">New Supplier</h5>
+                    <h5 class="modal-title">Create New Supplier</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -1228,7 +1377,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Create Supplier</button>
                 </div>
             </div>
@@ -1237,7 +1386,7 @@
 </div>
 
 @foreach($suppliers as $supplier)
-    {{-- VIEW MODAL - Updated to match Add modal style --}}
+    {{-- VIEW MODAL - Updated to match accounts.blade.php style --}}
     <div class="modal fade" id="viewModal{{ $supplier->id }}" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1247,52 +1396,65 @@
                 </div>
                 <div class="modal-body">
                     <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Supplier ID</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $supplier->SupplierID }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Supplier ID</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $supplier->SupplierID }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Supplier Name</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $supplier->SupplierName }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Supplier Name</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $supplier->SupplierName }}" readonly>
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Contact Number</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $supplier->SupplierContactNo ?? '—' }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Contact Number</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $supplier->SupplierContactNo ?? '—' }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Products Supplied</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $supplier->products_count ?? 0 }} product{{ ($supplier->products_count ?? 0) != 1 ? 's' : '' }}" readonly>
+                            </div>
                         </div>
                         
                         <div class="col-12">
-                            <label class="form-label">Address</label>
-                            <textarea class="form-control readonly-field" rows="3" readonly>{{ $supplier->Address ?? '—' }}</textarea>
-                        </div>
-                        
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Products Supplied</label>
-                            <input type="text" class="form-control readonly-field" value="{{ $supplier->products_count ?? 0 }} product{{ ($supplier->products_count ?? 0) != 1 ? 's' : '' }}" readonly>
-                        </div>
-                        
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Status</label>
-                            <div class="d-flex align-items-center">
-                                <input type="text" class="form-control readonly-field me-2" value="{{ $supplier->Status }}" readonly style="flex: 1;">
-                               
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control readonly-field" rows="3" readonly>{{ $supplier->Address ?? '—' }}</textarea>
                             </div>
-                            @if($supplier->Status === 'Inactive' && ($supplier->products_count ?? 0) > 0)
-                                <div class="text-danger mt-1">
-                                    <i class="fas fa-exclamation-triangle"></i> Products cannot be ordered from this supplier
-                                </div>
-                            @endif
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Date Added</label>
-                            <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($supplier->created_at)->format('M d, Y h:i A') }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $supplier->Status }}" readonly>
+                                @if($supplier->Status === 'Inactive' && ($supplier->products_count ?? 0) > 0)
+                                    <div class="text-danger mt-1">
+                                        <i class="fas fa-exclamation-triangle"></i> Products cannot be ordered from this supplier
+                                    </div>
+                                @endif
+                            </div>
                         </div>
                         
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Last Updated</label>
-                            <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($supplier->updated_at)->format('M d, Y h:i A') }}" readonly>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Date Added</label>
+                                <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($supplier->created_at)->format('M d, Y H:i') }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Last Updated</label>
+                                <input type="text" class="form-control readonly-field" value="{{ \Carbon\Carbon::parse($supplier->updated_at)->format('M d, Y H:i') }}" readonly>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1361,48 +1523,15 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-primary">Update Supplier</button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
-
-    {{-- DELETE MODAL --}}
-    <div class="modal fade" id="deleteModal{{ $supplier->id }}" tabindex="-1">
-        <div class="modal-dialog">
-            <form action="{{ route('admin.supplier.destroy', $supplier->SupplierID) }}" method="POST">
-                @csrf
-                @method('DELETE')
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title text-danger">Delete Supplier</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Are you sure you want to <strong>permanently delete</strong> this supplier?</p>
-                        <div class="alert alert-danger">
-                            <strong>{{ $supplier->SupplierName }}</strong><br>
-                            <small>{{ $supplier->SupplierID }}</small>
-                        </div>
-                        @if(($supplier->products_count ?? 0) > 0)
-                            <div class="alert alert-warning">
-                                <i class="fas fa-exclamation-triangle me-2"></i>
-                                This supplier has {{ $supplier->products_count ?? 0 }} product(s). Deleting this supplier will affect those products.
-                            </div>
-                        @endif
-                        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
 @endforeach
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     // Mobile sidebar functionality
@@ -1485,7 +1614,7 @@
         e.stopPropagation();
     });
     
-    // Search functionality
+    // Search functionality - Updated for pagination
     searchInput.addEventListener('input', function() {
         currentFilters.search = this.value.toLowerCase();
         filterSuppliers();
@@ -1560,6 +1689,9 @@
                 currentFilters.products.push('Without Products');
             }
         }
+        
+        // Get search value from input
+        currentFilters.search = searchInput.value.trim().toLowerCase();
     }
     
     function updateActiveFilters() {
@@ -1633,19 +1765,25 @@
         // Remove the specific filter and update the UI
         if (filterType.startsWith('status-')) {
             const filterName = filterType.replace('status-', '').replace('-', ' ');
-            const index = currentFilters.status.indexOf(
-                filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-            );
+            const statusName = filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+            const index = currentFilters.status.indexOf(statusName);
             if (index > -1) {
                 currentFilters.status.splice(index, 1);
             }
+            // If no status selected, set to "All Status"
+            if (currentFilters.status.length === 0) {
+                currentFilters.status = ['All Status'];
+            }
         } else if (filterType.startsWith('products-')) {
             const filterName = filterType.replace('products-', '').replace('-', ' ');
-            const index = currentFilters.products.indexOf(
-                filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-            );
+            const productName = filterName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+            const index = currentFilters.products.indexOf(productName);
             if (index > -1) {
                 currentFilters.products.splice(index, 1);
+            }
+            // If no products selected, set to "All Suppliers"
+            if (currentFilters.products.length === 0) {
+                currentFilters.products = ['All Suppliers'];
             }
         } else if (filterType === 'search') {
             currentFilters.search = '';
@@ -1676,10 +1814,39 @@
     
     function filterSuppliers() {
         const rows = suppliersTableBody.getElementsByTagName('tr');
+        const noFilteredRow = document.getElementById('noFilteredSuppliersRow');
         let visibleCount = 0;
         
+        // Hide the "no filtered suppliers" row initially
+        if (noFilteredRow) {
+            noFilteredRow.style.display = 'none';
+        }
+        
+        // Count only actual supplier rows (not message rows)
+        let supplierRowCount = 0;
         for (let row of rows) {
-            if (row.cells.length < 2) continue; // Skip empty rows
+            if (row.id !== 'noFilteredSuppliersRow' && row.id !== 'noSuppliersRow' && row.cells.length >= 2) {
+                supplierRowCount++;
+            }
+        }
+        
+        // If there are no supplier rows at all, show the "no suppliers" message
+        if (supplierRowCount === 0) {
+            if (noFilteredRow) {
+                noFilteredRow.style.display = '';
+            }
+            // Update total count to show 0
+            if (totalCount) {
+                totalCount.textContent = 0;
+            }
+            return;
+        }
+        
+        for (let row of rows) {
+            // Skip the "no filtered suppliers" row and empty rows
+            if (row.id === 'noFilteredSuppliersRow' || row.id === 'noSuppliersRow' || row.cells.length < 2) {
+                continue;
+            }
             
             const name = row.cells[1].textContent.toLowerCase();
             const status = row.cells[5].textContent.trim();
@@ -1715,13 +1882,26 @@
             }
         }
         
-        // Update total count
-        totalCount.textContent = visibleCount;
+        // Show "no suppliers found" message if no rows are visible on current page
+        if (visibleCount === 0 && supplierRowCount > 0 && noFilteredRow) {
+            noFilteredRow.style.display = '';
+        }
+        
+        // Update total count to show filtered count (for current page only)
+        if (totalCount) {
+            totalCount.textContent = visibleCount;
+        }
     }
     
     // Initialize filtering on page load
     document.addEventListener('DOMContentLoaded', function() {
         filterSuppliers();
+        
+        // Remove success alert header if exists (keeping only localhost alert)
+        const successAlert = document.querySelector('.alert-success');
+        if (successAlert) {
+            successAlert.remove();
+        }
     });
 
     // Handle window resize
@@ -1834,6 +2014,60 @@
                 this.classList.remove('is-invalid');
             }
         });
+    });
+
+    // Handle delete supplier with confirmation dialog (same style as accounts)
+    document.querySelectorAll('.delete-supplier-btn').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const supplierId = this.getAttribute('data-supplier-id');
+            const supplierName = this.getAttribute('data-supplier-name');
+            
+            const confirmMessage = `Are you sure you want to PERMANENTLY DELETE this supplier?\n\n` +
+                                 `Supplier: ${supplierName}\n\n` +
+                                 `WARNING: This action cannot be undone!`;
+            
+            if (confirm(confirmMessage)) {
+                // Create a form and submit it
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `{{ url('admin/supplier') }}/${supplierId}`;
+                
+                // Add CSRF token
+                const csrfToken = document.createElement('input');
+                csrfToken.type = 'hidden';
+                csrfToken.name = '_token';
+                csrfToken.value = '{{ csrf_token() }}';
+                form.appendChild(csrfToken);
+                
+                // Add method spoofing for DELETE
+                const methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = '_method';
+                methodInput.value = 'DELETE';
+                form.appendChild(methodInput);
+                
+                // Append to body and submit
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    });
+
+    // Display flash messages after page loads (same as accounts) - KEPT for localhost messages
+    document.addEventListener('DOMContentLoaded', function() {
+        @if(session('success'))
+            setTimeout(function() {
+                alert('{{ session('success') }}');
+            }, 100);
+        @endif
+
+        @if(session('error'))
+            setTimeout(function() {
+                alert('{{ session('error') }}');
+            }, 100);
+        @endif
     });
 </script>
 </body>

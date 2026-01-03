@@ -24,12 +24,44 @@ class SupplierController extends Controller
             });
         }
 
-        // Filter by status
-        if ($request->has('status') && is_array($request->status) && count($request->status) > 0) {
-            $query->whereIn('Status', $request->status);
+        // Filter by status - check both 'status' and 'status[]'
+        $statuses = $request->has('status[]') ? $request->input('status[]', []) : ($request->has('status') ? (array)$request->input('status', []) : []);
+        if (!empty($statuses) && count($statuses) > 0) {
+            $query->whereIn('Status', $statuses);
         }
 
-        $suppliers = $query->orderBy('SupplierName')
+        // Filter by products - check both 'products' and 'products[]'
+        $products = $request->has('products[]') ? $request->input('products[]', []) : ($request->has('products') ? (array)$request->input('products', []) : []);
+        if (!empty($products) && count($products) > 0) {
+            $query->where(function($q) use ($products) {
+                foreach ($products as $product) {
+                    if ($product === 'with') {
+                        // With products: products_count >= 1
+                        $q->orWhere(DB::raw('(SELECT COUNT(*) FROM products WHERE products.SupplierID = suppliers.SupplierID)'), '>=', 1);
+                    } elseif ($product === 'without') {
+                        // Without products: products_count = 0
+                        $q->orWhere(DB::raw('(SELECT COUNT(*) FROM products WHERE products.SupplierID = suppliers.SupplierID)'), '=', 0);
+                    }
+                }
+            });
+        }
+
+        // Sorting
+        $sortColumn = $request->input('sort', 'SupplierID');
+        $sortDirection = $request->input('direction', 'asc');
+        
+        // Validate sort column to prevent SQL injection
+        $allowedSortColumns = ['SupplierID', 'SupplierName', 'SupplierContactNo', 'Status'];
+        if (!in_array($sortColumn, $allowedSortColumns)) {
+            $sortColumn = 'SupplierID';
+        }
+        
+        // Validate sort direction
+        if (!in_array(strtolower($sortDirection), ['asc', 'desc'])) {
+            $sortDirection = 'asc';
+        }
+
+        $suppliers = $query->orderBy($sortColumn, $sortDirection)
             ->paginate(3)
             ->appends($request->query()); // Keep search/filter params in pagination links
 
@@ -43,7 +75,7 @@ class SupplierController extends Controller
             // Exactly 11 digits, starting with 09 (e.g. 09123456789)
             'SupplierContactNo' => 'required|string|size:11|regex:/^09\d{9}$/',
             'Address'           => 'required|string',
-            'Status'            => 'required|in:Active,Inactive'
+            'Status'            => 'required|in:Active,Inactive,Pending'
         ]);
 
         // Auto-generate SupplierID: SUP001, SUP002...

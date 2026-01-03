@@ -547,6 +547,35 @@
             padding: 12px 16px;
             white-space: nowrap;
         }
+
+        .table th.sortable {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 30px;
+            transition: background-color 0.2s;
+        }
+
+        .table th.sortable:hover {
+            background-color: #f8f9fa;
+        }
+
+        .table th.sortable .sort-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            font-size: 0.75rem;
+        }
+
+        .table th.sortable.active .sort-icon {
+            color: var(--primary-color);
+        }
+
+        .table th.sortable .sort-icon i {
+            display: block;
+        }
         
         .table td {
             padding: 16px;
@@ -556,7 +585,6 @@
         
         .status-badge {
             padding: 6px 12px;
-            border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 500;
             white-space: nowrap;
@@ -568,6 +596,22 @@
         
         .status-inactive {
             color: var(--danger-color);
+        }
+        
+        .status-pending {
+            color: var(--warning-color);
+        }
+
+        /* Products Badge - Same style as dashboard unit-sold-badge */
+        .products-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+            background: rgba(59, 49, 131, 0.12);
+            color: var(--primary-color);
+            border: 1px solid rgba(59, 49, 131, 0.2);
         }
 
         .action-buttons {
@@ -987,7 +1031,6 @@
     
     if ($user) {
         // Check if user has an employee record
-        // Method 1: If user has employee relationship
         if (isset($user->employee) && $user->employee) {
             $employeeName = $user->employee->EmployeeName ?? 
                            ($user->employee->EmployeeFName . ' ' . $user->employee->EmployeeLName) ?? 
@@ -1004,6 +1047,22 @@
             $employeeName = $user->name ?? 'Admin';
         }
     }
+    
+    // Get current filter values from request
+    $search = request('search', '');
+    $statusFilter = request('status', []);
+    $productsFilter = request('products', []);
+    
+    // Convert arrays to proper format
+    if (!is_array($statusFilter)) {
+        $statusFilter = $statusFilter ? explode(',', $statusFilter) : [];
+    }
+    if (!is_array($productsFilter)) {
+        $productsFilter = $productsFilter ? explode(',', $productsFilter) : [];
+    }
+    
+    // Do NOT set defaults here - let JavaScript handle the initial state
+    // Only use these arrays to check which boxes should be checked based on URL params
 @endphp
 
 <button class="sidebar-toggle" id="sidebarToggle">
@@ -1126,69 +1185,109 @@
             
             <div class="filter-container">
                 <div class="search-filter-section">
-                    <div class="input-group search-input">
-                        <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-                        <input type="text" class="form-control" placeholder="Search..." id="searchInput">
-                    </div>
-                    
-                    <div class="filter-dropdown">
-                        <button class="filter-toggle" id="filterToggle">
-                            <i class="fas fa-filter"></i>
-                            <span>Filter</span>
-                            <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
-                        </button>
-                        
-                        <div class="filter-menu" id="filterMenu" style="display: none;">
-                            <!-- Status Filters -->
-                            <div class="filter-section">
-                                <div class="filter-section-title">Supplier Status</div>
-                                <div class="filter-options">
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="status-all" checked>
-                                        <label for="status-all">All Status</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="status-active">
-                                        <label for="status-active">Active</label>
-                                    </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="status-inactive">
-                                        <label for="status-inactive">Inactive</label>
-                                    </div>
-                                </div>
+                    <form method="GET" action="{{ route('admin.supplier') }}" class="filter-form" id="filterForm">
+                        <div class="search-filter-row">
+                            <div class="input-group search-input">
+                                <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" placeholder="Search..." id="searchInput" name="search" value="{{ $search }}">
                             </div>
                             
-                            <!-- Products Filters -->
-                            <div class="filter-section">
-                                <div class="filter-section-title">Products Supplied</div>
-                                <div class="filter-options">
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="products-all" checked>
-                                        <label for="products-all">All Suppliers</label>
+                            <div class="filter-dropdown">
+                                <button type="button" class="filter-toggle" id="filterToggle">
+                                    <i class="fas fa-filter"></i>
+                                    <span>Filter</span>
+                                    <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                                </button>
+                                
+                                <div class="filter-menu" id="filterMenu" style="display: none;">
+                                    <!-- Status Filters -->
+                                    <div class="filter-section">
+                                        <div class="filter-section-title">Supplier Status</div>
+                                        <div class="filter-options">
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="status-all">
+                                                <label for="status-all">All Status</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="status-active" name="status_active">
+                                                <label for="status-active">Active</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="status-inactive" name="status_inactive">
+                                                <label for="status-inactive">Inactive</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="status-pending" name="status_pending">
+                                                <label for="status-pending">Pending</label>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="products-with">
-                                        <label for="products-with">With Products</label>
+                                    
+                                    <!-- Products Filters -->
+                                    <div class="filter-section">
+                                        <div class="filter-section-title">Products Supplied</div>
+                                        <div class="filter-options">
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="products-all">
+                                                <label for="products-all">All Suppliers</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="products-with" name="products_with">
+                                                <label for="products-with">With Products</label>
+                                            </div>
+                                            <div class="filter-option">
+                                                <input type="checkbox" id="products-without" name="products_without">
+                                                <label for="products-without">Without Products</label>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="filter-option">
-                                        <input type="checkbox" id="products-without">
-                                        <label for="products-without">Without Products</label>
+                                    
+                                    <!-- Action Buttons -->
+                                    <div class="filter-actions">
+                                        <button type="button" class="btn-apply" id="applyFilters">Apply Filters</button>
+                                        <button type="button" class="btn-clear" id="clearFilters">Reset Filters</button>
                                     </div>
                                 </div>
-                            </div>
-                            
-                            <!-- Action Buttons -->
-                            <div class="filter-actions">
-                                <button class="btn-apply" id="applyFilters">Apply Filters</button>
-                                <button class="btn-clear" id="clearFilters">Reset Filters</button>
                             </div>
                         </div>
-                    </div>
+                        <!-- Hidden inputs for status filters -->
+                        @foreach($statusFilter as $status)
+                            <input type="hidden" name="status[]" value="{{ $status }}">
+                        @endforeach
+                        <!-- Hidden inputs for products filters -->
+                        @foreach($productsFilter as $product)
+                            <input type="hidden" name="products[]" value="{{ $product }}">
+                        @endforeach
+                    </form>
                 </div>
                 
                 <!-- Active Filters Display -->
                 <div class="active-filters" id="activeFilters">
-                    <!-- Filter tags will be dynamically added here -->
+                    @if($search)
+                        <div class="filter-tag">
+                            <span>Search: "{{ $search }}"</span>
+                            <button class="filter-tag-remove" data-filter="search" data-value="{{ $search }}">×</button>
+                        </div>
+                    @endif
+                    @if(count($statusFilter) < 3 && count($statusFilter) > 0)
+                        @foreach($statusFilter as $status)
+                            <div class="filter-tag">
+                                <span>Status: {{ $status }}</span>
+                                <button class="filter-tag-remove" data-filter="status" data-value="{{ $status }}">×</button>
+                            </div>
+                        @endforeach
+                    @endif
+                    @if(count($productsFilter) < 2 && count($productsFilter) > 0)
+                        @foreach($productsFilter as $product)
+                            @php
+                                $productLabel = $product == 'with' ? 'With Products' : 'Without Products';
+                            @endphp
+                            <div class="filter-tag">
+                                <span>{{ $productLabel }}</span>
+                                <button class="filter-tag-remove" data-filter="products" data-value="{{ $product }}">×</button>
+                            </div>
+                        @endforeach
+                    @endif
                 </div>
             </div>
         </div>
@@ -1230,10 +1329,41 @@
                 <table class="table table-hover">
                     <thead>
                         <tr>
-                            <th>SUPPLIER ID</th>
+                            @php
+                                $currentSort = request('sort', 'SupplierID');
+                                $currentDirection = request('direction', 'asc');
+                                
+                                function getSortUrl($column, $currentSort, $currentDirection) {
+                                    $params = request()->all();
+                                    $params['sort'] = $column;
+                                    
+                                    // Toggle direction if clicking the same column
+                                    if ($currentSort === $column && $currentDirection === 'asc') {
+                                        $params['direction'] = 'desc';
+                                    } else {
+                                        $params['direction'] = 'asc';
+                                    }
+                                    
+                                    return route('admin.supplier', $params);
+                                }
+                                
+                                function getSortIcon($column, $currentSort, $currentDirection) {
+                                    if ($currentSort !== $column) {
+                                        return '<i class="fas fa-sort"></i>';
+                                    }
+                                    return $currentDirection === 'asc' 
+                                        ? '<i class="fas fa-sort-up"></i>' 
+                                        : '<i class="fas fa-sort-down"></i>';
+                                }
+                            @endphp
+                            <th class="sortable {{ $currentSort === 'SupplierID' ? 'active' : '' }}" 
+                                onclick="window.location.href='{{ getSortUrl('SupplierID', $currentSort, $currentDirection) }}'">
+                                SUPPLIER ID
+                                <span class="sort-icon">{!! getSortIcon('SupplierID', $currentSort, $currentDirection) !!}</span>
+                            </th>
                             <th>SUPPLIER NAME</th>
                             <th>CONTACT</th>
-                            <th>ADDRESS</th>
+                            <th class="d-none d-md-table-cell">ADDRESS</th>
                             <th>PRODUCTS</th>
                             <th>STATUS</th>
                             <th>ACTIONS</th>
@@ -1247,7 +1377,6 @@
                             </td>
                             <td>
                                 <div class="fw-600">{{ $supplier->SupplierName }}</div>
-                                <small class="text-muted">Supplier</small>
                             </td>
                             <td>
                                 {{ $supplier->SupplierContactNo }}
@@ -1255,25 +1384,25 @@
                                     <br><small class="text-danger"><i class="fas fa-exclamation-circle"></i> Products restricted</small>
                                 @endif
                             </td>
-                            <td>
+                            <td class="d-none d-md-table-cell">
                                 <div class="text-truncate" style="max-width: 200px;" title="{{ $supplier->Address }}">
                                     {{ $supplier->Address }}
                                 </div>
                             </td>
                             <td>
-                                <strong class="text-primary">{{ $supplier->products_count ?? 0 }}</strong>
+                                <span class="products-badge">{{ $supplier->products_count ?? 0 }}</span>
                             </td>
                             <td>
-                                <span class="status-badge {{ $supplier->Status === 'Active' ? 'status-active' : 'status-inactive' }}">
+                                <span class="status-badge {{ $supplier->Status === 'Active' ? 'status-active' : ($supplier->Status === 'Inactive' ? 'status-inactive' : 'status-pending') }}">
                                     {{ $supplier->Status }}
                                 </span>
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewModal{{ $supplier->id }}" title="View">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewModal{{ $supplier->SupplierID }}" title="View">
                                         <i class="fas fa-eye"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $supplier->id }}" title="Edit">
+                                    <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $supplier->SupplierID }}" title="Edit">
                                         <i class="fas fa-pencil"></i>
                                     </button>
                                     <button class="btn btn-sm btn-outline-danger delete-supplier-btn" 
@@ -1293,12 +1422,6 @@
                             </td>
                         </tr>
                         @endforelse
-                        <tr id="noFilteredSuppliersRow" style="display: none;">
-                            <td colspan="7" class="text-center text-muted py-5">
-                                <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
-                                No suppliers found matching the selected filters.
-                            </td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -1322,7 +1445,7 @@
     </div>
 </main>
 
-{{-- ADD SUPPLIER MODAL --}}
+{{-- ADD SUPPLIER MODAL - MODIFIED TO SINGLE COLUMN --}}
 <div class="modal fade" id="addSupplierModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <form action="{{ route('admin.supplier.store') }}" method="POST" id="addSupplierForm">
@@ -1333,45 +1456,58 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Supplier Name <span class="text-danger">*</span></label>
-                            <input type="text" name="SupplierName" class="form-control {{ $errors->has('SupplierName') ? 'is-invalid' : '' }}" value="{{ old('SupplierName') }}" required>
-                            @if($errors->has('SupplierName'))
-                                <div class="invalid-feedback">{{ $errors->first('SupplierName') }}</div>
-                            @endif
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Contact Number <span class="text-danger">*</span></label>
-                            <input type="text" name="SupplierContactNo" class="form-control {{ $errors->has('SupplierContactNo') ? 'is-invalid' : '' }}" 
-                                   value="{{ old('SupplierContactNo') }}" 
-                                   pattern="09[0-9]{9}" 
-                                   maxlength="11"
-                                   placeholder="09XXXXXXXXX"
-                                   oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)"
-                                   required>
-                            @if($errors->has('SupplierContactNo'))
-                                <div class="invalid-feedback">{{ $errors->first('SupplierContactNo') }}</div>
-                            @endif
-                        </div>
+                    {{-- Single column layout --}}
+                    <div class="row">
                         <div class="col-12">
-                            <label class="form-label">Address <span class="text-danger">*</span></label>
-                            <textarea name="Address" class="form-control {{ $errors->has('Address') ? 'is-invalid' : '' }}" rows="3" required>{{ old('Address') }}</textarea>
-                            @if($errors->has('Address'))
-                                <div class="invalid-feedback">{{ $errors->first('Address') }}</div>
-                            @endif
+                            <div class="mb-3">
+                                <label class="form-label">Supplier Name <span class="text-danger">*</span></label>
+                                <input type="text" name="SupplierName" class="form-control {{ $errors->has('SupplierName') ? 'is-invalid' : '' }}" 
+                                       value="{{ old('SupplierName') }}" 
+                                       required 
+                                       placeholder="Enter supplier name">
+                                @if($errors->has('SupplierName'))
+                                    <div class="invalid-feedback">{{ $errors->first('SupplierName') }}</div>
+                                @endif
+                            </div>
                         </div>
-                        <div class="col-12 col-md-6">
-                            <label class="form-label">Status <span class="text-danger">*</span></label>
-                            <select name="Status" class="form-select" required>
-                                <option value="Active" selected>Active</option>
-                                <option value="Inactive">Inactive</option>
-                            </select>
-                            <div class="mt-2">
-                                <div class="alert alert-info" id="inactiveWarning" style="display: none;">
-                                    <i class="fas fa-info-circle me-2"></i>
-                                    <small>Inactive suppliers cannot have products ordered from them.</small>
+                        
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+                                <input type="text" name="SupplierContactNo" class="form-control {{ $errors->has('SupplierContactNo') ? 'is-invalid' : '' }}" 
+                                       value="{{ old('SupplierContactNo') }}" 
+                                       pattern="09[0-9]{9}" 
+                                       maxlength="11"
+                                       placeholder="09XXXXXXXXX"
+                                       oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)"
+                                       required>
+                                @if($errors->has('SupplierContactNo'))
+                                    <div class="invalid-feedback">{{ $errors->first('SupplierContactNo') }}</div>
+                                @endif
+                               
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Address <span class="text-danger">*</span></label>
+                                <textarea name="Address" class="form-control {{ $errors->has('Address') ? 'is-invalid' : '' }}" 
+                                          rows="3" 
+                                          required 
+                                          placeholder="Enter complete address">{{ old('Address') }}</textarea>
+                                @if($errors->has('Address'))
+                                    <div class="invalid-feedback">{{ $errors->first('Address') }}</div>
+                                @endif
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <div class="readonly-field">
+                                    Pending
                                 </div>
+                                <input type="hidden" name="Status" value="Pending">
                             </div>
                         </div>
                     </div>
@@ -1387,7 +1523,7 @@
 
 @foreach($suppliers as $supplier)
     {{-- VIEW MODAL - Updated to match accounts.blade.php style --}}
-    <div class="modal fade" id="viewModal{{ $supplier->id }}" tabindex="-1">
+    <div class="modal fade" id="viewModal{{ $supplier->SupplierID }}" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1466,9 +1602,9 @@
     </div>
 
     {{-- EDIT MODAL --}}
-    <div class="modal fade" id="editModal{{ $supplier->id }}" tabindex="-1">
+    <div class="modal fade" id="editModal{{ $supplier->SupplierID }}" tabindex="-1">
         <div class="modal-dialog modal-lg">
-            <form action="{{ route('admin.supplier.update', $supplier->SupplierID) }}" method="POST" id="editForm{{ $supplier->id }}">
+            <form action="{{ route('admin.supplier.update', $supplier->SupplierID) }}" method="POST" id="editForm{{ $supplier->SupplierID }}">
                 @csrf
                 @method('PUT')
                 <div class="modal-content">
@@ -1479,7 +1615,7 @@
                     <div class="modal-body">
                         <div class="row g-3">
                             <div class="col-12 col-md-6">
-                                <label class="form-label">Supplier Name <span class="text-danger">*</span></label>
+                                <label class="form-label">Supplier Name</label>
                                 <input type="text" name="SupplierName" class="form-control {{ $errors->has('SupplierName') ? 'is-invalid' : '' }}" 
                                        value="{{ old('SupplierName', $supplier->SupplierName) }}" required>
                                 @if($errors->has('SupplierName'))
@@ -1487,7 +1623,7 @@
                                 @endif
                             </div>
                             <div class="col-12 col-md-6">
-                                <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+                                <label class="form-label">Contact Number</label>
                                 <input type="text" name="SupplierContactNo" class="form-control {{ $errors->has('SupplierContactNo') ? 'is-invalid' : '' }}"
                                        value="{{ old('SupplierContactNo', $supplier->SupplierContactNo) }}" 
                                        pattern="09[0-9]{9}" 
@@ -1498,25 +1634,25 @@
                                 @if($errors->has('SupplierContactNo'))
                                     <div class="invalid-feedback">{{ $errors->first('SupplierContactNo') }}</div>
                                 @endif
-                                <small class="text-muted">Must be exactly 11 digits and start with 09 (e.g., 09123456789)</small>
+                                
                             </div>
                             <div class="col-12">
-                                <label class="form-label">Address <span class="text-danger">*</span></label>
+                                <label class="form-label">Address </label>
                                 <textarea name="Address" class="form-control {{ $errors->has('Address') ? 'is-invalid' : '' }}" rows="3" required>{{ old('Address', $supplier->Address) }}</textarea>
                                 @if($errors->has('Address'))
                                     <div class="invalid-feedback">{{ $errors->first('Address') }}</div>
                                 @endif
                             </div>
                             <div class="col-12 col-md-6">
-                                <label class="form-label">Status <span class="text-danger">*</span></label>
+                                <label class="form-label">Status </label>
                                 <select name="Status" class="form-select" required onchange="showInactiveWarningEdit(this, {{ $supplier->products_count ?? 0 }})">
                                     <option value="Active" {{ $supplier->Status == 'Active' ? 'selected' : '' }}>Active</option>
                                     <option value="Inactive" {{ $supplier->Status == 'Inactive' ? 'selected' : '' }}>Inactive</option>
                                 </select>
                                 <div class="mt-2">
-                                    <div class="alert alert-warning" id="inactiveWarningEdit{{ $supplier->id }}" style="display: {{ $supplier->Status == 'Inactive' && ($supplier->products_count ?? 0) > 0 ? 'block' : 'none' }};">
+                                    <div class="alert alert-warning" id="inactiveWarningEdit{{ $supplier->SupplierID }}" style="display: {{ ($supplier->Status == 'Inactive' || $supplier->Status == 'Pending') && ($supplier->products_count ?? 0) > 0 ? 'block' : 'none' }};">>
                                         <i class="fas fa-exclamation-triangle me-2"></i>
-                                        <small>This supplier has {{ $supplier->products_count ?? 0 }} product(s). If set to Inactive, these products cannot be ordered.</small>
+                                        <small>This supplier has {{ $supplier->products_count ?? 0 }} product(s). If set to Inactive/Pending, these products cannot be ordered.</small>
                                     </div>
                                 </div>
                             </div>
@@ -1568,6 +1704,15 @@
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
     const searchInput = document.getElementById('searchInput');
+    const filterForm = document.getElementById('filterForm');
+    
+    // Prevent form from submitting normally
+    if (filterForm) {
+        filterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            return false;
+        });
+    }
     
     // User dropdown functionality
     const userDropdownToggle = document.getElementById('userDropdownToggle');
@@ -1624,14 +1769,54 @@
             checkbox.checked = false;
         });
         
-        // Set default values
+        // Set default values - only check "All" checkboxes
         document.getElementById('status-all').checked = true;
         document.getElementById('products-all').checked = true;
         
         // Clear search
         searchInput.value = '';
         
+        // Submit to server with defaults
         submitFilters();
+    });
+    
+    // Handle "All Status" checkbox
+    document.getElementById('status-all').addEventListener('change', function() {
+        // When "All Status" is unchecked, uncheck all individual status checkboxes
+        if (!this.checked) {
+            document.getElementById('status-active').checked = false;
+            document.getElementById('status-inactive').checked = false;
+            document.getElementById('status-pending').checked = false;
+        }
+        // When "All Status" is checked, just keep the current state of individual checkboxes
+    });
+    
+    // Handle individual status checkboxes
+    ['status-active', 'status-inactive', 'status-pending'].forEach(id => {
+        document.getElementById(id).addEventListener('change', function() {
+            // When any individual status is checked/unchecked, uncheck "All Status"
+            // Do NOT auto-check "All Status" even if all individual items are checked
+            document.getElementById('status-all').checked = false;
+        });
+    });
+    
+    // Handle "All Products" checkbox
+    document.getElementById('products-all').addEventListener('change', function() {
+        // When "All Products" is unchecked, uncheck all individual product checkboxes
+        if (!this.checked) {
+            document.getElementById('products-with').checked = false;
+            document.getElementById('products-without').checked = false;
+        }
+        // When "All Products" is checked, just keep the current state of individual checkboxes
+    });
+    
+    // Handle individual product checkboxes
+    ['products-with', 'products-without'].forEach(id => {
+        document.getElementById(id).addEventListener('change', function() {
+            // When any individual product is checked/unchecked, uncheck "All Products"
+            // Do NOT auto-check "All Products" even if all individual items are checked
+            document.getElementById('products-all').checked = false;
+        });
     });
     
     function submitFilters() {
@@ -1643,18 +1828,42 @@
             params.append('search', searchInput.value.trim());
         }
         
-        // Add status filters (unless "All Status" is selected)
+        // Add status filters
+        // Only add if NOT "All Status" (if all status unchecked, don't send any status params = means all)
         if (!document.getElementById('status-all').checked) {
-            if (document.getElementById('status-active').checked) {
+            // Specific statuses selected
+            if (document.getElementById('status-active')?.checked) {
                 params.append('status[]', 'Active');
             }
-            if (document.getElementById('status-inactive').checked) {
+            if (document.getElementById('status-inactive')?.checked) {
                 params.append('status[]', 'Inactive');
             }
+            if (document.getElementById('status-pending')?.checked) {
+                params.append('status[]', 'Pending');
+            }
         }
+        // If "All Status" is checked, don't add any status[] params (empty = all)
+        
+        // Add products filters
+        // Only add if NOT "All Products" (if all products unchecked, don't send any products params = means all)
+        if (!document.getElementById('products-all').checked) {
+            // Specific products selected
+            if (document.getElementById('products-with')?.checked) {
+                params.append('products[]', 'with');
+            }
+            if (document.getElementById('products-without')?.checked) {
+                params.append('products[]', 'without');
+            }
+        }
+        // If "All Products" is checked, don't add any products[] params (empty = all)
+        
+        // Debug log to console
+        console.log('Filter params:', params.toString());
         
         // Redirect with query parameters
-        window.location.href = '{{ route("admin.supplier") }}' + (params.toString() ? '?' + params.toString() : '');
+        const url = '{{ route("admin.supplier") }}' + (params.toString() ? '?' + params.toString() : '');
+        console.log('Redirecting to:', url);
+        window.location.href = url;
     }
     
     // Restore filter state from URL parameters on page load
@@ -1669,20 +1878,36 @@
         // Restore status filters
         const statuses = params.getAll('status[]');
         if (statuses.length > 0) {
+            // User selected specific statuses - uncheck "All" and check only the selected ones
             document.getElementById('status-all').checked = false;
             document.getElementById('status-active').checked = statuses.includes('Active');
             document.getElementById('status-inactive').checked = statuses.includes('Inactive');
+            document.getElementById('status-pending').checked = statuses.includes('Pending');
         } else {
-            // Default to all if not specified
+            // No status filters - check only "All Status", leave individual ones unchecked
             document.getElementById('status-all').checked = true;
+            document.getElementById('status-active').checked = false;
+            document.getElementById('status-inactive').checked = false;
+            document.getElementById('status-pending').checked = false;
         }
         
-        // Default products to all
-        document.getElementById('products-all').checked = true;
+        // Restore products filters
+        const products = params.getAll('products[]');
+        if (products.length > 0) {
+            // User selected specific products - uncheck "All" and check only the selected ones
+            document.getElementById('products-all').checked = false;
+            document.getElementById('products-with').checked = products.includes('with');
+            document.getElementById('products-without').checked = products.includes('without');
+        } else {
+            // No product filters - check only "All Products", leave individual ones unchecked
+            document.getElementById('products-all').checked = true;
+            document.getElementById('products-with').checked = false;
+            document.getElementById('products-without').checked = false;
+        }
         
         // Update active filters display
         updateActiveFiltersFromURL();
-    });
+    }, { once: true });
     
     function updateActiveFiltersFromURL() {
         const params = new URLSearchParams(window.location.search);
@@ -1691,16 +1916,21 @@
         // Check if we have any filters
         const hasSearch = params.has('search');
         const statuses = params.getAll('status[]');
-        const hasCustomStatus = statuses.length > 0 && statuses.length < 2;
+        const products = params.getAll('products[]');
         
-        if (!hasSearch && !hasCustomStatus) {
+        // Show status tags only if not all 3 statuses are selected
+        const hasCustomStatus = statuses.length > 0 && statuses.length < 3;
+        // Show product tags only if not all 2 products are selected
+        const hasCustomProducts = products.length > 0 && products.length < 2;
+        
+        if (!hasSearch && !hasCustomStatus && !hasCustomProducts) {
             activeFilters.classList.remove('has-filters');
             return;
         }
         
         activeFilters.classList.add('has-filters');
         
-        // Add status filter tags
+        // Add status filter tags (only if not all 3 selected)
         if (hasCustomStatus) {
             statuses.forEach(status => {
                 const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
@@ -1708,7 +1938,16 @@
             });
         }
         
-        // Do NOT add search filter tag - only show status filters
+        // Add products filter tags (only if not all 2 selected)
+        if (hasCustomProducts) {
+            products.forEach(product => {
+                const label = product === 'with' ? 'With Products' : 'Without Products';
+                const productTag = createFilterTag(`Products: ${label}`, `products-${product}`);
+                activeFilters.appendChild(productTag);
+            });
+        }
+        
+        // Do NOT add search filter tag - only show status and products filters
     }
     
     function createFilterTag(text, filterType) {
@@ -1748,26 +1987,24 @@
             if (statuses.length === 0) {
                 params.delete('status[]');
             }
+        } else if (filterType.startsWith('products-')) {
+            const productValue = filterType.replace('products-', '');
+            const products = params.getAll('products[]').filter(p => p !== productValue);
+            
+            // Remove all products params and re-add without the removed one
+            params.delete('products[]');
+            products.forEach(p => params.append('products[]', p));
+            
+            // If no products selected, clear the products filter (means all)
+            if (products.length === 0) {
+                params.delete('products[]');
+            }
         }
         
         // Redirect with updated parameters
         window.location.href = '{{ route("admin.supplier") }}' + (params.toString() ? '?' + params.toString() : '');
     }
-    }
     
-    function updateFilterInputs() {
-        // Update status checkboxes
-    
-    // Initialize on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        // Remove success alert header if exists (keeping only localhost alert)
-        const successAlert = document.querySelector('.alert-success');
-        if (successAlert) {
-            successAlert.remove();
-        }
-    });
-
-    // Handle window resize
     window.addEventListener('resize', function() {
         if (window.innerWidth >= 992) {
             sidebar.classList.remove('mobile-open');
@@ -1776,30 +2013,12 @@
         }
     });
 
-    // Auto-hide alerts after 5 seconds
-    document.querySelectorAll('.alert').forEach(alert => {
-        setTimeout(() => {
-            const bsAlert = new bootstrap.Alert(alert);
-            bsAlert.close();
-        }, 5000);
-    });
-
-    // Show/hide inactive supplier warning in add modal
-    document.querySelector('select[name="Status"]').addEventListener('change', function() {
-        const warning = document.getElementById('inactiveWarning');
-        if (this.value === 'Inactive') {
-            warning.style.display = 'block';
-        } else {
-            warning.style.display = 'none';
-        }
-    });
-
     // Show/hide inactive supplier warning in edit modal
     function showInactiveWarningEdit(selectElement, productsCount) {
         const supplierId = selectElement.closest('form').id.replace('editForm', '');
         const warning = document.getElementById('inactiveWarningEdit' + supplierId);
         
-        if (selectElement.value === 'Inactive' && productsCount > 0) {
+        if ((selectElement.value === 'Inactive' || selectElement.value === 'Pending') && productsCount > 0) {
             warning.style.display = 'block';
         } else {
             warning.style.display = 'none';
@@ -1918,7 +2137,7 @@
         });
     });
 
-    // Display flash messages after page loads (same as accounts) - KEPT for localhost messages
+    // Display flash messages after page loads (same as accounts)
     document.addEventListener('DOMContentLoaded', function() {
         @if(session('success'))
             setTimeout(function() {
@@ -1931,6 +2150,11 @@
                 alert('{{ session('error') }}');
             }, 100);
         @endif
+        
+        // Show active filters if any are applied
+        if (activeFilters.children.length > 0) {
+            activeFilters.classList.add('has-filters');
+        }
     });
 </script>
 </body>

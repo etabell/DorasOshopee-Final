@@ -1516,19 +1516,21 @@
                             </div>
                         </div>
                         
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">Employee Name</label>
-                                <input type="text" class="form-control readonly-field" value="{{ $account->FullName }}" readonly>
-                            </div>
-                        </div>
-                        
+                        <!-- MODIFIED SECTION: EmployeeID moved to left column, EmployeeName moved to right column -->
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="form-label">Employee ID</label>
                                 <input type="text" class="form-control readonly-field" value="{{ $account->EmployeeID ? str_pad($account->EmployeeID, 3, '0', STR_PAD_LEFT) : '—' }}" readonly>
                             </div>
                         </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Employee Name</label>
+                                <input type="text" class="form-control readonly-field" value="{{ $account->FullName }}" readonly>
+                            </div>
+                        </div>
+                        <!-- END MODIFIED SECTION -->
                         
                         <div class="col-md-6">
                             <div class="mb-3">

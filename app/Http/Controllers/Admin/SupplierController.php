@@ -91,6 +91,13 @@ class SupplierController extends Controller
             'Status' => $request->Status,
         ]);
 
+        // Redirect to last page if requested
+        if ($request->has('redirect_page') && $request->redirect_page === 'last') {
+            $lastPage = ceil(Supplier::count() / 3); // 3 is the pagination per_page value
+            return redirect()->route('admin.supplier', ['page' => $lastPage])
+                ->with('success', 'Supplier created successfully!');
+        }
+
         return redirect()->route('admin.supplier')
             ->with('success', 'Supplier created successfully!');
     }

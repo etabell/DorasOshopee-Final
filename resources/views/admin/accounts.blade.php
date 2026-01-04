@@ -1215,11 +1215,6 @@
                                         <div class="filter-section-title">Account Role</div>
                                         <div class="filter-options">
                                             <div class="filter-option">
-                                                <input type="checkbox" id="role-all" 
-                                                    {{ empty($roleFilter) ? 'checked' : '' }}>
-                                                <label for="role-all">All Roles</label>
-                                            </div>
-                                            <div class="filter-option">
                                                 <input type="checkbox" id="role-admin" name="role_admin" 
                                                     {{ in_array('Admin', $roleFilter) ? 'checked' : '' }}>
                                                 <label for="role-admin">Administrator</label>
@@ -1384,11 +1379,7 @@
                                     <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $account->UserID }}" title="Edit">
                                         <i class="fas fa-pencil"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger delete-account-btn" 
-                                            data-account-id="{{ $account->UserID }}"
-                                            data-account-name="{{ $account->FullName }}"
-                                            data-account-email="{{ $account->Username }}"
-                                            title="Delete">
+                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $account->UserID }}" title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
@@ -1428,6 +1419,7 @@
     <div class="modal-dialog modal-lg">
         <form action="{{ route('admin.accounts.store') }}" method="POST" id="createAccountForm">
             @csrf
+            <input type="hidden" name="redirect_page" value="last">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Create New Account</h5>
@@ -1635,6 +1627,32 @@
         </div>
     </div>
 
+    <div class="modal fade" id="deleteModal{{ $account->UserID }}" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ route('admin.accounts.destroy', $account->UserID) }}" method="POST">
+                @csrf @method('DELETE')
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-danger">Delete Account</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to <strong>permanently delete</strong> this account?</p>
+                        <div class="alert alert-danger">
+                            <strong>{{ $account->FullName }}</strong><br>
+                            <small>{{ $account->Username }}</small>
+                        </div>
+                        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Delete Permanently</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
 @endforeach
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -1674,33 +1692,22 @@
     const userDropdownToggle = document.getElementById('userDropdownToggle');
     const userDropdownMenu = document.getElementById('userDropdownMenu');
     
-    // Handle "All Roles" checkbox behavior
-    const roleAllCheckbox = document.getElementById('role-all');
+    // Role checkboxes
     const roleAdminCheckbox = document.getElementById('role-admin');
     const roleCashierCheckbox = document.getElementById('role-cashier');
     
-    if (roleAllCheckbox) {
-        roleAllCheckbox.addEventListener('change', function() {
-            if (this.checked) {
-                roleAdminCheckbox.checked = false;
-                roleCashierCheckbox.checked = false;
-            }
-        });
-    }
-    
-    if (roleAdminCheckbox && roleCashierCheckbox) {
-        [roleAdminCheckbox, roleCashierCheckbox].forEach(checkbox => {
-            checkbox.addEventListener('change', function() {
-                if (this.checked) {
-                    roleAllCheckbox.checked = false;
-                }
-            });
-        });
-    }
-    
+    // When filter menu is opened, uncheck all checkboxes
     filterToggle.addEventListener('click', function(e) {
         e.stopPropagation();
         const isVisible = filterMenu.style.display === 'block';
+        
+        if (!isVisible) {
+            // When opening the filter menu, uncheck all checkboxes
+            document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+        
         filterMenu.style.display = isVisible ? 'none' : 'block';
         filterToggle.classList.toggle('active', !isVisible);
     });
@@ -1767,8 +1774,7 @@
             checkbox.checked = false;
         });
         
-        // Set default values
-        document.getElementById('role-all').checked = true;
+        // Set default status values
         document.getElementById('status-active').checked = true;
         document.getElementById('status-inactive').checked = true;
         
@@ -1818,22 +1824,20 @@
         document.querySelectorAll('input[name="role[]"]').forEach(input => input.remove());
         document.querySelectorAll('input[name="status[]"]').forEach(input => input.remove());
         
-        // Add role filters (unless "All Roles" is selected)
-        if (!roleAllCheckbox.checked) {
-            if (roleAdminCheckbox.checked) {
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'role[]';
-                input.value = 'Admin';
-                filterForm.appendChild(input);
-            }
-            if (roleCashierCheckbox.checked) {
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'role[]';
-                input.value = 'Cashier';
-                filterForm.appendChild(input);
-            }
+        // Add role filters (only add if checked)
+        if (roleAdminCheckbox.checked) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'role[]';
+            input.value = 'Admin';
+            filterForm.appendChild(input);
+        }
+        if (roleCashierCheckbox.checked) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'role[]';
+            input.value = 'Cashier';
+            filterForm.appendChild(input);
         }
         
         // Add status filters
@@ -1935,45 +1939,7 @@
     }
 
     // Handle delete account with confirmation dialog
-    document.querySelectorAll('.delete-account-btn').forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const accountId = this.getAttribute('data-account-id');
-            const accountName = this.getAttribute('data-account-name');
-            const accountEmail = this.getAttribute('data-account-email');
-            
-            const confirmMessage = `Are you sure you want to PERMANENTLY DELETE this account?\n\n` +
-                                 `Account: ${accountName}\n` +
-                                 `Email: ${accountEmail}\n\n` +
-                                 `WARNING: This action cannot be undone!`;
-            
-            if (confirm(confirmMessage)) {
-                // Create a form and submit it
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = `{{ url('admin/accounts') }}/${accountId}`;
-                
-                // Add CSRF token
-                const csrfToken = document.createElement('input');
-                csrfToken.type = 'hidden';
-                csrfToken.name = '_token';
-                csrfToken.value = '{{ csrf_token() }}';
-                form.appendChild(csrfToken);
-                
-                // Add method spoofing for DELETE
-                const methodInput = document.createElement('input');
-                methodInput.type = 'hidden';
-                methodInput.name = '_method';
-                methodInput.value = 'DELETE';
-                form.appendChild(methodInput);
-                
-                // Append to body and submit
-                document.body.appendChild(form);
-                form.submit();
-            }
-        });
-    });
+    // Now using modal-based deletion (same as employees)
 
     // Display flash messages after page loads
     document.addEventListener('DOMContentLoaded', function() {

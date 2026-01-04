@@ -11,9 +11,9 @@ class Employee extends Model
 {
     use HasFactory;
 
-    protected $primaryKey = 'id';
-    public $incrementing = true;
-    protected $keyType = 'int';
+    protected $primaryKey = 'EmployeeID';
+    public $incrementing = false;
+    protected $keyType = 'string';
 
     protected $fillable = [
         'EmployeeID',
@@ -26,10 +26,10 @@ class Employee extends Model
         'removed_at'
     ];
 
-    protected $dates = [
-        'removed_at',
-        'created_at',
-        'updated_at'
+    protected $casts = [
+        'removed_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     // Define the valid roles

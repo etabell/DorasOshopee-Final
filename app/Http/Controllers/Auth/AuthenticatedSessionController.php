@@ -35,6 +35,13 @@ class LoginController extends Controller
 
         $user = Auth::user();
         
+        // Check if employee is active
+        if ($user->employee && $user->employee->EmployeeStatus !== 'Active') {
+            Auth::logout();
+            $request->session()->invalidate();
+            return back()->withErrors(['email' => 'Your account has been deactivated. Please contact an administrator.'])->onlyInput('email');
+        }
+        
         // Add logging to confirm login
         \Log::info('Login successful for user: ' . $user->email . ' | Role: ' . $user->Role);
 

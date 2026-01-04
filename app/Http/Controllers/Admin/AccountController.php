@@ -267,6 +267,12 @@ class AccountController extends Controller
             'updated_at'  => now(),
         ]);
 
+        // Redirect to last page if requested
+        if ($request->has('redirect_page') && $request->redirect_page === 'last') {
+            $lastPage = ceil(DB::table('users')->count() / 3); // 3 is the pagination per_page value
+            return redirect()->route('admin.accounts', ['page' => $lastPage])->with('success', 'New account created successfully!');
+        }
+
         return redirect()->route('admin.accounts')->with('success', 'New account created successfully!');
     }
 }

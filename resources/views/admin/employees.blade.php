@@ -676,6 +676,37 @@
       color: var(--secondary-color);
     }
 
+    /* Sortable table header styles */
+    .table th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table th.sortable:hover {
+      background-color: #f8f9fa;
+    }
+
+    .table th.sortable .sort-icon {
+      margin-left: auto;
+      font-size: 0.85rem;
+      display: inline-block;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .table th.sortable.active .sort-icon {
+      color: var(--primary-color);
+    }
+
+    .table th.sortable .sort-icon i {
+      width: 14px;
+      text-align: center;
+    }
+
     @media (max-width: 1199.98px) {
       .sidebar {
         min-width: 200px;
@@ -1053,10 +1084,6 @@
                 <div class="filter-section-title">Employee Role</div>
                 <div class="filter-options">
                   <div class="filter-option">
-                    <input type="checkbox" id="role-all" checked>
-                    <label for="role-all">All Roles</label>
-                  </div>
-                  <div class="filter-option">
                     <input type="checkbox" id="role-admin">
                     <label for="role-admin">Administrator</label>
                   </div>
@@ -1086,45 +1113,7 @@
     </div>
   </div>
 
-  @if(session('success'))
-    <div class="alert alert-success alert-dismissible fade show mb-4">
-      <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-  @endif
 
-  @if(session('error'))
-    <div class="alert alert-danger alert-dismissible fade show mb-4">
-      <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-  @endif
-
-  @if(session('warning'))
-    <div class="alert alert-warning alert-dismissible fade show mb-4">
-      <i class="fas fa-exclamation-triangle me-2"></i>{{ session('warning') }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-  @endif
-
-  @if(session('info'))
-    <div class="alert alert-info alert-dismissible fade show mb-4">
-      <i class="fas fa-info-circle me-2"></i>{{ session('info') }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-  @endif
-
-  @if($errors->any())
-    <div class="alert alert-danger alert-dismissible fade show mb-4">
-      <i class="fas fa-exclamation-circle me-2"></i>Please fix the following errors:
-      <ul class="mb-0 mt-2">
-        @foreach($errors->all() as $error)
-          <li>{{ $error }}</li>
-        @endforeach
-      </ul>
-      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-  @endif
 
   <div class="card table-card">
     <div class="card-body">
@@ -1159,13 +1148,42 @@
         <table class="table table-hover">
           <thead>
             <tr>
-              <th>Employee ID</th>
+              @php
+                $currentSort = request('sort', 'EmployeeID');
+                $currentDirection = request('direction', 'asc');
+                
+                function getEmployeeSortUrl($column, $currentSort, $currentDirection) {
+                  $params = request()->all();
+                  $params['sort'] = $column;
+                  
+                  // Toggle direction if clicking the same column
+                  if ($currentSort === $column && $currentDirection === 'asc') {
+                    $params['direction'] = 'desc';
+                  } else {
+                    $params['direction'] = 'asc';
+                  }
+                  
+                  return route('admin.employees', $params);
+                }
+                
+                function getEmployeeSortIcon($column, $currentSort, $currentDirection) {
+                  if ($currentSort !== $column) {
+                    return '<i class="fas fa-sort"></i>';
+                  }
+                  return $currentDirection === 'asc' 
+                    ? '<i class="fas fa-sort-up"></i>' 
+                    : '<i class="fas fa-sort-down"></i>';
+                }
+              @endphp
+              <th class="sortable {{ $currentSort === 'EmployeeID' ? 'active' : '' }}" 
+                  onclick="window.location.href='{{ getEmployeeSortUrl('EmployeeID', $currentSort, $currentDirection) }}'">
+                EMPLOYEE ID
+                <span class="sort-icon">{!! getEmployeeSortIcon('EmployeeID', $currentSort, $currentDirection) !!}</span>
+              </th>
               <th>Employee Name</th>
               <th>Contact Number</th>
               <th>Role</th>
               <th>Status</th>
-              <th>Date Added</th>
-              <th>Removed Date</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -1180,7 +1198,7 @@
               @endphp
               <tr>
                 <td>
-                  <strong>{{ str_pad($employee->EmployeeID, 3, '0', STR_PAD_LEFT) }}</strong>
+                  <strong>{{ $employee->EmployeeID }}</strong>
                 </td>
                 <td>
                   <div class="d-flex align-items-center">
@@ -1219,28 +1237,11 @@
                     <span class="status-badge status-active">Active</span>
                   @elseif($employee->EmployeeStatus === 'Inactive')
                     <span class="status-badge status-inactive">Inactive</span>
-                  @else
-                    <span class="status-badge status-on-leave">{{ $employee->EmployeeStatus ?? 'Active' }}</span>
-                  @endif
-                </td>
-                <td>
-                  <small class="text-muted">{{ $employee->created_at ? $employee->created_at->format('M d, Y') : 'N/A' }}</small>
-                </td>
-                <td>
-                  @if($employee->removed_at)
-                    <small class="text-danger d-block">
-                      {{ $employee->removed_at->format('M d, Y') }}
-                    </small>
-                    @if(in_array($employee->Role, ['Cashier', 'Sales Person']) && $employee->EmployeeStatus === 'Inactive')
-                      <span class="badge bg-warning text-dark days-badge">
-                        {{ $daysInactive }}/30 days
-                        @if($shouldBeRemoved)
-                          <i class="fas fa-exclamation-circle ms-1"></i>
-                        @endif
-                      </span>
+                    @if($shouldBeRemoved)
+                      <br><small class="text-danger d-block">{{ $daysInactive }}/30 days</small>
                     @endif
                   @else
-                    <span class="text-muted">—</span>
+                    <span class="status-badge status-on-leave">{{ $employee->EmployeeStatus ?? 'Active' }}</span>
                   @endif
                 </td>
                 <td>
@@ -1253,13 +1254,9 @@
                     </button>
                     
                     @if($shouldBeRemoved)
-                      <form action="{{ route('admin.employees.removeInactive', $employee->EmployeeID) }}" method="POST" class="d-inline">
-                        @csrf
-                        @method('POST')
-                        <button type="submit" class="btn btn-sm btn-danger" title="Permanently Remove Inactive Employee" onclick="return confirm('Permanently remove this inactive employee?\n\nName: {{ $employee->EmployeeFName }} {{ $employee->EmployeeLName }}\nID: EMP{{ str_pad($employee->EmployeeID, 3, '0', STR_PAD_LEFT) }}\nRole: {{ $employee->Role }}\n\nThis action cannot be undone!')">
-                          <i class="fas fa-user-slash"></i>
-                        </button>
-                      </form>
+                      <button type="button" class="btn btn-sm btn-danger" title="Permanently Remove Inactive Employee" data-bs-toggle="modal" data-bs-target="#removeInactiveModal{{ $employee->EmployeeID }}">
+                        <i class="fas fa-user-slash"></i>
+                      </button>
                     @endif
                     
                     <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $employee->EmployeeID }}" title="Delete">
@@ -1270,7 +1267,7 @@
               </tr>
             @empty
               <tr>
-                <td colspan="8" class="text-center text-muted py-4">
+                <td colspan="6" class="text-center text-muted py-4">
                   <i class="fas fa-users fa-2x mb-3"></i>
                   <p>No employees found.</p>
                   <small>Add your first employee using the "New Employee" button.</small>
@@ -1310,6 +1307,7 @@
   <div class="modal-dialog modal-lg">
     <form action="{{ route('admin.employees.store') }}" method="POST">
       @csrf
+      <input type="hidden" name="redirect_page" value="last">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Create New Employee</h5>
@@ -1331,7 +1329,16 @@
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label">Contact Number <span class="text-danger">*</span></label>
-              <input type="text" name="EmployeeContactNum" class="form-control" value="{{ old('EmployeeContactNum') }}" required>
+              <input type="text" name="EmployeeContactNum" class="form-control {{ $errors->has('EmployeeContactNum') ? 'is-invalid' : '' }}" 
+                     value="{{ old('EmployeeContactNum') }}" 
+                     pattern="09[0-9]{9}" 
+                     maxlength="11"
+                     placeholder="09XXXXXXXXX"
+                     oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)"
+                     required>
+              @if($errors->has('EmployeeContactNum'))
+                <div class="invalid-feedback">{{ $errors->first('EmployeeContactNum') }}</div>
+              @endif
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label">Role <span class="text-danger">*</span></label>
@@ -1340,7 +1347,7 @@
                 <option value="Admin" {{ old('Role') == 'Admin' ? 'selected' : '' }}>Admin</option>
                 <option value="Sales Person" {{ old('Role') == 'Sales Person' ? 'selected' : '' }}>Sales Person</option>
               </select>
-              <small class="text-muted">Note: Inactive cashiers and sales persons will be eligible for removal after 30 days</small>
+              <small class="text-muted" style="white-space: nowrap;">Note: Inactive cashiers and sales persons will be eligible for removal after 30 days</small>
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label">Status <span class="text-danger">*</span></label>
@@ -1349,10 +1356,12 @@
                 <option value="Inactive" {{ old('EmployeeStatus') == 'Inactive' ? 'selected' : '' }}>Inactive</option>
                 <option value="On Leave" {{ old('EmployeeStatus') == 'On Leave' ? 'selected' : '' }}>On Leave</option>
               </select>
-              <div id="createInactiveWarning" class="alert alert-warning mt-2" style="display: none;">
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                <strong>Warning:</strong> Setting an employee to Inactive will revoke their system access immediately and prevent them from logging in.
-              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div id="createInactiveWarning" class="alert alert-warning mt-3">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              <strong>Warning:</strong> Setting an employee to Inactive will revoke their system access immediately and prevent them from logging in.
             </div>
           </div>
         </div>
@@ -1370,7 +1379,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title"><i class="fas fa-user me-2"></i>Employee Details</h5>
+        <h5 class="modal-title"></i>Employee Details</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -1378,7 +1387,7 @@
           <div class="col-md-6">
             <div class="mb-3">
               <label class="form-label">Employee ID</label>
-              <input type="text" class="form-control readonly-field" value="{{ str_pad($employee->EmployeeID, 3, '0', STR_PAD_LEFT) }}" readonly>
+              <input type="text" class="form-control readonly-field" value="{{ $employee->EmployeeID }}" readonly>
             </div>
           </div>
           
@@ -1485,17 +1494,17 @@
       @csrf @method('PUT')
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title"><i class="fas fa-user-edit me-2"></i>Edit Employee</h5>
+          <h5 class="modal-title"></i>Edit Employee</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
           <div class="row g-3">
             <div class="col-12 col-md-6">
-              <label class="form-label">First Name <span class="text-danger">*</span></label>
+              <label class="form-label">First Name </label>
               <input type="text" name="EmployeeFName" class="form-control" value="{{ old('EmployeeFName', $employee->EmployeeFName) }}" required>
             </div>
             <div class="col-12 col-md-6">
-              <label class="form-label">Last Name <span class="text-danger">*</span></label>
+              <label class="form-label">Last Name </label>
               <input type="text" name="EmployeeLName" class="form-control" value="{{ old('EmployeeLName', $employee->EmployeeLName) }}" required>
             </div>
             <div class="col-12 col-md-6">
@@ -1503,44 +1512,47 @@
               <input type="text" name="EmployeeMName" class="form-control" maxlength="1" value="{{ old('EmployeeMName', $employee->EmployeeMName) }}">
             </div>
             <div class="col-12 col-md-6">
-              <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+              <label class="form-label">Contact Number </label>
               <input type="text" name="EmployeeContactNum" class="form-control" value="{{ old('EmployeeContactNum', $employee->EmployeeContactNum) }}" required>
             </div>
             <div class="col-12 col-md-6">
-              <label class="form-label">Role <span class="text-danger">*</span></label>
+              <label class="form-label">Role </label>
               <select name="Role" class="form-select" required>
                 <option value="Cashier" {{ old('Role', $employee->Role) == 'Cashier' ? 'selected' : '' }}>Cashier</option>
                 <option value="Admin" {{ old('Role', $employee->Role) == 'Admin' ? 'selected' : '' }}>Admin</option>
                 <option value="Sales Person" {{ old('Role', $employee->Role) == 'Sales Person' ? 'selected' : '' }}>Sales Person</option>
               </select>
               @if(in_array($employee->Role, ['Cashier', 'Sales Person']) && $employee->EmployeeStatus === 'Inactive')
-                <small class="text-danger">
-                  <i class="fas fa-exclamation-triangle me-1"></i> This employee has been inactive since {{ $employee->removed_at ? $employee->removed_at->format('M d, Y') : 'N/A' }}
-                </small>
+                <small class="text-danger" style="white-space: nowrap;"><i class="fas fa-exclamation-triangle me-1"></i> This employee has been inactive since {{ $employee->removed_at ? $employee->removed_at->format('M d, Y') : 'N/A' }}</small>
               @endif
             </div>
             <div class="col-12 col-md-6">
-              <label class="form-label">Status <span class="text-danger">*</span></label>
+              <label class="form-label">Status </label>
               <select name="EmployeeStatus" id="editEmployeeStatus{{ $employee->EmployeeID }}" class="form-select" required>
                 <option value="Active" {{ old('EmployeeStatus', $employee->EmployeeStatus) == 'Active' ? 'selected' : '' }}>Active</option>
                 <option value="Inactive" {{ old('EmployeeStatus', $employee->EmployeeStatus) == 'Inactive' ? 'selected' : '' }}>Inactive</option>
                 <option value="On Leave" {{ old('EmployeeStatus', $employee->EmployeeStatus) == 'On Leave' ? 'selected' : '' }}>On Leave</option>
               </select>
-              <div id="inactiveWarning{{ $employee->EmployeeID }}" class="alert alert-warning mt-2" style="display: none;">
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                <strong>Warning:</strong> Setting this employee to Inactive will:
-                <ul class="mb-0 mt-2">
-                  <li>Revoke their system access immediately</li>
-                  @if(in_array($employee->Role, ['Cashier', 'Sales Person']))
-                  <li>Mark them for permanent removal after 30 days of inactivity</li>
-                  @endif
-                  <li>Prevent them from logging into the system</li>
-                </ul>
-              </div>
-              @if(in_array($employee->Role, ['Cashier', 'Sales Person']))
-                <small class="text-muted">Inactive employees will be marked for removal after 30 days</small>
-              @endif
             </div>
+          </div>
+          <div class="col-12">
+            @if($employee->EmployeeStatus !== 'Inactive')
+            <div id="inactiveWarning{{ $employee->EmployeeID }}" class="alert alert-warning mt-3">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              <strong>Warning:</strong> Setting this employee to Inactive will:
+              <ul class="mb-0 mt-2">
+                <li>Revoke their system access immediately</li>
+                @if(in_array($employee->Role, ['Cashier', 'Sales Person']))
+                <li>Mark them for permanent removal after 30 days of inactivity</li>
+                @endif
+                <li>Prevent them from logging into the system</li>
+              </ul>
+            </div>
+            @else
+              <div class="mt-3">
+                <small class="text-muted">Inactive employees will be marked for removal after 30 days</small>
+              </div>
+            @endif
           </div>
         </div>
         <div class="modal-footer">
@@ -1554,32 +1566,59 @@
 
 <div class="modal fade" id="deleteModal{{ $employee->EmployeeID }}" tabindex="-1">
   <div class="modal-dialog">
-    <form action="{{ route('admin.employees.destroy', $employee->EmployeeID) }}" method="POST">
-      @csrf @method('DELETE')
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title text-danger"><i class="fas fa-trash me-2"></i>Delete Employee</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <p>Are you sure you want to <strong>permanently delete</strong> this employee?</p>
-          <div class="alert alert-danger">
-            <strong>{{ $employee->EmployeeFName }} {{ $employee->EmployeeLName }}</strong><br>
-            <small>EMP{{ str_pad($employee->EmployeeID, 3, '0', STR_PAD_LEFT) }}</small>
-            @if(in_array($employee->Role, ['Cashier', 'Sales Person']) && $employee->EmployeeStatus === 'Inactive' && $employee->removed_at)
-              <br><small class="text-warning">Inactive for {{ \Carbon\Carbon::now()->diffInDays($employee->removed_at) }} days</small>
-            @endif
-          </div>
-          <p class="text-danger"><strong>This action cannot be undone.</strong></p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
-        </div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">Delete Employee</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-    </form>
+      <div class="modal-body">
+        <p>Are you sure you want to <strong>permanently delete</strong> this employee?</p>
+        <div class="alert alert-danger">
+          <strong>{{ $employee->EmployeeFName }} {{ $employee->EmployeeLName }}</strong><br>
+          <small>{{ $employee->EmployeeID }}</small>
+        </div>
+        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form action="{{ route('admin.employees.destroy', $employee->EmployeeID) }}" method="POST" style="display: inline;">
+          @csrf @method('DELETE')
+          <button type="submit" class="btn btn-danger">Delete Permanently</button>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
+
+@if($shouldBeRemoved)
+<div class="modal fade" id="removeInactiveModal{{ $employee->EmployeeID }}" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">Remove Inactive Employee</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to <strong>permanently remove</strong> this inactive employee?</p>
+        <div class="alert alert-danger">
+          <strong>{{ $employee->EmployeeFName }} {{ $employee->EmployeeLName }}</strong><br>
+          <small>{{ $employee->EmployeeID }}</small><br>
+          <small class="d-block mt-1"><strong>Role:</strong> {{ $employee->Role }}</small>
+        </div>
+        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form action="{{ route('admin.employees.removeInactive', $employee->EmployeeID) }}" method="POST" style="display: inline;">
+          @csrf
+          @method('POST')
+          <button type="submit" class="btn btn-danger">Yes, Remove Permanently</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+@endif
 @endforeach
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -1621,6 +1660,14 @@
   filterToggle.addEventListener('click', function(e) {
     e.stopPropagation();
     const isVisible = filterMenu.style.display === 'block';
+    
+    if (!isVisible) {
+      // When opening the filter menu, uncheck all checkboxes
+      document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false;
+      });
+    }
+    
     filterMenu.style.display = isVisible ? 'none' : 'block';
     filterToggle.classList.toggle('active', !isVisible);
   });
@@ -1664,7 +1711,6 @@
     document.getElementById('status-active').checked = true;
     document.getElementById('status-inactive').checked = true;
     document.getElementById('status-on-leave').checked = true;
-    document.getElementById('role-all').checked = true;
     
     searchInput.value = '';
     
@@ -1693,18 +1739,18 @@
     }
     statuses.forEach(status => params.append('status[]', status));
     
-    // Add role filters (unless "All Roles" is selected)
-    if (!document.getElementById('role-all').checked) {
-      if (document.getElementById('role-admin').checked) {
-        params.append('role[]', 'Admin');
-      }
-      if (document.getElementById('role-cashier').checked) {
-        params.append('role[]', 'Cashier');
-      }
-      if (document.getElementById('role-sales-person').checked) {
-        params.append('role[]', 'Sales Person');
-      }
+    // Add role filters
+    const roles = [];
+    if (document.getElementById('role-admin').checked) {
+      roles.push('Admin');
     }
+    if (document.getElementById('role-cashier').checked) {
+      roles.push('Cashier');
+    }
+    if (document.getElementById('role-sales-person').checked) {
+      roles.push('Sales Person');
+    }
+    roles.forEach(role => params.append('role[]', role));
     
     // Redirect with query parameters
     window.location.href = '{{ route("admin.employees") }}' + (params.toString() ? '?' + params.toString() : '');
@@ -1735,7 +1781,6 @@
     // Restore role filters
     const roles = params.getAll('role[]');
     if (roles.length > 0) {
-      document.getElementById('role-all').checked = false;
       roles.forEach(role => {
         if (role === 'Admin') document.getElementById('role-admin').checked = true;
         if (role === 'Cashier') document.getElementById('role-cashier').checked = true;
@@ -1840,11 +1885,6 @@
       // Remove all role params and re-add without the removed one
       params.delete('role[]');
       roles.forEach(r => params.append('role[]', r));
-      
-      // If no roles selected, clear the role filter (means all roles)
-      if (roles.length === 0) {
-        params.delete('role[]');
-      }
     }
     
     // Redirect with updated parameters
@@ -1859,14 +1899,32 @@
     }
   });
 
-  document.querySelectorAll('.alert').forEach(alert => {
-    setTimeout(() => {
-      const bsAlert = new bootstrap.Alert(alert);
-      bsAlert.close();
-    }, 5000);
-  });
-
+  // Display flash messages after page loads (same as accounts and suppliers)
   document.addEventListener('DOMContentLoaded', function() {
+@if(session('success'))
+    setTimeout(function() {
+      alert('{{ session('success') }}');
+    }, 100);
+@endif
+
+@if(session('error'))
+    setTimeout(function() {
+      alert('{{ session('error') }}');
+    }, 100);
+@endif
+
+@if(session('warning'))
+    setTimeout(function() {
+      alert('{{ session('warning') }}');
+    }, 100);
+@endif
+
+@if(session('info'))
+    setTimeout(function() {
+      alert('{{ session('info') }}');
+    }, 100);
+@endif
+
     const rows = employeesTableBody.getElementsByTagName('tr');
     for (let row of rows) {
       const removeButton = row.querySelector('.btn-danger');
@@ -1881,18 +1939,16 @@
       const warning = document.getElementById('inactiveWarning' + employeeId);
       
       if (warning) {
+        // Show warning on page load
+        warning.style.display = 'block';
+        
         select.addEventListener('change', function() {
           if (this.value === 'Inactive') {
             warning.style.display = 'block';
           } else {
-            warning.style.display = 'none';
+            warning.style.display = 'block'; // Always show warning
           }
         });
-        
-        // Show warning on page load if already set to Inactive
-        if (select.value === 'Inactive') {
-          warning.style.display = 'block';
-        }
       }
     });
     
@@ -1901,14 +1957,140 @@
     const createInactiveWarning = document.getElementById('createInactiveWarning');
     
     if (createEmployeeStatus && createInactiveWarning) {
+      // Always show the warning in create modal
+      createInactiveWarning.style.display = 'block';
+      
       createEmployeeStatus.addEventListener('change', function() {
         if (this.value === 'Inactive') {
           createInactiveWarning.style.display = 'block';
         } else {
-          createInactiveWarning.style.display = 'none';
+          createInactiveWarning.style.display = 'block'; // Always show warning
         }
       });
     }
+
+    // Form validation for contact number (add employee)
+    const addEmployeeForm = document.querySelector('form[action="{{ route("admin.employees.store") }}"]');
+    if (addEmployeeForm) {
+      addEmployeeForm.addEventListener('submit', function(event) {
+        const contactInput = document.querySelector('input[name="EmployeeContactNum"]');
+        const contactValue = contactInput.value;
+        
+        // Check if contact number is exactly 11 digits and starts with 09
+        if (contactValue.length !== 11 || !/^09\d{9}$/.test(contactValue)) {
+          event.preventDefault();
+          contactInput.classList.add('is-invalid');
+          const errorDiv = contactInput.nextElementSibling;
+          if (errorDiv && errorDiv.classList.contains('invalid-feedback')) {
+            errorDiv.textContent = 'Contact number must be exactly 11 digits starting with 09.';
+          }
+          contactInput.focus();
+        }
+      });
+    }
+
+    // Add validation for edit forms
+    document.querySelectorAll('[id^="editModal"]').forEach(modal => {
+      const form = modal.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', function(event) {
+          const contactInput = this.querySelector('input[name="EmployeeContactNum"]');
+          if (contactInput) {
+            const contactValue = contactInput.value;
+            
+            // Check if contact number is exactly 11 digits and starts with 09
+            if (contactValue.length !== 11 || !/^09\d{9}$/.test(contactValue)) {
+              event.preventDefault();
+              contactInput.classList.add('is-invalid');
+              let errorDiv = contactInput.nextElementSibling;
+              if (!errorDiv || !errorDiv.classList.contains('invalid-feedback')) {
+                errorDiv = document.createElement('div');
+                errorDiv.className = 'invalid-feedback';
+                contactInput.parentNode.insertBefore(errorDiv, contactInput.nextElementSibling);
+              }
+              errorDiv.textContent = 'Contact number must be exactly 11 digits starting with 09.';
+              contactInput.focus();
+            }
+          }
+        });
+      }
+    });
+
+    // Format contact number input to show "09" format
+    document.querySelectorAll('input[name="EmployeeContactNum"]').forEach(input => {
+      input.addEventListener('input', function() {
+        // Remove non-numeric characters
+        this.value = this.value.replace(/[^0-9]/g, '');
+        
+        // Ensure it starts with 09 (Philippines mobile format)
+        if (this.value.length > 0 && !this.value.startsWith('09')) {
+          // If it starts with 9, add 0 at the beginning
+          if (this.value.startsWith('9')) {
+            this.value = '0' + this.value;
+          }
+          // If it starts with 63, convert to 09 format
+          else if (this.value.startsWith('63')) {
+            this.value = '0' + this.value.substring(2);
+          }
+        }
+        
+        // Limit to 11 digits
+        if (this.value.length > 11) {
+          this.value = this.value.substring(0, 11);
+        }
+      });
+      
+      input.addEventListener('blur', function() {
+        if (this.value.length > 0 && this.value.length !== 11) {
+          this.classList.add('is-invalid');
+        } else {
+          this.classList.remove('is-invalid');
+        }
+      });
+    });
+
+    // Pascal case conversion function - handles multiple words
+    function toPascalCase(str) {
+      if (!str) return '';
+      return str
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(' ');
+    }
+
+    // Helper function to attach Pascal case listeners
+    function attachPascalCaseListeners() {
+      // Get all first name inputs
+      document.querySelectorAll('input[name="EmployeeFName"]').forEach(input => {
+        input.addEventListener('blur', function() {
+          this.value = toPascalCase(this.value);
+        });
+      });
+      
+      // Get all last name inputs
+      document.querySelectorAll('input[name="EmployeeLName"]').forEach(input => {
+        input.addEventListener('blur', function() {
+          this.value = toPascalCase(this.value);
+        });
+      });
+      
+      // Get all middle name inputs
+      document.querySelectorAll('input[name="EmployeeMName"]').forEach(input => {
+        input.addEventListener('blur', function() {
+          this.value = toPascalCase(this.value);
+        });
+      });
+    }
+
+    // Attach listeners to existing forms on page load
+    attachPascalCaseListeners();
+
+    // Re-attach listeners when modals are opened (for dynamically loaded content)
+    document.addEventListener('show.bs.modal', function(e) {
+      setTimeout(function() {
+        attachPascalCaseListeners();
+      }, 100);
+    });
   });
 </script>
 </body>

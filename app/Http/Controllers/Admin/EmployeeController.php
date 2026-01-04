@@ -35,7 +35,22 @@ class EmployeeController extends Controller
             $query->whereIn('employees.Role', $request->role);
         }
 
-        $employees = $query->orderBy('employees.EmployeeFName')
+        // Sorting
+        $sort = $request->get('sort', 'EmployeeID');
+        $direction = $request->get('direction', 'asc');
+        
+        // Only allow specific columns to be sorted
+        $allowedSortColumns = ['EmployeeID', 'EmployeeFName', 'EmployeeLName', 'EmployeeStatus'];
+        if (!in_array($sort, $allowedSortColumns)) {
+            $sort = 'EmployeeID';
+        }
+        
+        // Validate direction
+        if (!in_array($direction, ['asc', 'desc'])) {
+            $direction = 'asc';
+        }
+
+        $employees = $query->orderBy('employees.' . $sort, $direction)
             ->paginate(3)
             ->appends($request->query()); // Keep search/filter params in pagination links
 
@@ -55,18 +70,24 @@ class EmployeeController extends Controller
 
         Employee::create($validated);
         
+        // Redirect to last page if requested
+        if ($request->has('redirect_page') && $request->redirect_page === 'last') {
+            $lastPage = ceil(Employee::count() / 3); // 3 is the pagination per_page value
+            return redirect()->route('admin.employees', ['page' => $lastPage])->with('success', 'Employee added successfully!');
+        }
+        
         return redirect()->route('admin.employees')->with('success', 'Employee added successfully!');
     }
 
-    public function show($id)
+    public function show($employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         return response()->json($employee);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         $oldStatus = $employee->EmployeeStatus;
         
         $validated = $request->validate([
@@ -102,18 +123,18 @@ class EmployeeController extends Controller
         return redirect()->route('admin.employees')->with('success', 'Employee updated successfully!');
     }
 
-    public function destroy($id)
+    public function destroy($employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         $employee->delete();
         
         return redirect()->route('admin.employees')->with('success', 'Employee deleted successfully!');
     }
 
     // New method to handle removal of inactive cashiers and sales persons
-    public function removeInactiveEmployee($id)
+    public function removeInactiveEmployee($employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         
         // Check if employee is eligible for removal
         if (!in_array($employee->Role, ['Cashier', 'Sales Person']) || $employee->EmployeeStatus !== 'Inactive') {
@@ -223,9 +244,9 @@ class EmployeeController extends Controller
     }
 
     // Activate employee
-    public function activateEmployee($id)
+    public function activateEmployee($employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         $employee->update([
             'EmployeeStatus' => 'Active',
             'removed_at' => null // Clear removal date if reactivated
@@ -235,9 +256,9 @@ class EmployeeController extends Controller
     }
 
     // Deactivate employee
-    public function deactivateEmployee($id)
+    public function deactivateEmployee($employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         $employee->update([
             'EmployeeStatus' => 'Inactive',
             'removed_at' => Carbon::now() // Set removal date for tracking
@@ -247,9 +268,9 @@ class EmployeeController extends Controller
     }
 
     // Set employee on leave
-    public function setOnLeave($id)
+    public function setOnLeave($employeeid)
     {
-        $employee = Employee::findOrFail($id);
+        $employee = Employee::where('EmployeeID', $employeeid)->firstOrFail();
         $employee->update([
             'EmployeeStatus' => 'On Leave',
             'removed_at' => null // Clear removal date

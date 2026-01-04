@@ -1205,10 +1205,6 @@
                                         <div class="filter-section-title">Supplier Status</div>
                                         <div class="filter-options">
                                             <div class="filter-option">
-                                                <input type="checkbox" id="status-all">
-                                                <label for="status-all">All Status</label>
-                                            </div>
-                                            <div class="filter-option">
                                                 <input type="checkbox" id="status-active" name="status_active">
                                                 <label for="status-active">Active</label>
                                             </div>
@@ -1227,10 +1223,6 @@
                                     <div class="filter-section">
                                         <div class="filter-section-title">Products Supplied</div>
                                         <div class="filter-options">
-                                            <div class="filter-option">
-                                                <input type="checkbox" id="products-all">
-                                                <label for="products-all">All Suppliers</label>
-                                            </div>
                                             <div class="filter-option">
                                                 <input type="checkbox" id="products-with" name="products_with">
                                                 <label for="products-with">With Products</label>
@@ -1362,7 +1354,7 @@
                                 <span class="sort-icon">{!! getSortIcon('SupplierID', $currentSort, $currentDirection) !!}</span>
                             </th>
                             <th>SUPPLIER NAME</th>
-                            <th>CONTACT</th>
+                            <th>CONTACT NUMBER</th>
                             <th class="d-none d-md-table-cell">ADDRESS</th>
                             <th>PRODUCTS</th>
                             <th>STATUS</th>
@@ -1405,10 +1397,7 @@
                                     <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $supplier->SupplierID }}" title="Edit">
                                         <i class="fas fa-pencil"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger delete-supplier-btn" 
-                                            data-supplier-id="{{ $supplier->SupplierID }}"
-                                            data-supplier-name="{{ $supplier->SupplierName }}"
-                                            title="Delete">
+                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $supplier->SupplierID }}" title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
@@ -1450,6 +1439,7 @@
     <div class="modal-dialog modal-lg">
         <form action="{{ route('admin.supplier.store') }}" method="POST" id="addSupplierForm">
             @csrf
+            <input type="hidden" name="redirect_page" value="last">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Create New Supplier</h5>
@@ -1666,6 +1656,32 @@
             </form>
         </div>
     </div>
+
+    <div class="modal fade" id="deleteModal{{ $supplier->SupplierID }}" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ route('admin.supplier.destroy', $supplier->SupplierID) }}" method="POST">
+                @csrf @method('DELETE')
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-danger">Delete Supplier</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to <strong>permanently delete</strong> this supplier?</p>
+                        <div class="alert alert-danger">
+                            <strong>{{ $supplier->SupplierName }}</strong><br>
+                            <small>{{ $supplier->SupplierContactNo }}</small>
+                        </div>
+                        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Delete Permanently</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 @endforeach
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -1769,54 +1785,11 @@
             checkbox.checked = false;
         });
         
-        // Set default values - only check "All" checkboxes
-        document.getElementById('status-all').checked = true;
-        document.getElementById('products-all').checked = true;
-        
         // Clear search
         searchInput.value = '';
         
         // Submit to server with defaults
         submitFilters();
-    });
-    
-    // Handle "All Status" checkbox
-    document.getElementById('status-all').addEventListener('change', function() {
-        // When "All Status" is unchecked, uncheck all individual status checkboxes
-        if (!this.checked) {
-            document.getElementById('status-active').checked = false;
-            document.getElementById('status-inactive').checked = false;
-            document.getElementById('status-pending').checked = false;
-        }
-        // When "All Status" is checked, just keep the current state of individual checkboxes
-    });
-    
-    // Handle individual status checkboxes
-    ['status-active', 'status-inactive', 'status-pending'].forEach(id => {
-        document.getElementById(id).addEventListener('change', function() {
-            // When any individual status is checked/unchecked, uncheck "All Status"
-            // Do NOT auto-check "All Status" even if all individual items are checked
-            document.getElementById('status-all').checked = false;
-        });
-    });
-    
-    // Handle "All Products" checkbox
-    document.getElementById('products-all').addEventListener('change', function() {
-        // When "All Products" is unchecked, uncheck all individual product checkboxes
-        if (!this.checked) {
-            document.getElementById('products-with').checked = false;
-            document.getElementById('products-without').checked = false;
-        }
-        // When "All Products" is checked, just keep the current state of individual checkboxes
-    });
-    
-    // Handle individual product checkboxes
-    ['products-with', 'products-without'].forEach(id => {
-        document.getElementById(id).addEventListener('change', function() {
-            // When any individual product is checked/unchecked, uncheck "All Products"
-            // Do NOT auto-check "All Products" even if all individual items are checked
-            document.getElementById('products-all').checked = false;
-        });
     });
     
     function submitFilters() {
@@ -1829,33 +1802,23 @@
         }
         
         // Add status filters
-        // Only add if NOT "All Status" (if all status unchecked, don't send any status params = means all)
-        if (!document.getElementById('status-all').checked) {
-            // Specific statuses selected
-            if (document.getElementById('status-active')?.checked) {
-                params.append('status[]', 'Active');
-            }
-            if (document.getElementById('status-inactive')?.checked) {
-                params.append('status[]', 'Inactive');
-            }
-            if (document.getElementById('status-pending')?.checked) {
-                params.append('status[]', 'Pending');
-            }
+        if (document.getElementById('status-active')?.checked) {
+            params.append('status[]', 'Active');
         }
-        // If "All Status" is checked, don't add any status[] params (empty = all)
+        if (document.getElementById('status-inactive')?.checked) {
+            params.append('status[]', 'Inactive');
+        }
+        if (document.getElementById('status-pending')?.checked) {
+            params.append('status[]', 'Pending');
+        }
         
         // Add products filters
-        // Only add if NOT "All Products" (if all products unchecked, don't send any products params = means all)
-        if (!document.getElementById('products-all').checked) {
-            // Specific products selected
-            if (document.getElementById('products-with')?.checked) {
-                params.append('products[]', 'with');
-            }
-            if (document.getElementById('products-without')?.checked) {
-                params.append('products[]', 'without');
-            }
+        if (document.getElementById('products-with')?.checked) {
+            params.append('products[]', 'with');
         }
-        // If "All Products" is checked, don't add any products[] params (empty = all)
+        if (document.getElementById('products-without')?.checked) {
+            params.append('products[]', 'without');
+        }
         
         // Debug log to console
         console.log('Filter params:', params.toString());
@@ -1878,31 +1841,16 @@
         // Restore status filters
         const statuses = params.getAll('status[]');
         if (statuses.length > 0) {
-            // User selected specific statuses - uncheck "All" and check only the selected ones
-            document.getElementById('status-all').checked = false;
             document.getElementById('status-active').checked = statuses.includes('Active');
             document.getElementById('status-inactive').checked = statuses.includes('Inactive');
             document.getElementById('status-pending').checked = statuses.includes('Pending');
-        } else {
-            // No status filters - check only "All Status", leave individual ones unchecked
-            document.getElementById('status-all').checked = true;
-            document.getElementById('status-active').checked = false;
-            document.getElementById('status-inactive').checked = false;
-            document.getElementById('status-pending').checked = false;
         }
         
         // Restore products filters
         const products = params.getAll('products[]');
         if (products.length > 0) {
-            // User selected specific products - uncheck "All" and check only the selected ones
-            document.getElementById('products-all').checked = false;
             document.getElementById('products-with').checked = products.includes('with');
             document.getElementById('products-without').checked = products.includes('without');
-        } else {
-            // No product filters - check only "All Products", leave individual ones unchecked
-            document.getElementById('products-all').checked = true;
-            document.getElementById('products-with').checked = false;
-            document.getElementById('products-without').checked = false;
         }
         
         // Update active filters display
@@ -2098,44 +2046,7 @@
         });
     });
 
-    // Handle delete supplier with confirmation dialog (same style as accounts)
-    document.querySelectorAll('.delete-supplier-btn').forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const supplierId = this.getAttribute('data-supplier-id');
-            const supplierName = this.getAttribute('data-supplier-name');
-            
-            const confirmMessage = `Are you sure you want to PERMANENTLY DELETE this supplier?\n\n` +
-                                 `Supplier: ${supplierName}\n\n` +
-                                 `WARNING: This action cannot be undone!`;
-            
-            if (confirm(confirmMessage)) {
-                // Create a form and submit it
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = `{{ url('admin/supplier') }}/${supplierId}`;
-                
-                // Add CSRF token
-                const csrfToken = document.createElement('input');
-                csrfToken.type = 'hidden';
-                csrfToken.name = '_token';
-                csrfToken.value = '{{ csrf_token() }}';
-                form.appendChild(csrfToken);
-                
-                // Add method spoofing for DELETE
-                const methodInput = document.createElement('input');
-                methodInput.type = 'hidden';
-                methodInput.name = '_method';
-                methodInput.value = 'DELETE';
-                form.appendChild(methodInput);
-                
-                // Append to body and submit
-                document.body.appendChild(form);
-                form.submit();
-            }
-        });
-    });
+    // Handle delete supplier with confirmation dialog (now using modal-based deletion, same as employees)
 
     // Display flash messages after page loads (same as accounts)
     document.addEventListener('DOMContentLoaded', function() {

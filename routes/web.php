@@ -60,17 +60,16 @@ Route::middleware('auth')->group(function () {
 
         // ==================== EMPLOYEES ====================
         Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
-        Route::post('/employees', [EmployeeController::class, 'store'])->name('employees.store');
-        Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
-        Route::put('/employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
-        Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
-        
-        Route::post('/employees/{employee}/remove-inactive', [EmployeeController::class, 'removeInactiveCashier'])
-            ->name('employees.removeInactive');
-        Route::post('/employees/batch-remove-inactive', [EmployeeController::class, 'batchRemoveInactiveCashiers'])
-            ->name('employees.batchRemoveInactive');
-        
         Route::get('/employees/api/list', [EmployeeController::class, 'getEmployees'])->name('employees.api.list');
+        Route::post('/employees', [EmployeeController::class, 'store'])->name('employees.store');
+        Route::get('/employees/{employeeid}', [EmployeeController::class, 'show'])->name('employees.show');
+        Route::put('/employees/{employeeid}', [EmployeeController::class, 'update'])->name('employees.update');
+        Route::delete('/employees/{employeeid}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+        
+        Route::post('/employees/{employeeid}/remove-inactive', [EmployeeController::class, 'removeInactiveEmployee'])
+            ->name('employees.removeInactive');
+        Route::post('/employees/batch-remove-inactive', [EmployeeController::class, 'batchRemoveInactiveEmployees'])
+            ->name('employees.batchRemoveInactive');
 
         // ==================== PRODUCTS ====================
         Route::get('/products', [ProductController::class, 'index'])->name('products');

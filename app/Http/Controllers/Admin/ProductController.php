@@ -35,17 +35,57 @@ class ProductController extends Controller
             $query->whereIn('CategoryID', $request->category);
         }
 
-        $products = $query->orderBy('ProductName')
+        // Sorting
+        $sort = $request->get('sort', 'ProductID');
+        $direction = $request->get('direction', 'asc');
+        
+        // Only allow specific columns to be sorted
+        $allowedSortColumns = ['ProductID', 'ProductName', 'ProductStatus', 'CategoryID'];
+        if (!in_array($sort, $allowedSortColumns)) {
+            $sort = 'ProductID';
+        }
+        
+        // Validate direction
+        if (!in_array($direction, ['asc', 'desc'])) {
+            $direction = 'asc';
+        }
+
+        $products = $query->orderBy($sort, $direction)
             ->paginate(3)
             ->appends($request->query()); // Keep search/filter params in pagination links
 
-        $categories = Category::withCount('products')->get();
+        // Handle category sorting and pagination
+        $catSort = $sort === 'CategoryID' ? 'CategoryID' : 'CategoryID';
+        $catDirection = ($sort === 'CategoryID') ? $direction : 'asc';
+        
+        // Search functionality for categories
+        $categoryQuery = Category::withCount('products');
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $categoryQuery->where(function($q) use ($search) {
+                $q->where('CategoryName', 'like', "%{$search}%")
+                  ->orWhere('CategoryID', 'like', "%{$search}%");
+            });
+        }
+        
+        $categories = $categoryQuery->orderBy($catSort, $catDirection)
+            ->paginate(3, ['*'], 'cat_page')
+            ->appends($request->query()); // Keep all params in pagination links
+        
+        // Get all categories for the filter dropdown (without pagination)
+        $allCategories = Category::all();
+        
         $suppliers = Supplier::all();
+        
+        // Determine which tab to show (default to products)
+        $activeTab = $request->get('tab', 'products');
 
         return view('admin.products', compact(
             'products',
             'categories',
-            'suppliers'
+            'allCategories',
+            'suppliers',
+            'activeTab'
         ));
     }
 
@@ -123,8 +163,17 @@ class ProductController extends Controller
 
             DB::commit();
 
-            return redirect()->route('admin.products')
-                ->with('success', "Product created successfully! Product ID: <strong>{$productID}</strong>, SKU: <strong>{$skuNumber}</strong>");
+            // Calculate the last page of products for auto-navigation
+            $totalProducts = Product::count();
+            $itemsPerPage = 3; // Should match pagination in index method
+            $lastPage = ceil($totalProducts / $itemsPerPage);
+            
+            // Redirect to the last page of products tab with tab parameter
+            return redirect()->route('admin.products', [
+                'tab' => 'products',
+                'page' => $lastPage
+            ])
+                ->with('success', "Product created successfully!");
 
         } catch (\Exception $e) {
             DB::rollBack();
@@ -156,7 +205,16 @@ class ProductController extends Controller
                 'ProductStatus'     => $request->ProductStatus,
             ]);
 
-            return redirect()->route('admin.products')
+            // Calculate which page this product belongs to
+            $productCount = Product::where('ProductID', '<=', $id)->count();
+            $itemsPerPage = 3; // Should match pagination in index method
+            $page = ceil($productCount / $itemsPerPage);
+
+            // Redirect to the product's page with tab parameter
+            return redirect()->route('admin.products', [
+                'tab' => 'products',
+                'page' => $page
+            ])
                 ->with('success', 'Product updated successfully!');
         } catch (\Exception $e) {
             return redirect()->back()
@@ -177,11 +235,27 @@ class ProductController extends Controller
                     ->with('error', 'Cannot delete product. It has stock records. Please remove stock records first in the Stock In module.');
             }
 
+            // Calculate which page the product was on
+            $productCountBefore = Product::where('ProductID', '<', $id)->count();
+            $itemsPerPage = 3; // Should match pagination in index method
+            $pageBefore = ceil($productCountBefore / $itemsPerPage);
+            
+            // Determine the page to redirect to after deletion
+            $totalProducts = Product::count();
+            $totalPagesAfter = ceil(($totalProducts - 1) / $itemsPerPage);
+            
+            // If current page will be empty after deletion, go to previous page (or page 1)
+            $redirectPage = max(1, min($pageBefore, $totalPagesAfter));
+
             $product->delete();
 
             DB::commit();
 
-            return redirect()->route('admin.products')
+            // Redirect to appropriate page with tab parameter
+            return redirect()->route('admin.products', [
+                'tab' => 'products',
+                'page' => $redirectPage
+            ])
                 ->with('success', 'Product deleted successfully!');
         } catch (\Exception $e) {
             DB::rollBack();

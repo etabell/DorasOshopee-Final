@@ -1732,11 +1732,10 @@
         e.stopPropagation();
     });
     
-    // Auto-submit search when user stops typing
-    let searchTimeout;
-    searchInput.addEventListener('input', function() {
-        clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(() => {
+    // Search on Enter key press (no auto-submit)
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
             // Add page=1 parameter when searching to reset to first page
             const pageInput = document.createElement('input');
             pageInput.type = 'hidden';
@@ -1744,7 +1743,7 @@
             pageInput.value = '1';
             filterForm.appendChild(pageInput);
             filterForm.submit();
-        }, 500);
+        }
     });
     
     // Apply filters button

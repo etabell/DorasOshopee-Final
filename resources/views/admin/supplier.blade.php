@@ -1766,9 +1766,12 @@
         e.stopPropagation();
     });
     
-    // Server-side search - submit form on input
-    searchInput.addEventListener('input', function() {
-        submitFilters();
+    // Search on Enter key press (no auto-submit)
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            submitFilters();
+        }
     });
     
     // Apply filters
@@ -1895,7 +1898,11 @@
             });
         }
         
-        // Do NOT add search filter tag - only show status and products filters
+        // Add search filter tag
+        if (hasSearch) {
+            const searchTag = createFilterTag(`Search: ${params.get('search')}`, 'search');
+            activeFilters.appendChild(searchTag);
+        }
     }
     
     function createFilterTag(text, filterType) {
@@ -1922,7 +1929,10 @@
     function removeFilter(filterType) {
         const params = new URLSearchParams(window.location.search);
         
-        if (filterType.startsWith('status-')) {
+        if (filterType === 'search') {
+            // Remove search parameter
+            params.delete('search');
+        } else if (filterType.startsWith('status-')) {
             const statusName = filterType.replace('status-', '').charAt(0).toUpperCase() + 
                              filterType.replace('status-', '').slice(1);
             const statuses = params.getAll('status[]').filter(s => s !== statusName);

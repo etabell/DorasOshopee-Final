@@ -16,7 +16,16 @@ class CategoryController extends Controller
 
         Category::create($request->only('CategoryName')); // Let model generate ID & prefix
 
-        return redirect()->route('admin.products')
+        // Calculate the last page of categories for auto-navigation
+        $totalCategories = Category::count();
+        $itemsPerPage = 3; // Should match pagination in ProductController
+        $lastPage = ceil($totalCategories / $itemsPerPage);
+        
+        // Redirect to the last page of categories tab with tab parameter
+        return redirect()->route('admin.products', [
+            'tab' => 'categories',
+            'cat_page' => $lastPage
+        ])
             ->with('success', 'Category created successfully!');
     }
 
@@ -34,7 +43,16 @@ class CategoryController extends Controller
 
         $category->update($data);
 
-        return redirect()->route('admin.products')
+        // Calculate which page this category belongs to
+        $categoryCount = Category::where('CategoryID', '<=', $id)->count();
+        $itemsPerPage = 3; // Should match pagination in ProductController
+        $page = ceil($categoryCount / $itemsPerPage);
+
+        // Redirect to the category's page with tab parameter
+        return redirect()->route('admin.products', [
+            'tab' => 'categories',
+            'cat_page' => $page
+        ])
             ->with('success', 'Category updated successfully!');
     }
 
@@ -46,8 +64,25 @@ class CategoryController extends Controller
             return back()->with('error', 'Cannot delete category with assigned products.');
         }
 
+        // Calculate which page the category was on
+        $categoryCountBefore = Category::where('CategoryID', '<', $id)->count();
+        $itemsPerPage = 3; // Should match pagination in ProductController
+        $pageBefore = ceil($categoryCountBefore / $itemsPerPage);
+        
+        // Determine the page to redirect to after deletion
+        $totalCategories = Category::count();
+        $totalPagesAfter = ceil(($totalCategories - 1) / $itemsPerPage);
+        
+        // If current page will be empty after deletion, go to previous page (or page 1)
+        $redirectPage = max(1, min($pageBefore, $totalPagesAfter));
+        
         $category->delete();
 
-        return back()->with('success', 'Category deleted successfully!');
+        // Redirect to appropriate page with tab parameter
+        return redirect()->route('admin.products', [
+            'tab' => 'categories',
+            'cat_page' => $redirectPage
+        ])
+            ->with('success', 'Category deleted successfully!');
     }
 }

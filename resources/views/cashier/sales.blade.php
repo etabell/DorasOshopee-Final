@@ -89,6 +89,7 @@
         .sidebar-nav { 
             flex: 1; 
             overflow-y: auto; 
+            overflow-x: hidden; 
             margin-top: 18px; 
         }
         .nav.flex-column.ms-3 { 

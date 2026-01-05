@@ -1692,9 +1692,12 @@
     e.stopPropagation();
   });
   
-  // Server-side search - submit form on input
-  searchInput.addEventListener('input', function() {
-    submitFilters();
+  // Search on Enter key press (no auto-submit)
+  searchInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitFilters();
+    }
   });
   
   document.getElementById('applyFilters').addEventListener('click', function() {
@@ -1827,7 +1830,11 @@
       });
     }
     
-    // Do NOT add search filter tag - only show status and role filters
+    // Add search filter tag
+    if (hasSearch) {
+      const searchTag = createFilterTag(`Search: ${params.get('search')}`, 'search');
+      activeFilters.appendChild(searchTag);
+    }
   }
   
   function createFilterTag(text, filterType) {
@@ -1854,7 +1861,10 @@
   function removeFilter(filterType) {
     const params = new URLSearchParams(window.location.search);
     
-    if (filterType.startsWith('status-')) {
+    if (filterType === 'search') {
+      // Remove search parameter
+      params.delete('search');
+    } else if (filterType.startsWith('status-')) {
       const statusMap = {
         'on-leave': 'On Leave',
         'active': 'Active',

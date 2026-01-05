@@ -84,7 +84,8 @@
     }
     .sidebar-nav { 
         flex: 1; 
-        overflow-y: auto; 
+        overflow-y: auto;
+        overflow-x: hidden;
         margin-top: 18px; 
     }
     .nav.flex-column.ms-3 { 
@@ -466,6 +467,38 @@
         padding: 12px 16px; 
         white-space: nowrap; 
     }
+
+    /* Sortable table header styles */
+    .table th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table th.sortable:hover {
+      background-color: #f8f9fa;
+    }
+
+    .table th.sortable .sort-icon {
+      margin-left: auto;
+      font-size: 0.85rem;
+      display: inline-block;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .table th.sortable.active .sort-icon {
+      color: var(--primary-color);
+    }
+
+    .table th.sortable .sort-icon i {
+      width: 14px;
+      text-align: center;
+    }
+
     .table td { 
         padding: 16px; 
         vertical-align: middle; 
@@ -487,6 +520,18 @@
     
     .status-inactive { 
         color: var(--danger-color);
+    }
+
+    /* Products Badge - Same style as dashboard unit-sold-badge */
+    .products-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        display: inline-block;
+        background: rgba(59, 49, 131, 0.12);
+        color: var(--primary-color);
+        border: 1px solid rgba(59, 49, 131, 0.2);
     }
 
     /* Action buttons styling to match accounts.blade.php */
@@ -736,6 +781,21 @@
             flex-direction: column; 
         }
     }
+
+    /* Form label alignment */
+    .form-label {
+        text-align: left;
+    }
+
+    /* Input field alignment */
+    .form-control {
+        text-align: left;
+    }
+
+    /* Readonly field alignment */
+    .readonly-field {
+        text-align: left !important;
+    }
   </style>
 </head>
 <body>
@@ -767,6 +827,9 @@
             $employeeName = $user->name ?? 'Admin';
         }
     }
+    
+    // Get active tab from query parameter, default to 'categories'
+    $activeTab = request()->get('tab', 'categories');
 @endphp
 
 <!-- Mobile Toggle & Overlay -->
@@ -904,46 +967,59 @@
                 </button>
                 
                 <div class="filter-menu" id="filterMenu" style="display: none;">
-                  <!-- Category Filter -->
-                  <div class="filter-section">
-                    <div class="filter-section-title">Filter by Category</div>
-                    <div class="filter-options">
-                      <div class="filter-option">
-                        <input type="checkbox" id="cat-all" checked>
-                        <label for="cat-all">All Categories</label>
-                      </div>
-                      @foreach($categories as $cat)
-                      <div class="filter-option">
-                        <input type="checkbox" id="cat-{{ $cat->CategoryID }}">
-                        <label for="cat-{{ $cat->CategoryID }}">{{ $cat->CategoryName }}</label>
-                      </div>
-                      @endforeach
-                    </div>
-                  </div>
-                  
-                  <!-- Status Filter -->
-                  <div class="filter-section">
-                    <div class="filter-section-title">Filter by Status</div>
-                    <div class="filter-options">
-                      <div class="filter-option">
-                        <input type="checkbox" id="status-all" checked>
-                        <label for="status-all">All Status</label>
-                      </div>
-                      <div class="filter-option">
-                        <input type="checkbox" id="status-active">
-                        <label for="status-active">Available</label>
-                      </div>
-                      <div class="filter-option">
-                        <input type="checkbox" id="status-inactive">
-                        <label for="status-inactive">Phase Out</label>
+                  <!-- Category Tab Filters -->
+                  <div id="categoryFilters" style="display: none;">
+                    <div class="filter-section">
+                      <div class="filter-section-title">Filter by Category Name</div>
+                      <div class="filter-options">
+                        <div class="filter-option">
+                          <input type="text" id="categorySearchInput" class="form-control form-control-sm" placeholder="Search category name...">
+                        </div>
                       </div>
                     </div>
+                    
+                    <!-- Action Buttons for Category -->
+                    <div class="filter-actions">
+                      <button class="btn-apply" id="applyCategoryFilters">Apply Filters</button>
+                      <button class="btn-clear" id="clearCategoryFilters">Reset Filters</button>
+                    </div>
                   </div>
-                  
-                  <!-- Action Buttons -->
-                  <div class="filter-actions">
-                    <button class="btn-apply" id="applyFilters">Apply Filters</button>
-                    <button class="btn-clear" id="clearFilters">Reset Filters</button>
+
+                  <!-- Products Tab Filters -->
+                  <div id="productFilters" style="display: block;">
+                    <!-- Category Filter -->
+                    <div class="filter-section">
+                      <div class="filter-section-title">Filter by Category</div>
+                      <div class="filter-options">
+                        @foreach($allCategories as $cat)
+                        <div class="filter-option">
+                          <input type="checkbox" id="cat-{{ $cat->CategoryID }}">
+                          <label for="cat-{{ $cat->CategoryID }}">{{ $cat->CategoryName }}</label>
+                        </div>
+                        @endforeach
+                      </div>
+                    </div>
+                    
+                    <!-- Status Filter -->
+                    <div class="filter-section">
+                      <div class="filter-section-title">Filter by Product Status</div>
+                      <div class="filter-options">
+                        <div class="filter-option">
+                          <input type="checkbox" id="status-active">
+                          <label for="status-active">Available</label>
+                        </div>
+                        <div class="filter-option">
+                          <input type="checkbox" id="status-inactive">
+                          <label for="status-inactive">Phase Out</label>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Action Buttons for Products -->
+                    <div class="filter-actions">
+                      <button class="btn-apply" id="applyFilters">Apply Filters</button>
+                      <button class="btn-clear" id="clearFilters">Reset Filters</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -958,57 +1034,18 @@
       </div>
     </div>
 
-    {{-- Success/Error Messages --}}
-    @if(session('success'))
-      <div class="alert alert-success alert-dismissible fade show">
-        <i class="fas fa-check-circle me-2"></i>{!! session('success') !!}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    @endif
-
-    @if(session('error'))
-      <div class="alert alert-danger alert-dismissible fade show">
-        <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    @endif
-
-    @if(session('warning'))
-      <div class="alert alert-warning alert-dismissible fade show">
-        <i class="fas fa-exclamation-triangle me-2"></i>{{ session('warning') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    @endif
-
-    @if(session('info'))
-      <div class="alert alert-info alert-dismissible fade show">
-        <i class="fas fa-info-circle me-2"></i>{{ session('info') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    @endif
-
-    @if($errors->any())
-      <div class="alert alert-danger alert-dismissible fade show">
-        <i class="fas fa-exclamation-circle me-2"></i>Please fix the following errors:
-        <ul class="mb-0 mt-2">
-          @foreach($errors->all() as $error)
-            <li>{{ $error }}</li>
-          @endforeach
-        </ul>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    @endif
+    {{-- Success/Error Messages (shown via localhost alert) --}}
 
   <!-- Tabs -->
   <div class="mb-4">
     <ul class="nav nav-tabs" id="productsTabs" role="tablist">
       <li class="nav-item">
-        <button class="nav-link active px-4 py-2 fw-medium" data-bs-toggle="tab" data-bs-target="#categories">
+        <button class="nav-link {{ $activeTab === 'categories' ? 'active' : '' }} px-4 py-2 fw-medium" data-bs-toggle="tab" data-bs-target="#categories">
           Categories
         </button>
       </li>
       <li class="nav-item">
-        <button class="nav-link px-4 py-2 fw-medium" data-bs-toggle="tab" data-bs-target="#products">
+        <button class="nav-link {{ $activeTab === 'products' ? 'active' : '' }} px-4 py-2 fw-medium" data-bs-toggle="tab" data-bs-target="#products">
           Products
         </button>
       </li>
@@ -1017,7 +1054,7 @@
 
   <div class="tab-content">
     <!-- Categories Tab -->
-    <div class="tab-pane fade show active" id="categories">
+    <div class="tab-pane fade {{ $activeTab === 'categories' ? 'show active' : '' }}" id="categories">
       <div class="card table-card">
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
@@ -1028,13 +1065,52 @@
           </div>
           <div class="table-responsive">
             <table class="table table-hover">
-              <thead><tr><th>Category ID</th><th>Name</th><th>Products</th><th>Actions</th></tr></thead>
+              <thead>
+                <tr>
+                  @php
+                    $currentSort = request('sort', 'CategoryID');
+                    $currentDirection = request('direction', 'asc');
+                    
+                    function getCategorySortUrl($column, $currentSort, $currentDirection) {
+                      $params = request()->all();
+                      $params['sort'] = $column;
+                      $params['tab'] = 'categories';
+                      
+                      // Toggle direction if clicking the same column
+                      if ($currentSort === $column && $currentDirection === 'asc') {
+                        $params['direction'] = 'desc';
+                      } else {
+                        $params['direction'] = 'asc';
+                      }
+                      
+                      return route('admin.products', $params);
+                    }
+                    
+                    function getCategorySortIcon($column, $currentSort, $currentDirection) {
+                      if ($currentSort !== $column) {
+                        return '<i class="fas fa-sort"></i>';
+                      }
+                      return $currentDirection === 'asc' 
+                        ? '<i class="fas fa-sort-up"></i>' 
+                        : '<i class="fas fa-sort-down"></i>';
+                    }
+                  @endphp
+                  <th class="sortable {{ $currentSort === 'CategoryID' ? 'active' : '' }}" 
+                      onclick="window.location.href='{{ getCategorySortUrl('CategoryID', $currentSort, $currentDirection) }}'">
+                    CATEGORY ID
+                    <span class="sort-icon">{!! getCategorySortIcon('CategoryID', $currentSort, $currentDirection) !!}</span>
+                  </th>
+                  <th>Name</th>
+                  <th>Products</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
               <tbody id="categoriesTableBody">
-                @foreach($categories as $category)
+                @forelse($categories as $category)
                 <tr data-category="{{ $category->CategoryName }}">
                   <td><strong>{{ $category->CategoryID }}</strong></td>
                   <td><div style="font-weight:600">{{ $category->CategoryName }}</div></td>
-                  <td><span class="badge bg-primary">{{ $category->products_count ?? 0 }}</span></td>
+                  <td><span class="products-badge">{{ $category->products_count ?? 0 }}</span></td>
                   <td>
                     <div class="action-buttons">
                         <button class="btn btn-sm btn-outline-warning edit-category" 
@@ -1054,16 +1130,39 @@
                     </div>
                   </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                  <td colspan="4" class="text-center text-muted py-5">
+                    <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
+                    No categories found.
+                  </td>
+                </tr>
+                @endforelse
               </tbody>
             </table>
+          </div>
+
+          {{-- Category Pagination --}}
+          <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+            <div class="text-muted page-info">
+              Showing {{ $categories->firstItem() ? $categories->firstItem() : 0 }} to {{ $categories->lastItem() ? $categories->lastItem() : 0 }} of {{ $categories->total() }} records
+              @if($categories->lastPage() > 1)
+                (Page {{ $categories->currentPage() }} of {{ $categories->lastPage() }})
+              @endif
+            </div>
+            
+            @if($categories->hasPages())
+              <nav aria-label="Page navigation">
+                {{ $categories->appends(array_merge(request()->query(), ['tab' => 'categories']))->links('pagination::simple-bootstrap-5') }}
+              </nav>
+            @endif
           </div>
         </div>
       </div>
     </div>
 
     {{-- Products Tab --}}
-    <div class="tab-pane fade" id="products" role="tabpanel">
+    <div class="tab-pane fade {{ $activeTab === 'products' ? 'show active' : '' }}" id="products" role="tabpanel">
       {{-- Products Table --}}
       <div class="card table-card">
         <div class="card-body">
@@ -1078,7 +1177,39 @@
             <table class="table table-hover">
               <thead>
                 <tr>
-                  <th>Product ID</th>
+                  @php
+                    $currentSort = request('sort', 'ProductID');
+                    $currentDirection = request('direction', 'asc');
+                    
+                    function getProductSortUrl($column, $currentSort, $currentDirection) {
+                      $params = request()->all();
+                      $params['sort'] = $column;
+                      $params['tab'] = 'products'; // Ensure we stay on products tab
+                      
+                      // Toggle direction if clicking the same column
+                      if ($currentSort === $column && $currentDirection === 'asc') {
+                        $params['direction'] = 'desc';
+                      } else {
+                        $params['direction'] = 'asc';
+                      }
+                      
+                      return route('admin.products', $params);
+                    }
+                    
+                    function getProductSortIcon($column, $currentSort, $currentDirection) {
+                      if ($currentSort !== $column) {
+                        return '<i class="fas fa-sort"></i>';
+                      }
+                      return $currentDirection === 'asc' 
+                        ? '<i class="fas fa-sort-up"></i>' 
+                        : '<i class="fas fa-sort-down"></i>';
+                    }
+                  @endphp
+                  <th class="sortable {{ $currentSort === 'ProductID' ? 'active' : '' }}" 
+                      onclick="window.location.href='{{ getProductSortUrl('ProductID', $currentSort, $currentDirection) }}'">
+                    PRODUCT ID
+                    <span class="sort-icon">{!! getProductSortIcon('ProductID', $currentSort, $currentDirection) !!}</span>
+                  </th>
                   <th>Product Name</th>
                   <th>SKU Number</th>
                   <th>Category</th>
@@ -1088,7 +1219,7 @@
                 </tr>
               </thead>
               <tbody id="productsTableBody">
-                @foreach($products as $product)
+                @forelse($products as $product)
                 {{-- Check if this is an actual product and not a summary/total object --}}
                 @if(!is_string($product) && !is_array($product))
                 <tr>
@@ -1146,6 +1277,23 @@
                             @endphp
                             
                             @if($productId)
+                            <button class="btn btn-sm btn-outline-primary" title="View Details"
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#viewProductModal"
+                                    data-product-id="{{ $productId }}"
+                                    data-product-name="{{ $productName }}"
+                                    data-product-description="{{ $productDescription }}"
+                                    data-category-id="{{ $categoryId }}"
+                                    data-supplier-id="{{ $supplierId }}"
+                                    data-sku-number="{{ $skuNumber }}"
+                                    data-product-status="{{ $productStatus }}"
+                                    data-size="{{ $product->Size ?? $product->size ?? '' }}"
+                                    data-stock-qty="{{ $product->StockQty ?? $product->stock_qty ?? '' }}"
+                                    data-reorder-level="{{ $product->ReorderLevel ?? $product->reorder_level ?? '' }}"
+                                    data-created-at="{{ $product->created_at ?? '' }}"
+                                    data-updated-at="{{ $product->updated_at ?? '' }}">
+                                <i class="fas fa-eye"></i>
+                            </button>
                             <button class="btn btn-sm btn-outline-warning edit-product" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#editProductModal"
@@ -1158,19 +1306,19 @@
                                     data-product-status="{{ $productStatus }}">
                                 <i class="fas fa-pencil"></i>
                             </button>
-                            <button class="btn btn-sm btn-outline-danger delete-product" 
-                                    data-bs-toggle="modal" 
-                                    data-bs-target="#deleteProductModal"
-                                    data-product-id="{{ $productId }}"
-                                    data-product-name="{{ $productName }}">
-                                <i class="fas fa-trash"></i>
-                            </button>
                             @endif
                         </div>
                     </td>
                 </tr>
                 @endif
-                @endforeach
+                @empty
+                <tr>
+                  <td colspan="7" class="text-center text-muted py-5">
+                    <i class="fas fa-inbox fa-2x mb-3 d-block"></i>
+                    No products found.
+                  </td>
+                </tr>
+                @endforelse
               </tbody>
             </table>
           </div>
@@ -1186,7 +1334,7 @@
             
             @if($products->hasPages())
               <nav aria-label="Page navigation">
-                {{ $products->withQueryString()->links('pagination::simple-bootstrap-5') }}
+                {{ $products->appends(array_merge(request()->query(), ['tab' => 'products']))->links('pagination::simple-bootstrap-5') }}
               </nav>
             @endif
           </div>
@@ -1195,6 +1343,75 @@
     </div>
   </div>
 </main>
+
+{{-- View Product Modal --}}
+<div class="modal fade" id="viewProductModal" tabindex="-1" aria-labelledby="viewProductModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewProductModalLabel">Product Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Product ID</label>
+              <input type="text" class="form-control readonly-field" id="view_ProductID" readonly style="background-color: #f8f9fa;">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">SKU Number</label>
+              <input type="text" class="form-control readonly-field" id="view_SKUNumber" readonly style="background-color: #f8f9fa;">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Stock Quantity</label>
+              <input type="text" class="form-control readonly-field" id="view_StockQty" readonly style="background-color: #f8f9fa;">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Reorder Level</label>
+              <input type="text" class="form-control readonly-field" id="view_ReorderLevel" readonly style="background-color: #f8f9fa;">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Date Added</label>
+              <input type="text" class="form-control readonly-field" id="view_CreatedAt" readonly style="background-color: #f8f9fa;">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Last Updated</label>
+              <input type="text" class="form-control readonly-field" id="view_UpdatedAt" readonly style="background-color: #f8f9fa;">
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control readonly-field" id="view_Description" rows="3" readonly style="background-color: #f8f9fa;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 {{-- Add Product Modal --}}
 <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
@@ -1233,7 +1450,7 @@
                 <label for="CategoryID" class="form-label required">Category</label>
                 <select class="form-select" id="CategoryID" name="CategoryID" required>
                   <option value="">Select Category</option>
-                  @foreach($categories as $category)
+                  @foreach($allCategories as $category)
                   <option value="{{ $category->CategoryID }}" data-prefix="{{ $category->CategoryPrefix ?? substr(strtoupper($category->CategoryName), 0, 3) }}">
                     {{ $category->CategoryName }}
                   </option>
@@ -1289,7 +1506,7 @@
           </div>
 
           <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
             <button type="submit" class="btn btn-primary">
               <i class="fas fa-plus me-2"></i>Create Product
             </button>
@@ -1333,7 +1550,7 @@
                 <label for="edit_CategoryID" class="form-label required">Category</label>
                 <select class="form-select" id="edit_CategoryID" name="CategoryID" required>
                   <option value="">Select Category</option>
-                  @foreach($categories as $category)
+                  @foreach($allCategories as $category)
                   <option value="{{ $category->CategoryID }}">{{ $category->CategoryName }}</option>
                   @endforeach
                 </select>
@@ -1395,7 +1612,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-primary">Update Product</button>
         </div>
       </form>
@@ -1421,7 +1638,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-primary">
             Create Category
           </button>
@@ -1445,16 +1662,16 @@
         <div class="modal-body">
           <div class="mb-3">
             <label for="edit_CategoryID" class="form-label">Category ID</label>
-            <input type="text" class="form-control readonly-field" id="edit_CategoryID_display" readonly>
+            <input type="text" class="form-control" id="edit_CategoryID_display" readonly style="background-color: #f8f9fa; cursor: not-allowed;">
             <input type="hidden" id="edit_CategoryID" name="CategoryID">
           </div>
           <div class="mb-3">
-            <label for="edit_CategoryName" class="form-label required">Category Name</label>
+            <label for="edit_CategoryName" class="form-label">Category Name</label>
             <input type="text" class="form-control" id="edit_CategoryName" name="CategoryName" required>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-primary">Update Category</button>
         </div>
       </form>
@@ -1467,19 +1684,23 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="deleteProductModalLabel">Confirm Delete</h5>
+        <h5 class="modal-title text-danger" id="deleteProductModalLabel">Delete Product</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p>Are you sure you want to delete this product? This action cannot be undone.</p>
-        <p><strong id="deleteProductName"></strong></p>
+        <p>Are you sure you want to <strong>permanently delete</strong> this product?</p>
+        <div class="alert alert-danger">
+          <strong id="deleteProductName"></strong><br>
+          <small id="deleteProductId"></small>
+        </div>
+        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <form id="deleteProductForm" method="POST" style="display: inline;">
           @csrf
           @method('DELETE')
-          <button type="submit" class="btn btn-danger">Delete Product</button>
+          <button type="submit" class="btn btn-danger">Delete Permanently</button>
         </form>
       </div>
     </div>
@@ -1491,23 +1712,22 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="deleteCategoryModalLabel">Confirm Delete</h5>
+        <h5 class="modal-title text-danger" id="deleteCategoryModalLabel">Delete Category</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p>Are you sure you want to delete this category? This action cannot be undone.</p>
-        <p><strong id="deleteCategoryName"></strong></p>
-        <div class="alert alert-warning">
-          <i class="fas fa-exclamation-triangle me-2"></i>
-          If there are products assigned to this category, they will become uncategorized.
+        <p>Are you sure you want to <strong>permanently delete</strong> this category?</p>
+        <div class="alert alert-danger">
+          <strong id="deleteCategoryName"></strong>
         </div>
+        <p class="text-danger"><strong>This action cannot be undone.</strong></p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <form id="deleteCategoryForm" method="POST" style="display: inline;">
           @csrf
           @method('DELETE')
-          <button type="submit" class="btn btn-danger">Delete Category</button>
+          <button type="submit" class="btn btn-danger">Delete Permanently</button>
         </form>
       </div>
     </div>
@@ -1548,11 +1768,64 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('userDropdownMenu').style.display = 'none';
     });
 
-    // ========== FILTER DROPDOWN ==========
+    // ========== TAB-AWARE FILTER DROPDOWN ==========
     const filterToggle = document.getElementById('filterToggle');
     const filterMenu = document.getElementById('filterMenu');
     const activeFilters = document.getElementById('activeFilters');
     const searchInput = document.getElementById('searchInput');
+    const categorySearchInput = document.getElementById('categorySearchInput');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const productFilters = document.getElementById('productFilters');
+    const productsTabs = document.querySelectorAll('#productsTabs .nav-link');
+    
+    let currentTab = getActiveTab();
+    
+    function getActiveTab() {
+        const activeButton = document.querySelector('#productsTabs .nav-link.active');
+        if (!activeButton) return 'products';
+        const text = activeButton.textContent.trim().toLowerCase();
+        return text.includes('categor') ? 'categories' : 'products';
+    }
+    
+    function updateFilterDisplay() {
+        currentTab = getActiveTab();
+        if (currentTab === 'categories') {
+            categoryFilters.style.display = 'block';
+            productFilters.style.display = 'none';
+            searchInput.placeholder = 'Search categories...';
+            // Hide filter button for categories tab
+            document.querySelector('.filter-dropdown').style.display = 'none';
+            // Restore category search from URL
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('search')) {
+                categorySearchInput.value = params.get('search');
+                searchInput.value = params.get('search');
+            }
+        } else {
+            categoryFilters.style.display = 'none';
+            productFilters.style.display = 'block';
+            searchInput.placeholder = 'Search products...';
+            // Show filter button for products tab
+            document.querySelector('.filter-dropdown').style.display = 'block';
+            // Restore product search from URL
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('search')) {
+                searchInput.value = params.get('search');
+            }
+        }
+    }
+    
+    // Listen for tab changes
+    productsTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            setTimeout(updateFilterDisplay, 100);
+        });
+        
+        // Also listen for shown.bs.tab Bootstrap event
+        tab.addEventListener('shown.bs.tab', function() {
+            updateFilterDisplay();
+        });
+    });
     
     // Filter toggle
     filterToggle?.addEventListener('click', function(e) {
@@ -1573,30 +1846,73 @@ document.addEventListener('DOMContentLoaded', function() {
         e.stopPropagation();
     });
     
-    // Server-side search - submit form on input
+    // Sync search inputs between tabs
     searchInput?.addEventListener('input', function() {
-        submitFilters();
+        // Sync to category search input
+        categorySearchInput.value = this.value;
     });
     
-    // Apply filters
-    document.getElementById('applyFilters')?.addEventListener('click', function() {
+    categorySearchInput?.addEventListener('input', function() {
+        // Sync to main search input
+        searchInput.value = this.value;
+    });
+    
+    // Real-time search removed - users must click Apply button
+    searchInput?.addEventListener('keypress', function(e) {
+        // Allow Enter key to submit
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            submitFilters();
+        }
+    });
+    
+    // Category search input listener - allow Enter key
+    categorySearchInput?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            submitFilters();
+        }
+    });
+    
+    // Apply filters - Products Tab
+    document.getElementById('applyFilters')?.addEventListener('click', function(e) {
+        e.preventDefault();
         filterMenu.style.display = 'none';
         filterToggle.classList.remove('active');
         submitFilters();
     });
     
-    // Clear filters
-    document.getElementById('clearFilters')?.addEventListener('click', function() {
+    // Clear filters - Products Tab
+    document.getElementById('clearFilters')?.addEventListener('click', function(e) {
+        e.preventDefault();
         // Clear all checkboxes
-        document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(checkbox => {
+        document.querySelectorAll('#productFilters input[type="checkbox"]').forEach(checkbox => {
             checkbox.checked = false;
         });
         
-        // Set default values
-        document.getElementById('cat-all').checked = true;
-        document.getElementById('status-all').checked = true;
+        // Set all status to checked (default to showing all statuses)
+        document.getElementById('status-active').checked = true;
+        document.getElementById('status-inactive').checked = true;
         
         // Clear search
+        searchInput.value = '';
+        
+        submitFilters();
+    });
+    
+    // Apply filters - Categories Tab
+    document.getElementById('applyCategoryFilters')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        filterMenu.style.display = 'none';
+        filterToggle.classList.remove('active');
+        submitFilters();
+    });
+    
+    // Clear filters - Categories Tab
+    document.getElementById('clearCategoryFilters')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Clear search
+        categorySearchInput.value = '';
         searchInput.value = '';
         
         submitFilters();
@@ -1606,22 +1922,26 @@ document.addEventListener('DOMContentLoaded', function() {
         // Build query parameters
         const params = new URLSearchParams();
         
-        // Add search parameter
-        if (searchInput.value.trim()) {
-            params.append('search', searchInput.value.trim());
+        // Determine active tab
+        const activeTab = getActiveTab();
+        params.append('tab', activeTab);
+        
+        // Add search parameter based on active tab
+        const searchValue = activeTab === 'categories' ? categorySearchInput.value.trim() : searchInput.value.trim();
+        if (searchValue) {
+            params.append('search', searchValue);
         }
         
-        // Add category filters (unless "All Categories" is selected)
-        if (!document.getElementById('cat-all').checked) {
-            @foreach($categories as $cat)
+        // Add filters based on active tab
+        if (activeTab === 'products') {
+            // Add category filters
+            @foreach($allCategories as $cat)
                 if (document.getElementById('cat-{{ $cat->CategoryID }}')?.checked) {
                     params.append('category[]', '{{ $cat->CategoryID }}');
                 }
             @endforeach
-        }
-        
-        // Add status filters (unless "All Status" is selected)
-        if (!document.getElementById('status-all').checked) {
+            
+            // Add status filters
             if (document.getElementById('status-active')?.checked) {
                 params.append('status[]', 'Available');
             }
@@ -1635,41 +1955,48 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Restore filter state from URL parameters on page load
-    document.addEventListener('DOMContentLoaded', function() {
+    function restoreFilterState() {
         const params = new URLSearchParams(window.location.search);
+        const activeTab = getActiveTab();
         
-        // Restore search
-        if (params.has('search')) {
-            searchInput.value = params.get('search');
+        // Restore search based on active tab
+        const searchValue = params.get('search');
+        if (searchValue) {
+            searchInput.value = searchValue;
+            if (activeTab === 'categories') {
+                categorySearchInput.value = searchValue;
+            }
         }
         
-        // Restore category filters
-        const categories = params.getAll('category[]');
-        if (categories.length > 0) {
-            document.getElementById('cat-all').checked = false;
-            categories.forEach(catId => {
-                const elem = document.getElementById(`cat-${catId}`);
-                if (elem) elem.checked = true;
-            });
-        }
-        
-        // Restore status filters
-        const statuses = params.getAll('status[]');
-        if (statuses.length > 0) {
-            document.getElementById('status-all').checked = false;
-            document.getElementById('status-active').checked = statuses.includes('Available');
-            document.getElementById('status-inactive').checked = statuses.includes('Phase Out');
-        } else {
-            // Default to all if not specified
-            document.getElementById('status-all').checked = true;
+        if (activeTab === 'products') {
+            // Restore category filters
+            const categories = params.getAll('category[]');
+            if (categories.length > 0) {
+                categories.forEach(catId => {
+                    const elem = document.getElementById(`cat-${catId}`);
+                    if (elem) elem.checked = true;
+                });
+            }
+            
+            // Restore status filters - default to both if no params
+            const statuses = params.getAll('status[]');
+            if (statuses.length > 0) {
+                document.getElementById('status-active').checked = statuses.includes('Available');
+                document.getElementById('status-inactive').checked = statuses.includes('Phase Out');
+            } else {
+                // Default: show all statuses
+                document.getElementById('status-active').checked = true;
+                document.getElementById('status-inactive').checked = true;
+            }
         }
         
         // Update active filters display
         updateActiveFiltersFromURL();
-    });
+    }
     
     function updateActiveFiltersFromURL() {
         const params = new URLSearchParams(window.location.search);
+        const activeTab = getActiveTab();
         activeFilters.innerHTML = '';
         
         // Check if we have any filters
@@ -1677,34 +2004,58 @@ document.addEventListener('DOMContentLoaded', function() {
         const categories = params.getAll('category[]');
         const statuses = params.getAll('status[]');
         
-        const hasCustomCategories = categories.length > 0 && categories.length < {{ count($categories) }};
-        const hasCustomStatus = statuses.length > 0 && statuses.length < 2;
+        let hasFilters = false;
         
-        if (!hasSearch && !hasCustomCategories && !hasCustomStatus) {
-            activeFilters.classList.remove('has-filters');
-            return;
+        if (activeTab === 'products') {
+            const hasCustomCategories = categories.length > 0 && categories.length < {{ count($allCategories) }};
+            const hasCustomStatus = statuses.length > 0 && statuses.length < 2;
+            
+            if (!hasSearch && !hasCustomCategories && !hasCustomStatus) {
+                activeFilters.classList.remove('has-filters');
+                return;
+            }
+            
+            hasFilters = true;
+            
+            // Add search filter tag
+            if (hasSearch) {
+                const searchTag = createFilterTag(`Search: ${params.get('search')}`, 'search');
+                activeFilters.appendChild(searchTag);
+            }
+            
+            // Add category filter tags
+            if (hasCustomCategories) {
+                categories.forEach(catId => {
+                    const catName = document.querySelector(`#cat-${catId} + label`)?.textContent || catId;
+                    const categoryTag = createFilterTag(`Category: ${catName}`, `category-${catId}`);
+                    activeFilters.appendChild(categoryTag);
+                });
+            }
+            
+            // Add status filter tags
+            if (hasCustomStatus) {
+                statuses.forEach(status => {
+                    const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
+                    activeFilters.appendChild(statusTag);
+                });
+            }
+        } else {
+            // Categories tab - show search indicator if there's a search
+            if (!hasSearch) {
+                activeFilters.classList.remove('has-filters');
+                return;
+            }
+            hasFilters = true;
+            // Show search filter tag for categories
+            if (hasSearch) {
+                const searchTag = createFilterTag(`Search: ${params.get('search')}`, 'search');
+                activeFilters.appendChild(searchTag);
+            }
         }
         
-        activeFilters.classList.add('has-filters');
-        
-        // Add category filter tags
-        if (hasCustomCategories) {
-            categories.forEach(catId => {
-                const catName = document.querySelector(`#cat-${catId} + label`)?.textContent || catId;
-                const categoryTag = createFilterTag(`Category: ${catName}`, `category-${catId}`);
-                activeFilters.appendChild(categoryTag);
-            });
+        if (hasFilters) {
+            activeFilters.classList.add('has-filters');
         }
-        
-        // Add status filter tags
-        if (hasCustomStatus) {
-            statuses.forEach(status => {
-                const statusTag = createFilterTag(`Status: ${status}`, `status-${status.toLowerCase()}`);
-                activeFilters.appendChild(statusTag);
-            });
-        }
-        
-        // Do NOT add search filter tag - only show status and category filters
     }
     
     function createFilterTag(text, filterType) {
@@ -1718,7 +2069,8 @@ document.addEventListener('DOMContentLoaded', function() {
         removeBtn.className = 'filter-tag-remove';
         removeBtn.setAttribute('data-filter', filterType);
         removeBtn.innerHTML = '×';
-        removeBtn.addEventListener('click', function() {
+        removeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
             removeFilter(filterType);
         });
         
@@ -1731,7 +2083,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function removeFilter(filterType) {
         const params = new URLSearchParams(window.location.search);
         
-        if (filterType.startsWith('category-')) {
+        if (filterType === 'search') {
+            params.delete('search');
+        } else if (filterType.startsWith('category-')) {
             const catId = filterType.replace('category-', '');
             const categories = params.getAll('category[]').filter(c => c !== catId);
             
@@ -1762,6 +2116,26 @@ document.addEventListener('DOMContentLoaded', function() {
         window.location.href = '{{ route("admin.products") }}' + (params.toString() ? '?' + params.toString() : '');
     }
     
+    // Initialize filter state on page load
+    updateFilterDisplay();
+    restoreFilterState();
+    
+    // View Product Modal
+    const viewProductButtons = document.querySelectorAll('[data-bs-target="#viewProductModal"]');
+    viewProductButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            document.getElementById('view_ProductID').value = this.dataset.productId;
+            document.getElementById('view_SKUNumber').value = this.dataset.skuNumber;
+            document.getElementById('view_Description').value = this.dataset.productDescription || '';
+            
+            // Set additional fields
+            document.getElementById('view_StockQty').value = this.dataset.stockQty || '';
+            document.getElementById('view_ReorderLevel').value = this.dataset.reorderLevel || '';
+            document.getElementById('view_CreatedAt').value = this.dataset.createdAt || '';
+            document.getElementById('view_UpdatedAt').value = this.dataset.updatedAt || '';
+        });
+    });
+    
     // Edit Product Modal
     const editProductButtons = document.querySelectorAll('.edit-product');
     editProductButtons.forEach(button => {
@@ -1788,6 +2162,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const form = document.getElementById('deleteProductForm');
             form.action = `/admin/products/${this.dataset.productId}`;
             document.getElementById('deleteProductName').textContent = this.dataset.productName;
+            document.getElementById('deleteProductId').textContent = this.dataset.productId;
         });
     });
     
@@ -1821,13 +2196,30 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('skuPreview').textContent = prefix + 'XXXX';
     });
     
-    // Auto-hide alerts after 5 seconds (like in employees page)
-    document.querySelectorAll('.alert').forEach(alert => {
-        setTimeout(() => {
-            const bsAlert = new bootstrap.Alert(alert);
-            bsAlert.close();
-        }, 5000);
-    });
+    // Display flash messages after page loads (localhost alert style)
+    @if(session('success'))
+        setTimeout(function() {
+            alert('{{ session('success') }}');
+        }, 100);
+    @endif
+
+    @if(session('error'))
+        setTimeout(function() {
+            alert('{{ session('error') }}');
+        }, 100);
+    @endif
+
+    @if(session('warning'))
+        setTimeout(function() {
+            alert('{{ session('warning') }}');
+        }, 100);
+    @endif
+
+    @if(session('info'))
+        setTimeout(function() {
+            alert('{{ session('info') }}');
+        }, 100);
+    @endif
 });
 </script>
 </body>

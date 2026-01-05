@@ -55,7 +55,7 @@
         .sidebar .nav-link:hover { background: #f8f9fa; transform: translateX(2px); }
         .sidebar .nav-link i { width: 20px; margin-right: 10px; text-align: center; }
 
-        .sidebar-nav { flex: 1; overflow-y: auto; margin-top: 18px; }
+        .sidebar-nav { flex: 1; overflow-y: auto; overflow-x: hidden; margin-top: 18px; }
         .nav.flex-column.ms-3 { border-left: 2px solid #eef2f7; margin-left: 12px !important; padding-left: 8px; }
         .nav.flex-column.ms-3 .nav-link { padding: 10px 12px; font-size: 0.9rem; border-radius: 6px; }
 

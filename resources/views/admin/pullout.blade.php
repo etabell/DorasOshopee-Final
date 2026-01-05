@@ -491,6 +491,18 @@
       font-size: 0.8rem;
     }
 
+    /* Products Badge - Same style as products.blade.php */
+    .products-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        display: inline-block;
+        background: rgba(59, 49, 131, 0.12);
+        color: var(--primary-color);
+        border: 1px solid rgba(59, 49, 131, 0.2);
+    }
+
     /* Button styling to match accounts.blade.php */
     .btn-primary, .btn-primary:hover, .btn-primary:focus {
       background-color: var(--primary-color) !important;
@@ -1108,7 +1120,7 @@
                 <div class="text-muted small">{{ $employeeId }}</div>
               </td>
               <td>
-                <div style="font-weight:600" class="text-danger">-{{ $pullOut->PullOutQty }}</div>
+                <span class="products-badge">{{ $pullOut->PullOutQty }}</span>
               </td>
               <td>
                 <div class="text small">{{ $pullOut->PullOutReason ?? 'N/A' }}</div>

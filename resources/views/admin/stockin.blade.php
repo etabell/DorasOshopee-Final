@@ -449,9 +449,17 @@
             font-size: 0.8rem; 
         }
 
-        /* Button styling to match accounts.blade.php */
-        .btn-primary, .btn-primary:hover, .btn-primary:focus {
-            background-color: var(--primary-color) !important;
+    /* Products Badge - Same style as products.blade.php */
+    .products-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        display: inline-block;
+        background: rgba(59, 49, 131, 0.12);
+        color: var(--primary-color);
+        border: 1px solid rgba(59, 49, 131, 0.2);
+    }
             border-color: var(--primary-color) !important;
         }
 
@@ -871,7 +879,7 @@
                         <tr>
                             <th>StockInID</th>
                             <th>Product Information</th>
-                            <th>Qty</th>
+                            <th>Quantity</th>
                             <th>Status</th>
                             <th>Date Received</th>
                             <th>Actions</th>
@@ -905,7 +913,7 @@
                                 </div>
                                 @endif
                             </td>
-                            <td><span class="badge bg-primary fs-6">{{ $stock->Qty }}</span></td>
+                            <td><span class="products-badge">{{ $stock->Qty }}</span></td>
                             <td>
                                 @if($stock->ProdStatus == 'Received')
                                     <span class="status-badge status-received">Received</span>
